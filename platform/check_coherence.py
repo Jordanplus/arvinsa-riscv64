@@ -6,13 +6,16 @@ harts have written and not cleaned, and what the arrays have written and nobody 
 
 rules    the plugin itself: a bare-metal program (coherence_test/) does every kind of load, store and cbo.* and both directions of the DMA, and
          says what has to be reported. The reports must be these, in this order, and the bytes of the DMA and the numbers of cbo.* too.
-others   the machines and jobs of platform-driver, where the driver has to clean and invalidate: no report. The data must also be right, by the
+one-* to timeout
+         the machines and jobs of platform-driver, where the driver has to clean and invalidate: no report. The data must also be right, by the
          rules of platform-driver, and the plugin must have seen every byte that the arrays move, every line that the harts have written for a job
          before it was cleaned, and every line of an output before it was invalidated: the numbers follow from the jobs.
 
+llm-*    the runtime of the language model with one layer: no report, and the plugin must have seen every byte that the runtime says it moved.
+
 A report means that some cache could do harm, not that a certain one would. What the plugin does not see is in coherence.c.
 
-Usage: check_coherence.py [--only ITEM...] [--vectors DIR] [--modules DIR] [--driver DIR] [--test DIR] [--rules DIR]
+Usage: check_coherence.py [--only ITEM...] [--vectors DIR] [--modules DIR] [--driver DIR] [--test DIR] [--llm DIR] [--rules DIR]
 """
 import argparse
 import collections
@@ -28,6 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / d) for d in ("flow", "spec", "vp/boot", "platform", "sw/npu")]
 import boot  # noqa: E402
 import check_driver  # noqa: E402
+import check_model  # noqa: E402
 import check_npu  # noqa: E402
 import kmod as module  # noqa: E402
 import status  # noqa: E402
@@ -89,7 +93,7 @@ def rules(work, src, modules):
 def moved(vectors, dims, names, trouble):
     """[(least, most)] bytes that the arrays have to read and write: the streams of the cases, and the jobs of driver() in sw/npu/test"""
     sums = []
-    for suffix, rows in ((".in.bin", 8), (".out.bin", 5)):  # rows: DIM of them, in the four jobs that get done and the STORE alone
+    for suffix, rows in ((".in.bin", 16), (".out.bin", 9)):  # rows: DIM of them, in the eight jobs that get done and the STORE alone
         n = sum((vectors / f"d{d}" / (c + suffix)).stat().st_size for d, cases in zip(dims, names) for c in cases) + sum(rows * d * d for d in dims)
         sums.append((n, n + bool(trouble) * 2 * dims[0] ** 2))  # the job that ends badly may get to its end or not
     return sums
@@ -109,6 +113,18 @@ def lines(image):
     return sums
 
 
+def allocated(image):
+    """Cache lines of all memory that the program gets from the driver, which cleans it once: for each segment of a test, and twice in driver()"""
+    def pages(n):
+        return -(-(n or 1) // 4096) * 64
+    total = 0
+    for dim, tests, n_tests in struct.iter_unpack("<III", image[4:4 + 12 * struct.unpack_from("<I", image)[0]]):
+        for _, segments, n_segments in struct.iter_unpack("<III", image[tests:tests + 12 * n_tests]):
+            total += sum(pages(i) + pages(o) for _, _, i, o in struct.iter_unpack("<4I", image[segments:segments + 16 * n_segments]))
+        total += 2 * (pages(130 * dim * dim) + pages(17 * dim * dim))
+    return total
+
+
 def driver(name, vectors, files, work, modules):
     dims, special = check_driver.ITEMS[name]
     trouble, says = check_driver.RECOVER[name][2:] if special else (0, None)
@@ -121,18 +137,43 @@ def driver(name, vectors, files, work, modules):
     image, names, *_ = check_driver.pack(vectors, dims)
     ins, outs = lines(image)
     square = [-(-d * d // 64) for d in dims]  # lines of one output of driver() in sw/npu/test; its input has two of these squares
-    # driver() writes its input twice and gets cleared memory for its output twice. The kernel flushes memory that it has just cleared
-    cleaned = ins + outs + sum(-(-2 * d * d // 64) + s for d, s in zip(dims, square)) * 2 + totals["cbo.flush"]
+    # driver() writes its input once, its second half again and the second half of its output; a half may begin inside a line. All memory comes cleared, and the driver cleans that.
+    # The kernel flushes other memory that it has just cleared
+    cleaned = ins + outs + sum(2 * -(-2 * d * d // 64) - d * d // 64 + -(-d * d // 64) - d * d // 2 // 64 for d in dims) + allocated(image) + totals["cbo.flush"]
     want = dict(zip(("npu-read-bytes", "npu-written-bytes"), moved(vectors, dims, names, trouble)))
     want["dirty-lines-cleaned"] = cleaned, cleaned
-    want["stale-lines-invalidated"] = outs + 5 * sum(square), outs + 5 * sum(square) + bool(trouble) * square[0]
+    want["stale-lines-invalidated"] = outs + 9 * sum(square), outs + 9 * sum(square) + bool(trouble) * square[0]
     for n, (least, most) in want.items():
         if not least <= totals[n] <= most:
             bad.append(f"{n}: {totals[n]}, not {least}" + f" to {most}" * (most != least))
     return bad, "\n".join([log, *map(" ".join, reports), str(totals)])
 
 
-ITEMS = ["rules", *check_driver.ITEMS]
+def llm(name, disk, files, prompt, work, modules):
+    """The runtime of the language model with one layer: it says itself which beats need no cleaning. Whether its products are right is the matter
+    of platform-llm; here it has to get to its end, and the plugin has to see every byte that it moves"""
+    bits, dim, _, tokens = LLM[name]
+    out, ramdisk = work / f"{name}.txt", work / f"{name}.initrd"
+    ramdisk.write_bytes(check_driver.cpio({**files, "run": struct.pack(f"<5I{len(prompt)}I", check_model.NPU, tokens, len(prompt), 0, check_model.BATCH, *prompt)}))
+    log = boot.talk([sys.executable, ROOT / "platform/linux.py", "--npu", str(dim), "--ram", "2048", "--disk", disk, "--initrd", ramdisk, "--append",
+                     "console=ttyS0 loglevel=5 panic=-1 cma=512M", "--modules", modules, *plugin(modules, out, 2048)], [], 600)
+    bad = [f"it did not run to the end: {log[-200:]!r}"] * (f"\nDONE {tokens}\n" not in log)
+    reports, totals = read(out)
+    if reports:
+        bad.append(f"{totals['reports']} reports; of the first {len(reports)}: {dict(collections.Counter(r[0] for r in reports))}, first {' '.join(reports[0])}")
+    for total, says in ("npu-read-bytes", "bytes to the array"), ("npu-written-bytes", "bytes from the array"):
+        said = re.findall(rf"^{says} (\d+)$", log, re.M)
+        if said != [str(totals[total])] or said == ["0"]:
+            bad.append(f"{total}: {totals[total]}, the program says {said}")
+    if totals["stale-lines-invalidated"] * 64 != totals["npu-written-bytes"]:
+        bad.append(f"stale-lines-invalidated: {totals['stale-lines-invalidated']}, not a line for every 64 bytes written")
+    return bad, "\n".join([log, *map(" ".join, reports), str(totals)])
+
+
+# bits, DIM, tokens of the prompt, tokens to generate. The keys and values reach beyond one tile in both. In the first, single tokens become the last
+# of a tile (position 31) and the first of the next: there an error by one in what the runtime keeps shows
+LLM = {"llm-int8-16": (8, 16, 31, 3), "llm-int4-64": (4, 64, 145, 3)}
+ITEMS = ["rules", *check_driver.ITEMS, *LLM]
 
 
 def main():
@@ -142,32 +183,47 @@ def main():
     ap.add_argument("--modules", type=pathlib.Path, default=ROOT / "build/platform")
     ap.add_argument("--driver", type=pathlib.Path, default=module.SRC)
     ap.add_argument("--test", type=pathlib.Path, default=check_driver.TEST)
+    ap.add_argument("--llm", type=pathlib.Path, default=check_model.LLM)
     ap.add_argument("--rules", type=pathlib.Path, default=RULES)
     a = ap.parse_args()
     only = a.only or ITEMS
-    absent = [p for p in (".tools/qbox/COMMIT", ".tools/image/RELEASE", "build/platform/rv_npu.dylib", "build/platform/coherence.dylib", check_npu.CASES.relative_to(ROOT), *module.NEEDS)
+    models = [n for n in only if n in LLM]
+    absent = [p for p in (".tools/qbox/COMMIT", ".tools/image/RELEASE", *[".tools/qwen3/REVISION"] * bool(models), "build/platform/rv_npu.dylib", "build/platform/coherence.dylib", check_npu.CASES.relative_to(ROOT), *module.NEEDS)
               if not (ROOT / p).exists()]
-    try:
-        import numpy  # noqa: F401
-    except ImportError:
-        absent.append("numpy for this Python")
+    for x in ("numpy", *["torch", "tokenizers", "safetensors"] * bool(models)):
+        if subprocess.run([sys.executable, "-c", f"import {x}"], capture_output=True).returncode:
+            absent.append(f"{x} for this Python")
     if absent:
         return status.write("platform-coherence", [status.item("tools", "NOT_RUN", reason=f"missing: {', '.join(map(str, absent))}")])
-    with tempfile.TemporaryDirectory() as d:
+    with tempfile.TemporaryDirectory(dir=ROOT / "build") as d:
         work = pathlib.Path(d)
         try:
-            files, special = {}, {}
+            files, special, disks, prompts = {}, {}, {}, {}
             if only != ["rules"]:
                 files = {"init": check_driver.program(work / "init", a.test.resolve()).read_bytes(), "npu.ko": module.module(a.driver.resolve(), work / "module").read_bytes()}
                 special = {n: {**files, "npu.ko": check_driver.altered(a.driver.resolve(), work / n, *check_driver.RECOVER[n][:2])} for n in check_driver.RECOVER if n in only}
-                if not a.vectors:
+                if not a.vectors and {*only} & {*check_driver.ITEMS}:
                     check_npu.make_vectors(work)
+            if models:
+                from tokenizers import Tokenizer
+                tokenizer = Tokenizer.from_file(str(check_model.MODEL / "tokenizer.json"))
+                runtime = {**files, "init": check_model.program(work / "llm", a.llm.resolve(), a.driver.resolve()).read_bytes()}
+                for n in models:
+                    disks[n], prompts[n] = work / f"{n}.bin", tokenizer.encode(check_model.LONG, add_special_tokens=False).ids[:LLM[n][2]]
+                    r = subprocess.run([sys.executable, a.llm / "convert.py", check_model.MODEL, disks[n], "--bits", str(LLM[n][0]), "--layers", "1"], capture_output=True, text=True)
+                    if r.returncode:
+                        raise check_npu.Broken(f"convert.py: {r.stderr[-800:]}")
         except (check_npu.Broken, module.Broken) as e:
             return status.write("platform-coherence", [status.item("build", "FAIL", reason=str(e))])
 
         def one(name):
             try:
-                bad, log = rules(work, a.rules, a.modules.resolve()) if name == "rules" else driver(name, a.vectors or work, special.get(name, files), work, a.modules.resolve())
+                if name in LLM:
+                    bad, log = llm(name, disks[name], runtime, prompts[name], work, a.modules.resolve())
+                elif name == "rules":
+                    bad, log = rules(work, a.rules, a.modules.resolve())
+                else:
+                    bad, log = driver(name, a.vectors or work, special.get(name, files), work, a.modules.resolve())
             except (check_npu.Broken, boot.Broken, subprocess.TimeoutExpired) as e:
                 bad, log = [str(e.args[0])], str(e.args[1]) if len(e.args) > 1 else ""
             return status.item(name, "FAIL" if bad else "PASS", reason="; ".join(bad[:8]) + f" ({len(bad)} in all)" * (len(bad) > 8) or None, evidence=log)

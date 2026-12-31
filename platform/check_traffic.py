@@ -71,7 +71,7 @@ CMD_SP, CMD_ACC, CMD_PUSH, STATUS, IRQ_STATUS, IN_BEATS, OUT_BEATS, QUEUE_WAIT =
 # The functions of the program that are counted on their own; what is left of it is "rest"
 PARTS = {n: rf"{n}(\.\w+)*" for n in ("npu_matmul", "npu_pack", "quantize", "linear", "attention", "rms", "rotate", "feed", "forward", "load", "main")}
 # Instructions of the kernel for a command (with its part of the interrupts) and for a cache line that is cleaned or invalidated. On 2026-12-31
-# the right driver needed between 76 % and 87 % of what this gives, in both phases of all items llm-* and whole-*
+# the right driver needed between 84 % and 97 % of what this gives, in both phases of all items llm-* and whole-*; one run differs from the next by up to 0.4 %
 MOST = 540, 5.5
 PLACES = "programs and firmware", "modules", "kernel"  # of the lines relax
 REFILL = 6  # of sw/npu/driver/npu.c: that many entries of the queue are free when it goes on
@@ -181,24 +181,26 @@ def differ(what, got, want):
 
 
 def of_jobs(image):
-    """([{kind: (commands, rows)} of every array], jobs, [lines of the inputs, of the outputs]), from the file /jobs (the structures are in
-    sw/npu/test/main.c), and with the five jobs that driver() there gets done. A line that two pieces share counts twice: the driver cleans it for each"""
+    """([{kind: (commands, rows)} of every array], jobs, [lines that are cleaned, that are invalidated]), from the file /jobs (the structures are in
+    sw/npu/test/main.c), and with the nine jobs that driver() there gets done: two of them clean nothing, one cleans the
+    second half of its input and its output, and one the second half of its output. A line that two pieces share counts twice: the driver cleans it for each"""
     def table(form, at, n):
         return struct.iter_unpack(form, image[at:at + n * struct.calcsize(form)])
     all_, done, lines = [], 0, [0, 0]
     for dim, tests, n_tests in table("<III", 4, struct.unpack_from("<I", image)[0]):
-        n, rows = collections.Counter({"LOAD": 4, "MATMUL": 4, "STORE": 5}), collections.Counter({"LOAD": 8 * dim, "MATMUL": 4 * dim, "STORE": 5 * dim})
+        n, rows = collections.Counter({"LOAD": 8, "MATMUL": 8, "STORE": 9}), collections.Counter({"LOAD": 16 * dim, "MATMUL": 8 * dim, "STORE": 9 * dim})
         for _, segments, n_segments in table("<III", tests, n_tests):
             for jobs, n_jobs, _, _ in table("<4I", segments, n_segments):
                 for commands, n_commands, pi, ni, po, no, *_ in table("<8I", jobs, n_jobs):
                     done += 1
-                    for k, (at, count_) in enumerate(((pi, ni), (po, no))):
-                        lines[k] += sum((offset + beats * dim - 1) // 64 - offset // 64 + 1 for offset, beats, _ in table("<QII", at, count_))
+                    ins, outs = (sum((offset + beats * dim - 1) // 64 - offset // 64 + 1 for offset, beats, _ in table("<QII", at, count_)) for at, count_ in ((pi, ni), (po, no)))
+                    lines = [lines[0] + ins + outs, lines[1] + outs]
                     for _, _, push in table("<III", commands, n_commands):
                         n[KINDS[(push & 3) - 1]] += 1
                         rows[KINDS[(push & 3) - 1]] += push >> 16
-        done += 5
-        lines = [lines[0] + 4 * -(-2 * dim * dim // 64), lines[1] + 5 * -(-dim * dim // 64)]
+        done += 9
+        two, one = -(-2 * dim * dim // 64), -(-dim * dim // 64)       # lines of the input and of the output
+        lines = [lines[0] + 4 * two + two - dim * dim // 64 + 6 * one + one - dim * dim // 2 // 64, lines[1] + 9 * one]
         all_.append({k: (n[k], rows[k]) for k in KINDS})
     return all_, done, lines
 
@@ -214,20 +216,24 @@ def driver(name, vectors, files, work, modules, plugins):
     image, names, *_ = check_driver.pack(vectors, dims)
     bad, log = check_driver.check(dims, vectors, files, [], 0, None, talk)
     t, rows, (end, defects) = result
-    want, jobs, (ins, outs) = of_jobs(image)
+    want, jobs, (cleaned, invalidated) = of_jobs(image)
     for i, w in enumerate(want):
         bad += differ(f"array {i}", t.commands.get((0, i), {}), w)
     (read_, _), (written, _) = check_coherence.moved(vectors, dims, names, 0)
     got = t.memory.get((0, 0), {})
-    bad += differ("all", {k: v for k, v in got.items() if k not in NEW}, {"read": read_, "written": written, "cbo.clean": ins + outs, "cbo.inval": outs})
+    bad += differ("all", {k: v for k, v in got.items() if k not in NEW}, {"read": read_, "written": written, "cbo.clean": cleaned + check_coherence.allocated(image), "cbo.inval": invalidated})
     bad += [f"marks that nobody has set: {k}" for k in t.memory if k != (0, 0)]
     more, says = both(t, rows, defects, jobs)
     return bad + more, "\n".join([log, says, str(t), str(end)])
 
 
-def product(n, rows, ins, outs, group, bits, dim, what):
+ALL = 1 << 32, 1 << 32
+
+
+def product(n, rows, ins, outs, group, bits, dim, what, old):
     """Adds to {region: {what: n}} and {kind: [commands, rows]} what one product needs: R[rows][ins/group][outs] = A[rows][ins] * W[outs][ins].
-    From the description in sw/llm/matmul_npu.c, npu_core_spec.md and the sizes there"""
+    From the description in sw/llm/matmul_npu.c, npu_core_spec.md and the sizes there. old: these first outputs and,
+    for the others, these first inputs of W are as they were in the last product with it; the rest is cleaned, once"""
     commands, memory = n
     up = lambda a, b: -(-a // b)  # noqa: E731
     slices, tiles, sums, columns = up(ins, dim), up(ins, 2 * dim if bits == 4 else dim), up(ins, group), up(outs, dim)
@@ -242,12 +248,15 @@ def product(n, rows, ins, outs, group, bits, dim, what):
             commands[kind][1] += r
         a, w, r = slices * m * dim, columns * tiles * dim * dim, columns * sums * m * dim * 4
         memory["inputs"].update({"read": a, "cbo.clean": up(a, 64)})
-        memory[what].update({"read": w, "cbo.clean": w // 64})
-        memory["outputs"].update({"written": r, "cbo.clean": r // 64, "cbo.inval": r // 64})
+        dirty = [tiles * dim - min(old[1] if bits == 8 else old[1] // (2 * dim) * dim, tiles * dim) if (c + 1) * dim > old[0] else 0 for c in range(columns)]  # the last rows of each piece
+        memory[what].update({"read": w, "cbo.clean": sum(up(x * dim, 64) for x in dirty)})
+        old = ALL
+        memory["outputs"].update({"written": r, "cbo.inval": r // 64})
 
 
 def of_shapes(bits, layers, dim, prompt, tokens):
-    """{phase: (commands, memory)} for the model"""
+    """{phase: (commands, memory)} for the model. Weights are written before the prompt and never again; every step adds its tokens to the keys and
+    values. Nobody but the array writes outputs"""
     c = json.loads((check_model.MODEL / "config.json").read_text())
     n, inter, heads, kv, d = (c[k] for k in ("hidden_size", "intermediate_size", "num_attention_heads", "num_key_value_heads", "head_dim"))
     batch = check_model.BATCH
@@ -255,12 +264,19 @@ def of_shapes(bits, layers, dim, prompt, tokens):
     for phase, at, rows, head in [(2, at, min(batch, prompt - at), at + batch >= prompt) for at in range(0, prompt, batch)] + [(3, prompt + i, 1, True) for i in range(tokens - 1)]:
         for _ in range(layers or c["num_hidden_layers"]):
             for ins, outs in ((n, heads * d), (n, kv * d), (n, kv * d), (heads * d, n), (n, inter), (n, inter), (inter, n)):
-                product(want[phase], rows, ins, outs, 128 if bits == 4 else ins, bits, dim, "weights")
+                product(want[phase], rows, ins, outs, 128 if bits == 4 else ins, bits, dim, "weights", ALL if at else (0, 0))
             for _ in range(kv):
-                product(want[phase], rows * heads // kv, d, at + rows, d, 8, dim, "keys and values")
-                product(want[phase], rows * heads // kv, at + rows, d, at + rows, 8, dim, "keys and values")
+                product(want[phase], rows * heads // kv, d, at + rows, d, 8, dim, "keys and values", (at, 0))      # a token is an output of the keys
+                product(want[phase], rows * heads // kv, at + rows, d, at + rows, 8, dim, "keys and values", (0, at))  # and an input of the values
         if head:
-            product(want[phase], 1, n, c["vocab_size"], n, 8, dim, "weights")
+            product(want[phase], 1, n, c["vocab_size"], n, 8, dim, "weights", (0, 0) if phase == 2 else ALL)
+    # what the driver cleans when the program gets its memory: inputs, outputs, and weights together with keys and values, as sw/llm/main.c lays them out
+    up = lambda a, b: -(-a // b)  # noqa: E731
+    size = lambda ins, outs, bits: up(outs, dim) * up(ins, 2 * dim if bits == 4 else dim) * dim * dim  # noqa: E731
+    length = up(prompt + tokens, 128) * 128
+    layer = sum(size(i, o, bits) for i, o in ((n, heads * d), (n, kv * d), (n, kv * d), (heads * d, n), (n, inter), (n, inter), (inter, n))) + kv * (size(d, length, 8) + size(length, d, 8))
+    all_ = size(n, c["vocab_size"], 8) + (layers or c["num_hidden_layers"]) * layer
+    want[1] = {}, {"other": {"cbo.clean": ((1 << 20) + (4 << 20) + up(all_, 4096) * 4096) // 64}}
     return want
 
 
@@ -306,7 +322,9 @@ def llm(name, disk, files, elf, prompt, work, modules, plugins, numbers):
     if not (end["pages"] == pages and begun <= end["seen"] <= pages):
         bad.append(f"functions: {end['seen']} of {end['pages']} pages were seen, in {begun} of {pages} a function begins")
     more, says = both(t, rows, defects, said.get("jobs", 0))
-    for phase, (commands, memory) in want.items():  # here the program does nothing else that takes the kernel long
+    for phase, (commands, memory) in want.items():
+        if phase == 1:
+            continue  # in the others the program does nothing else that takes the kernel long
         n = sum(c for c, _ in commands.values()), sum(x["cbo.clean"] + x["cbo.inval"] for x in memory.values())
         kernel, most = by_phase(rows).get(PHASES[phase], {}).get("kernel: for the program", 0), int(sum(a * b for a, b in zip(n, MOST)))
         says += f"\n{PHASES[phase]}: {kernel} instructions of the kernel, at most {most}"

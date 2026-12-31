@@ -100,7 +100,7 @@ neg-platform-driver:  ## break the data, driver, machine or program in one place
 	@$(PYTHON) platform/build.py > /dev/null
 	@$(PYTHON) platform/neg_driver.py
 
-platform-coherence:  ## does the driver clean and invalidate the caches that the platform does not have, about 2 minutes -> flow/status/platform-coherence.json
+platform-coherence:  ## does the driver clean and invalidate the caches that the platform does not have, about 3 minutes -> flow/status/platform-coherence.json
 	@$(PYTHON) platform/build.py > /dev/null
 	@$(RUN) platform-coherence -- $(PYTHON) platform/check_coherence.py
 

@@ -1,0 +1,539 @@
+{
+ "int8": {
+  "commands": 149454,
+  "interrupts": 8237,
+  "jobs": 72,
+  "pieces": 7962,
+  "instructions": {
+   "copy and memory": 1019767,
+   "caches": 1010892,
+   "other tasks": 84390638,
+   "firmware": 13800222,
+   "sleep and wake": 30694226,
+   "push": 8356047,
+   "check": 30740940
+  },
+  "count.c": 169707181,
+  "functions": {
+   "copy and memory": {
+    "npu:npu_pieces": 547248,
+    "clear_page": 144840,
+    "fallback_scalar_usercopy_sum_enabled": 44121,
+    "__kvmalloc_node_noprof": 38790,
+    "__free_pages_ok": 36810,
+    "npu:npu_run": 36720,
+    "free_tail_page_prepare": 35094,
+    "kernel_init_pages": 20391
+   },
+   "caches": {
+    "__dma_sync_single_for_cpu": 421986,
+    "npu:npu_sync": 318726,
+    "arch_sync_dma_for_cpu": 239652,
+    "arch_sync_dma_for_device": 22896,
+    "__dma_sync_single_for_device": 7632
+   },
+   "other tasks": {
+    "do_raw_spin_lock": 2849210,
+    "__schedule": 2366487,
+    "psi_group_change": 1909440,
+    "ktime_get": 1802515,
+    "sched_clock": 1735962,
+    "_raw_spin_unlock": 1665143,
+    "handle_exception": 1244461,
+    "__irq_resolve_mapping": 1181088
+   },
+   "firmware": {
+    "firmware": 13800222
+   },
+   "sleep and wake": {
+    "__schedule": 2142182,
+    "dequeue_entity": 1183200,
+    "lock_timer_base": 1162544,
+    "do_raw_spin_lock": 1152060,
+    "psi_group_change": 1060800,
+    "psi_task_switch": 1011840,
+    "dequeue_entities": 922080,
+    "sched_balance_newidle": 921950
+   },
+   "push": {
+    "npu:npu_execute": 7701217,
+    "npu:npu_feed.isra.0": 654830
+   },
+   "check": {
+    "_find_next_zero_bit": 10186560,
+    "npu:npu_check.constprop.0": 7752444,
+    "npu:npu_written": 6791040,
+    "__bitmap_set": 6010896
+   }
+  }
+ },
+ "int4": {
+  "commands": 148734,
+  "interrupts": 8199,
+  "jobs": 72,
+  "pieces": 7962,
+  "instructions": {
+   "other tasks": 84050598,
+   "sleep and wake": 30604573,
+   "firmware": 13863855,
+   "copy and memory": 1019771,
+   "check": 30081132,
+   "push": 8319075,
+   "caches": 1073100
+  },
+  "count.c": 168707807,
+  "functions": {
+   "other tasks": {
+    "do_raw_spin_lock": 2845640,
+    "__schedule": 2359765,
+    "psi_group_change": 1903992,
+    "ktime_get": 1797015,
+    "sched_clock": 1732623,
+    "_raw_spin_unlock": 1665377,
+    "handle_exception": 1240281,
+    "__irq_resolve_mapping": 1177504
+   },
+   "sleep and wake": {
+    "__schedule": 2135787,
+    "dequeue_entity": 1179430,
+    "lock_timer_base": 1159278,
+    "do_raw_spin_lock": 1148770,
+    "psi_group_change": 1057420,
+    "psi_task_switch": 1008616,
+    "sched_balance_newidle": 919204,
+    "dequeue_entities": 919142
+   },
+   "firmware": {
+    "firmware": 13863855
+   },
+   "copy and memory": {
+    "npu:npu_pieces": 547248,
+    "clear_page": 144840,
+    "fallback_scalar_usercopy_sum_enabled": 44121,
+    "__kvmalloc_node_noprof": 38790,
+    "__free_pages_ok": 36810,
+    "npu:npu_run": 36720,
+    "free_tail_page_prepare": 35094,
+    "kernel_init_pages": 20391
+   },
+   "check": {
+    "_find_next_zero_bit": 9891072,
+    "npu:npu_check.constprop.0": 7647036,
+    "npu:npu_written": 6594048,
+    "__bitmap_set": 5948976
+   },
+   "push": {
+    "npu:npu_execute": 7665171,
+    "npu:npu_feed.isra.0": 653904
+   },
+   "caches": {
+    "__dma_sync_single_for_cpu": 421986,
+    "npu:npu_sync": 318726,
+    "arch_sync_dma_for_cpu": 301860,
+    "arch_sync_dma_for_device": 22896,
+    "__dma_sync_single_for_device": 7632
+   }
+  }
+ },
+ "check by words": {
+  "commands": 149454,
+  "interrupts": 8227,
+  "jobs": 72,
+  "pieces": 7962,
+  "instructions": {
+   "caches": 1010892,
+   "sleep and wake": 30688502,
+   "other tasks": 84432295,
+   "firmware": 13815412,
+   "push": 8355629,
+   "copy and memory": 1019371,
+   "check": 22959936
+  },
+  "count.c": 161976618,
+  "functions": {
+   "caches": {
+    "__dma_sync_single_for_cpu": 421986,
+    "npu:npu_sync": 318726,
+    "arch_sync_dma_for_cpu": 239652,
+    "arch_sync_dma_for_device": 22896,
+    "__dma_sync_single_for_device": 7632
+   },
+   "sleep and wake": {
+    "__schedule": 2142888,
+    "dequeue_entity": 1184360,
+    "lock_timer_base": 1162128,
+    "do_raw_spin_lock": 1151255,
+    "psi_group_change": 1061840,
+    "psi_task_switch": 1012832,
+    "dequeue_entities": 922984,
+    "sched_balance_newidle": 922747
+   },
+   "other tasks": {
+    "do_raw_spin_lock": 2849140,
+    "__schedule": 2369329,
+    "psi_group_change": 1911676,
+    "ktime_get": 1803175,
+    "sched_clock": 1736810,
+    "_raw_spin_unlock": 1665925,
+    "handle_exception": 1244988,
+    "__irq_resolve_mapping": 1181275
+   },
+   "firmware": {
+    "firmware": 13815412
+   },
+   "push": {
+    "npu:npu_execute": 7700889,
+    "npu:npu_feed.isra.0": 654740
+   },
+   "copy and memory": {
+    "npu:npu_pieces": 547248,
+    "clear_page": 144840,
+    "fallback_scalar_usercopy_sum_enabled": 44121,
+    "__kvmalloc_node_noprof": 38790,
+    "__free_pages_ok": 36810,
+    "npu:npu_run": 36720,
+    "free_tail_page_prepare": 35094,
+    "kernel_init_pages": 20391
+   },
+   "check": {
+    "npu:npu_written": 10941120,
+    "npu:npu_check.constprop.0": 10661040,
+    "__bitmap_set": 1357776
+   }
+  }
+ },
+ "check without rows": {
+  "commands": 149454,
+  "interrupts": 8202,
+  "jobs": 72,
+  "pieces": 7962,
+  "instructions": {
+   "other tasks": 84023802,
+   "sleep and wake": 30580094,
+   "push": 8352340,
+   "firmware": 13860563,
+   "copy and memory": 1019001,
+   "check": 3772704,
+   "caches": 1010892
+  },
+  "count.c": 142314969,
+  "functions": {
+   "other tasks": {
+    "do_raw_spin_lock": 2825060,
+    "__schedule": 2361336,
+    "psi_group_change": 1905043,
+    "ktime_get": 1797290,
+    "sched_clock": 1732023,
+    "_raw_spin_unlock": 1647559,
+    "handle_exception": 1241039,
+    "__irq_resolve_mapping": 1177132
+   },
+   "sleep and wake": {
+    "__schedule": 2135354,
+    "dequeue_entity": 1179575,
+    "lock_timer_base": 1158578,
+    "do_raw_spin_lock": 1147475,
+    "psi_group_change": 1057550,
+    "psi_task_switch": 1008740,
+    "dequeue_entities": 919255,
+    "sched_balance_newidle": 918941
+   },
+   "push": {
+    "npu:npu_execute": 7698376,
+    "npu:npu_feed.isra.0": 653964
+   },
+   "firmware": {
+    "firmware": 13860563
+   },
+   "copy and memory": {
+    "npu:npu_pieces": 547248,
+    "clear_page": 144840,
+    "fallback_scalar_usercopy_sum_enabled": 44121,
+    "__kvmalloc_node_noprof": 38790,
+    "__free_pages_ok": 36810,
+    "npu:npu_run": 36720,
+    "free_tail_page_prepare": 35094,
+    "kernel_init_pages": 20391
+   },
+   "check": {
+    "npu:npu_check.constprop.0": 3772704
+   },
+   "caches": {
+    "__dma_sync_single_for_cpu": 421986,
+    "npu:npu_sync": 318726,
+    "arch_sync_dma_for_cpu": 239652,
+    "arch_sync_dma_for_device": 22896,
+    "__dma_sync_single_for_device": 7632
+   }
+  }
+ },
+ "refill 12": {
+  "commands": 149454,
+  "interrupts": 8058,
+  "jobs": 72,
+  "pieces": 7962,
+  "instructions": {
+   "sleep and wake": 30153225,
+   "other tasks": 82838435,
+   "push": 8322875,
+   "firmware": 13556743,
+   "check": 30740940,
+   "copy and memory": 1019289,
+   "caches": 1010892
+  },
+  "count.c": 167342960,
+  "functions": {
+   "sleep and wake": {
+    "__schedule": 2106106,
+    "dequeue_entity": 1162465,
+    "lock_timer_base": 1143592,
+    "do_raw_spin_lock": 1131865,
+    "psi_group_change": 1042210,
+    "psi_task_switch": 994108,
+    "dequeue_entities": 905921,
+    "sched_balance_newidle": 905783
+   },
+   "other tasks": {
+    "do_raw_spin_lock": 2804830,
+    "__schedule": 2325026,
+    "psi_group_change": 1875978,
+    "ktime_get": 1771385,
+    "sched_clock": 1705646,
+    "_raw_spin_unlock": 1641145,
+    "handle_exception": 1222639,
+    "__irq_resolve_mapping": 1159423
+   },
+   "push": {
+    "npu:npu_execute": 7672241,
+    "npu:npu_feed.isra.0": 650634
+   },
+   "firmware": {
+    "firmware": 13556743
+   },
+   "check": {
+    "_find_next_zero_bit": 10186560,
+    "npu:npu_check.constprop.0": 7752444,
+    "npu:npu_written": 6791040,
+    "__bitmap_set": 6010896
+   },
+   "copy and memory": {
+    "npu:npu_pieces": 547248,
+    "clear_page": 144840,
+    "fallback_scalar_usercopy_sum_enabled": 44121,
+    "__kvmalloc_node_noprof": 38790,
+    "__free_pages_ok": 36810,
+    "npu:npu_run": 36720,
+    "free_tail_page_prepare": 35094,
+    "kernel_init_pages": 20391
+   },
+   "caches": {
+    "__dma_sync_single_for_cpu": 421986,
+    "npu:npu_sync": 318726,
+    "arch_sync_dma_for_cpu": 239652,
+    "arch_sync_dma_for_device": 22896,
+    "__dma_sync_single_for_device": 7632
+   }
+  }
+ },
+ "hart 0": {
+  "commands": 149454,
+  "interrupts": 8072,
+  "jobs": 72,
+  "pieces": 7962,
+  "instructions": {
+   "caches": 1010892,
+   "push": 8337554,
+   "sleep and wake": 30306278,
+   "other tasks": 51923467,
+   "copy and memory": 1025533,
+   "check": 30740940,
+   "firmware": 3343
+  },
+  "count.c": 123122022,
+  "functions": {
+   "caches": {
+    "__dma_sync_single_for_cpu": 421986,
+    "npu:npu_sync": 318726,
+    "arch_sync_dma_for_cpu": 239652,
+    "arch_sync_dma_for_device": 22896,
+    "__dma_sync_single_for_device": 7632
+   },
+   "push": {
+    "npu:npu_execute": 7686920,
+    "npu:npu_feed.isra.0": 650634
+   },
+   "sleep and wake": {
+    "__schedule": 2093639,
+    "dequeue_entity": 1156011,
+    "do_raw_spin_lock": 1142645,
+    "lock_timer_base": 1136284,
+    "psi_group_change": 1036640,
+    "psi_task_switch": 988687,
+    "sched_balance_newidle": 901018,
+    "dequeue_entities": 900918
+   },
+   "other tasks": {
+    "__schedule": 2313499,
+    "psi_group_change": 1866537,
+    "do_raw_spin_lock": 1676395,
+    "try_to_wake_up": 1419372,
+    "sched_clock": 1269386,
+    "enqueue_task_fair": 1068650,
+    "update_load_avg": 1037818,
+    "enqueue_entity": 972950
+   },
+   "copy and memory": {
+    "npu:npu_pieces": 547248,
+    "clear_page": 144840,
+    "fallback_scalar_usercopy_sum_enabled": 44121,
+    "__kvmalloc_node_noprof": 38790,
+    "__free_pages_ok": 36810,
+    "npu:npu_run": 36720,
+    "free_tail_page_prepare": 35094,
+    "kernel_init_pages": 20391
+   },
+   "check": {
+    "_find_next_zero_bit": 10186560,
+    "npu:npu_check.constprop.0": 7752444,
+    "npu:npu_written": 6791040,
+    "__bitmap_set": 6010896
+   },
+   "firmware": {
+    "firmware": 3343
+   }
+  }
+ },
+ "one piece": {
+  "commands": 149454,
+  "interrupts": 7878,
+  "jobs": 72,
+  "pieces": 240,
+  "instructions": {
+   "push": 7923862,
+   "sleep and wake": 29304751,
+   "other tasks": 52366234,
+   "check": 30740940,
+   "copy and memory": 475025,
+   "caches": 161472,
+   "firmware": 6686
+  },
+  "count.c": 120758362,
+  "functions": {
+   "push": {
+    "npu:npu_execute": 7672462,
+    "npu:npu_feed.isra.0": 251400
+   },
+   "sleep and wake": {
+    "__schedule": 2052822,
+    "dequeue_entity": 1132811,
+    "do_raw_spin_lock": 1117235,
+    "lock_timer_base": 1114832,
+    "psi_group_change": 1015840,
+    "psi_task_switch": 968847,
+    "sched_balance_newidle": 882840,
+    "dequeue_entities": 882838
+   },
+   "other tasks": {
+    "__schedule": 2267630,
+    "psi_group_change": 1829461,
+    "do_raw_spin_lock": 1644545,
+    "try_to_wake_up": 1390892,
+    "sched_clock": 1244900,
+    "enqueue_task_fair": 1047344,
+    "update_load_avg": 1017306,
+    "enqueue_entity": 953552
+   },
+   "check": {
+    "_find_next_zero_bit": 10186560,
+    "npu:npu_check.constprop.0": 7752444,
+    "npu:npu_written": 6791040,
+    "__bitmap_set": 6010896
+   },
+   "copy and memory": {
+    "clear_page": 136680,
+    "fallback_scalar_usercopy_sum_enabled": 41496,
+    "__kvmalloc_node_noprof": 39120,
+    "npu:npu_run": 36720,
+    "__free_pages_ok": 34245,
+    "free_tail_page_prepare": 33216,
+    "npu:npu_pieces": 22131,
+    "kernel_init_pages": 19128
+   },
+   "caches": {
+    "arch_sync_dma_for_cpu": 100656,
+    "arch_sync_dma_for_device": 22896,
+    "npu:npu_sync": 17568,
+    "__dma_sync_single_for_cpu": 12720,
+    "__dma_sync_single_for_device": 7632
+   },
+   "firmware": {
+    "firmware": 6686
+   }
+  }
+ },
+ "without rows on hart 0": {
+  "commands": 149454,
+  "interrupts": 8066,
+  "jobs": 72,
+  "pieces": 7962,
+  "instructions": {
+   "other tasks": 52132499,
+   "sleep and wake": 30312253,
+   "push": 8338083,
+   "copy and memory": 1025788,
+   "check": 3772704,
+   "caches": 1010892,
+   "firmware": 8403
+  },
+  "count.c": 96374774,
+  "functions": {
+   "other tasks": {
+    "__schedule": 2320329,
+    "psi_group_change": 1871879,
+    "do_raw_spin_lock": 1683500,
+    "try_to_wake_up": 1422754,
+    "sched_clock": 1273891,
+    "enqueue_task_fair": 1071462,
+    "update_load_avg": 1041329,
+    "enqueue_entity": 975505
+   },
+   "sleep and wake": {
+    "__schedule": 2099344,
+    "dequeue_entity": 1158476,
+    "do_raw_spin_lock": 1142540,
+    "lock_timer_base": 1140042,
+    "psi_group_change": 1038850,
+    "psi_task_switch": 990795,
+    "sched_balance_newidle": 903151,
+    "dequeue_entities": 902839
+   },
+   "push": {
+    "npu:npu_execute": 7687449,
+    "npu:npu_feed.isra.0": 650634
+   },
+   "copy and memory": {
+    "npu:npu_pieces": 547248,
+    "clear_page": 144840,
+    "fallback_scalar_usercopy_sum_enabled": 44121,
+    "__kvmalloc_node_noprof": 38790,
+    "__free_pages_ok": 36810,
+    "npu:npu_run": 36720,
+    "free_tail_page_prepare": 35094,
+    "kernel_init_pages": 20391
+   },
+   "check": {
+    "npu:npu_check.constprop.0": 3772704
+   },
+   "caches": {
+    "__dma_sync_single_for_cpu": 421986,
+    "npu:npu_sync": 318726,
+    "arch_sync_dma_for_cpu": 239652,
+    "arch_sync_dma_for_device": 22896,
+    "__dma_sync_single_for_device": 7632
+   },
+   "firmware": {
+    "firmware": 8403
+   }
+  }
+ }
+}

@@ -20,8 +20,9 @@ from neg_driver import copy  # noqa: E402
 from neg_npu import changed  # noqa: E402
 
 OUT = ROOT / "build/neg/platform-coherence"
-ONE, FOUR, RULES = "one-16", "four-16", "rules"
-driver, program = copy("--driver", "sw/npu/driver", "npu.c"), copy("--rules", "platform/coherence_test", "main.c")
+ONE, FOUR, RULES, L8 = "one-16", "four-16", "rules", "llm-int8-16"
+driver, program, user = copy("--driver", "sw/npu/driver", "npu.c"), copy("--rules", "platform/coherence_test", "main.c"), copy("--test", "sw/npu/test", "main.c")
+runtime = copy("--llm", "sw/llm", "matmul_npu.c")
 
 
 def modules(d):
@@ -71,7 +72,10 @@ ANY = r"(None|\('[\w-]+', '\w+'\))"
 BEFORE = "		npu_sync(npu, &in, true);\n		npu_sync(npu, &out, true);\n		ret = npu_execute(npu, c, job->n_commands, &in, &out);\n"
 RUN = BEFORE.splitlines(keepends=True)
 AFTER = "		npu_sync(npu, &in, false);\n		npu_sync(npu, &out, false);\n"
-SIZE = "const size_t size = (size_t)s->piece[i].beats * npu->dim;"
+SIZE = "const size_t size = (size_t)s->piece[i].beats * npu->dim,"
+KEPT = "kept = (size_t)s->piece[i].kept * npu->dim;"
+CLEAN = "  IS(WITH((in[0].kept = 2 * dim, out[0].kept = dim)), 0);            // nothing written since"
+NEW = "	dma_sync_single_for_device(npu->dev, b->dma, b->size, DMA_TO_DEVICE);\n"
 HOOK = "if (rv_npu_watch) rv_npu_watch(name()"
 CASES = [  # name, item, what to break, how, the reason; None: it has to PASS
     ("the driver does not clean the inputs", ONE, driver, (BEFORE, RUN[1] + RUN[2]), only("npu-read-dirty")),
@@ -82,13 +86,26 @@ CASES = [  # name, item, what to break, how, the reason; None: it has to PASS
     ("the driver invalidates the outputs before the job", ONE, driver, (BEFORE, RUN[0] + RUN[1] + "		npu_sync(npu, &out, false);\n" + RUN[2], AFTER, ""), only("cpu-read-stale")),
     ("the driver takes care of the first piece only", ONE, driver, ("	for (i = 0; i < s->count; i++) {\n		const size_t size", "	for (i = 0; i < min(s->count, 1u); i++) {\n		const size_t size"),
      r"\d+ reports; of the first \d+: \{('(npu-read-dirty|npu-write-dirty|cpu-read-stale)': \d+(, )?){3}\}, first .*(?<!all\))"),
-    ("the driver leaves out the last row of a piece", ONE, driver, (SIZE, SIZE.replace(";", " - npu->dim;")), r"\d+ reports; of the first \d+: .*(?<!all\))"),
+    ("the driver leaves out the last row of a piece", ONE, driver, (SIZE, SIZE.replace("npu->dim,", "npu->dim - npu->dim,")), r"\d+ reports; of the first \d+: .*(?<!all\))"),
     ("the driver has the wrong direction for the outputs", ONE, driver, (".done = OUT_DONE, .dir = DMA_FROM_DEVICE", ".done = OUT_DONE, .dir = DMA_TO_DEVICE"), only("cpu-read-stale")),
     ("Linux takes the array for coherent", ONE, driver, ("	npu->dim = readl(npu->regs + DIM);", "	dev->dma_coherent = true;\n	npu->dim = readl(npu->regs + DIM);"),
      r"\d+ reports; of the first \d+: .*(?<!all\))"),
 
+    ("the program keeps what it has written", ONE, user, ("  IS(RUN(good), 0);\n  for", "  IS(WITH(in[0].kept = 2 * dim), 0);\n  for"), r"\d+ reports; of the first \d+: \{'npu-read-dirty': \d+\}, first .*"),
+    ("the program keeps one line too many", ONE, user, ("IS(WITH(in[0].kept = dim), 0);", "IS(WITH(in[0].kept = dim + 4), 0);"), r"1 reports; of the first 1: \{'npu-read-dirty': 1\}, first .*"),
+    ("the program keeps an output that it has written", ONE, user, (CLEAN, "  *(volatile u8 *)b.at = 1;\n" + CLEAN), r"1 reports; of the first 1: \{'npu-write-dirty': 1\}, first .*"),
+    ("the driver keeps one line too many", ONE, driver, (KEPT, KEPT.replace(";", " + 64;")), r"\d+ reports; of the first \d+: \{'npu-read-dirty': \d+, 'npu-write-dirty': \d+\}, first .*"),
+    ("the driver cleans only as much as is kept", ONE, driver, ("offset + kept, size - kept, s->dir", "offset, size - kept, s->dir"), r"6 reports; of the first 6: \{'npu-read-dirty': 4, 'npu-write-dirty': 2\}, first .*"),
+    ("the driver cleans no output of which something is kept", ONE, driver, ("if (for_device && kept < size)", "if (for_device && kept < size && (s->dir == DMA_TO_DEVICE || !kept))"), r"2 reports; of the first 2: \{'npu-write-dirty': 2\}, first .*"),
+    ("the runtime keeps one output too many", L8, runtime, ("(n + 1) * D <= x->old_out ?", "(n + 1) * D <= x->old_out + 1 ?"), r"\d+ reports; of the first \d+: \{'npu-read-dirty': \d+\}, first .*"),
+    ("the runtime does not say that there are new keys", L8, runtime, ("  if (out0 < x->old_out) x->old_out = out0;\n", ""), r"\d+ reports; of the first \d+: \{'npu-read-dirty': \d+\}, first .*"),
+    ("the runtime does not say that there are new values", L8, runtime, ("  if (in0 < x->old_in) x->old_in = in0;\n", ""), r"\d+ reports; of the first \d+: \{'npu-read-dirty': \d+\}, first .*"),
+    ("the runtime writes weights and does not say so", L8, runtime, ("  const u32 per = inputs(x), halves", "  if (x->old_out) *(volatile s8 *)(weights.at + x->packed) = weights.at[x->packed];\n  const u32 per = inputs(x), halves"), r"\d+ reports; of the first \d+: \{'npu-read-dirty': \d+\}, first .*"),
+    ("the runtime writes into its outputs", L8, runtime, ("      nc = ni = 0, first = n + 1;\n", "      nc = ni = 0, first = n + 1, *(volatile s8 *)output.at = 0;\n"), r"\d+ reports; of the first \d+: \{'npu-write-dirty': \d+\}, first .*"),
+    ("the driver does not clean new memory", ONE, driver, (NEW, ""), r"12 reports; of the first 12: \{'npu-read-dirty': 8, 'npu-write-dirty': 4\}, first .*"),
+    ("the driver cleans the first page of new memory", ONE, driver, (NEW, NEW.replace("b->size", "PAGE_SIZE")), r"dirty-lines-cleaned: \d+, not \d+"),
     ("the driver forgets the outputs of a job that was killed", "killed", driver, ("		npu_sync(npu, &out, false);\n", "		if (!ret)\n			npu_sync(npu, &out, false);\n"), only("cpu-read-stale")),
-    ("the plugin watches two harts only", ONE, plugin, ("    if (addr - RAM >= ram) {\n        return;\n    }\n    for", "    if (addr - RAM >= ram || hart > 1) {\n        return;\n    }\n    for"),
+    ("the plugin watches two harts only", FOUR, plugin, ("    if (addr - RAM >= ram) {\n        return;\n    }\n    for", "    if (addr - RAM >= ram || hart > 1) {\n        return;\n    }\n    for"),
      r"dirty-lines-cleaned: \d+, not \d+(; stale-lines-invalidated: .*)?"),
     ("the plugin watches the harts below 4 GiB only", FOUR, plugin, ("    if (addr - RAM >= ram) {\n        return;\n    }\n    for", "    if (addr >> 32 || addr - RAM >= ram) {\n        return;\n    }\n    for"),
      r"dirty-lines-cleaned: \d+, not \d+(; stale-lines-invalidated: .*)?"),
@@ -146,7 +163,7 @@ def main():
     pick = [c for c in CASES if not sys.argv[1:] or any(w in c[0] for w in sys.argv[1:])]  # words of names, to try a few
     shutil.rmtree(OUT, ignore_errors=True)
     check_npu.make_vectors(OUT / "vectors")
-    base = run(OUT / "base", [ONE, FOUR, "killed", RULES], [])
+    base = run(OUT / "base", [ONE, FOUR, "killed", RULES, L8], [])
     if {s for s, _ in base.values()} != {"PASS"}:
         print(f"baseline is not PASS: {base}")
         return 1

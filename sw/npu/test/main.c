@@ -148,7 +148,7 @@ static void driver(const char *dev, struct result *r, u32 dim, long trouble) {
   IS(WITH(c[1].push |= ACCUM), -EINVAL), IS(WITH(c[2].acc = 1), -EINVAL);
   IS(WITH(j.n_commands = 0), -EINVAL), IS(WITH(j.commands = 8), -EFAULT), IS(WITH(j.in = 8), -EFAULT), IS(WITH(j.out = 8), -EFAULT);
   IS(WITH(in[0].beats--), -EINVAL), IS(WITH(in[0].beats++), -EINVAL), IS(WITH(out[0].beats--), -EINVAL), IS(WITH(out[0].beats++), -EINVAL);
-  IS(WITH(in[0].beats = 0), -EINVAL), IS(WITH(j.n_in = 0), -EINVAL), IS(WITH(j.n_out = 0), -EINVAL);
+  IS(WITH(in[0].kept = 2 * dim + 1), -EINVAL), IS(WITH(out[0].kept = dim + 1), -EINVAL), IS(WITH(in[0].beats = 0), -EINVAL), IS(WITH(j.n_in = 0), -EINVAL), IS(WITH(j.n_out = 0), -EINVAL);
   IS(WITH(out[0].offset = a.offset + a.size - dim), -EINVAL);        // from one buffer into the next
   IS(WITH(out[0].offset = b.offset + b.size), -EINVAL), IS(WITH(out[0].offset = ~0ul - dim), -EINVAL);
   IS(WITH(c[1].push &= ~WLOAD), -EINVAL), IS(RUN(store), -EINVAL);   // what was refused has left no weights and no rows
@@ -166,6 +166,13 @@ static void driver(const char *dev, struct result *r, u32 dim, long trouble) {
   IS(WITH((c[1].sp = 1, c[1].push = sp << 16 | LOAD, in[0].beats += sp)), -EINVAL);
   IS(WITH((c[1].acc = 1, c[1].push = acc << 16 | STORE, out[0].beats += acc)), -EINVAL);
   IS(WITH(c[1].push &= ~WLOAD), 0), IS(WITH(c[1].push |= ACCUM), 0), IS(RUN(store), 0);  // now it has
+  IS(WITH((in[0].kept = 2 * dim, out[0].kept = dim)), 0);            // nothing written since the last job: nothing to clean
+  for (u32 i = dim * dim; i < 2 * dim * dim; i++) *(volatile u8 *)&a.at[i] += 1;
+  IS(WITH(in[0].kept = dim), 0);                                     // only the second half is written
+  for (u32 i = 0; i < dim * dim; i++) IS(b.at[i], (u8)(i / dim * 7 + i % dim * 13 + 2));
+  for (u32 i = dim * dim / 2; i < dim * dim; i++) *(volatile u8 *)&b.at[i] = 0;
+  IS(WITH((in[0].kept = 2 * dim, out[0].kept = dim / 2)), 0);        // the same for the output: its old second half must not come back
+  for (u32 i = 0; i < dim * dim; i++) IS(b.at[i], (u8)(i / dim * 7 + i % dim * 13 + 2));
   // a new user finds an array and memory without anything of the old one
   sys(MUNMAP, (long)a.at, a.size, 0, 0, 0, 0), close(fd);
   IS(open(dev), -EBUSY);                                             // the memory is still mapped
@@ -178,7 +185,8 @@ static void driver(const char *dev, struct result *r, u32 dim, long trouble) {
   for (u64 i = 0; i < a.size; i++) dirty |= a.at[i];
   for (u64 i = 0; i < b.size; i++) dirty |= b.at[i];
   IS(dirty, 0);
-  IS(RUN(store), -EINVAL), IS(WITH(c[1].push &= ~WLOAD), -EINVAL), IS(RUN(good), 0);
+  IS(RUN(store), -EINVAL), IS(WITH(c[1].push &= ~WLOAD), -EINVAL);
+  IS(WITH((in[0].kept = 2 * dim, out[0].kept = dim)), 0), IS(RUN(good), 0);  // new memory is clean, whoever had it before
   sys(MUNMAP, (long)a.at, a.size, 0, 0, 0, 0), sys(MUNMAP, (long)b.at, b.size, 0, 0, 0, 0), close(fd);
 }
 

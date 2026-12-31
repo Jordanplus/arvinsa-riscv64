@@ -65,7 +65,7 @@ static float expo(float x) {                                         // e^x = 2^
 // ---------- products ----------
 static u32 groups(const struct matrix *m) { return (m->in + m->group - 1) / m->group; }
 
-static const s32 *product(const s8 *a, u32 rows, const struct matrix *m) {
+static const s32 *product(const s8 *a, u32 rows, struct matrix *m) {
   if ((u64)rows * groups(m) * m->out > room) die("product too large", rows);
   if (how & NPU) npu_matmul(a, rows, m, sums);
   if (how & CPU) cpu_matmul(a, rows, m, how == BOTH ? again : sums);
@@ -83,7 +83,7 @@ PART static float quantize(const float *x, u32 n, s8 *q) {                // ret
   return s;
 }
 
-PART static void linear(const float *x, u32 rows, const struct part *p, float *y) {
+PART static void linear(const float *x, u32 rows, struct part *p, float *y) {
   const u32 in = p->m.in, out = p->m.out, g = groups(&p->m);
   for (u32 i = 0; i < rows; i++) row_scale[i] = quantize(x + (u64)i * in, in, bytes + (u64)i * in);
   const s32 *r = product(bytes, rows, &p->m);
@@ -111,7 +111,7 @@ PART static void rotate(float *x, u32 at) {                               // one
   for (u32 k = 0; k < half; k++) { const float a = x[k], b = x[k + half]; x[k] = a * c[k] - b * s[k], x[k + half] = b * c[k] + a * s[k]; }
 }
 
-PART static void attention(const struct layer *l, struct cache *c, const float *x, u32 rows, u32 at, float *y) {
+PART static void attention(struct layer *l, struct cache *c, const float *x, u32 rows, u32 at, float *y) {
   static float *q, *k, *v, *o, *w;
   const u32 d = h->d, heads = h->heads, kv = h->kv, twins = heads / kv, all = at + rows;
   if (!q) q = memory(BATCH * heads * d * 4), k = memory(BATCH * kv * d * 4), v = memory(BATCH * kv * d * 4), o = memory(BATCH * heads * d * 4), w = memory((u64)h->tokens * 4);
@@ -151,7 +151,7 @@ PART static void attention(const struct layer *l, struct cache *c, const float *
   linear(o, rows, &l->o, y);
 }
 
-PART static void feed(const struct layer *l, const float *x, u32 rows, float *y) {
+PART static void feed(struct layer *l, const float *x, u32 rows, float *y) {
   static float *g, *u;
   if (!g) g = memory(BATCH * h->inter * 4), u = memory(BATCH * h->inter * 4);
   linear(x, rows, &l->gate, g), linear(x, rows, &l->up, u);
@@ -177,7 +177,7 @@ PART static void forward(const u32 *token, u32 rows, u32 at, float *logits) {  /
 static const u64 *next;
 static const void *tensor(void) { return (const char *)h + *next++; }
 static struct part part(u32 in, u32 out, u32 bits) {
-  struct part p = { { tensor(), in, out, in, bits == 4 ? 128 : in, bits, 0, 0 }, 0 };
+  struct part p = { { tensor(), in, out, in, bits == 4 ? 128 : in, bits, 0, 0, 0, 0 }, 0 };
   p.s = tensor();
   return p;
 }
@@ -195,7 +195,7 @@ PART static void load(u32 longest) {
   const u32 length = (longest + 127) & -128, caches = h->layers * h->kv;
   cache = memory(caches * sizeof *cache);
   for (struct cache *c = cache; c < cache + caches; c++)
-    c->k = (struct matrix){ memory((u64)length * h->d), h->d, length, h->d, h->d, INT8, 0, 0 }, c->v = (struct matrix){ memory((u64)length * h->d), length, h->d, length, length, INT8, 0, 0 },
+    c->k = (struct matrix){ memory((u64)length * h->d), h->d, length, h->d, h->d, INT8, 0, 0, ~0u, ~0u }, c->v = (struct matrix){ memory((u64)length * h->d), length, h->d, length, length, INT8, 0, 0, ~0u, ~0u },  // new memory is clean, and each step ends with all of it clean again
     c->ks = memory(length * 4), c->vs = memory(length * 4);
   // sums: BATCH rows of the widest layer, two heads for each key, or one row of the head
   const u32 wide = h->bits == 4 ? h->inter / 128 * h->hidden : h->inter;

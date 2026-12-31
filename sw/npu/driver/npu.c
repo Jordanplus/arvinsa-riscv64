@@ -202,7 +202,7 @@ static int npu_pieces(struct npu *npu, struct stream *s, u64 user, u64 beats)
 		struct npu_piece *p = &s->piece[i];
 
 		b = npu_find(npu, p->offset, (u64)p->beats * npu->dim);
-		if (!b || !p->beats || p->beats > beats)
+		if (!b || !p->beats || p->beats > beats || p->kept > p->beats)
 			return -EINVAL;
 		beats -= p->beats;
 		p->offset = b->dma + (p->offset - b->offset);
@@ -215,11 +215,11 @@ static void npu_sync(struct npu *npu, const struct stream *s, bool for_device)
 	u32 i;
 
 	for (i = 0; i < s->count; i++) {
-		const size_t size = (size_t)s->piece[i].beats * npu->dim;
+		const size_t size = (size_t)s->piece[i].beats * npu->dim, kept = (size_t)s->piece[i].kept * npu->dim;
 
-		if (for_device)
-			dma_sync_single_for_device(npu->dev, s->piece[i].offset, size, s->dir);
-		else
+		if (for_device && kept < size)
+			dma_sync_single_for_device(npu->dev, s->piece[i].offset + kept, size - kept, s->dir);
+		if (!for_device)
 			dma_sync_single_for_cpu(npu->dev, s->piece[i].offset, size, s->dir);
 	}
 }
@@ -337,12 +337,13 @@ static int npu_new_buffer(struct npu *npu, struct npu_alloc *a)
 	if (!b)
 		return -ENOMEM;
 	b->size = PAGE_ALIGN(a->size);
-	/* comes cleared; the zeros may still be in the caches, npu_sync() cleans what a job names */
 	b->page = dma_alloc_pages(npu->dev, b->size, &b->dma, DMA_BIDIRECTIONAL, GFP_KERNEL | __GFP_NOWARN);
 	if (!b->page) {
 		kfree(b);
 		return -ENOMEM;
 	}
+	/* It comes cleared, but the zeros may still be in the caches, and what another program has left in the memory. `kept` must not show that */
+	dma_sync_single_for_device(npu->dev, b->dma, b->size, DMA_TO_DEVICE);
 	b->offset = npu->next;
 	npu->next += b->size;
 	mutex_lock(&npu->list_lock);

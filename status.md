@@ -28,15 +28,15 @@
 | `make platform-npu` | PASS，6/6（2026-12-31）；`open-npu` 運算單元（規格書 1.4）自己的測試向量，INT8、INT4 與 INT8 乘 INT4 weight，在平台上用 DMA 與中斷重播，逐 byte 相同；單一陣列三種大小，多個陣列三種組合 |
 | `make neg-platform-npu` | 34/34 PASS；其中 7 項是獨立的反向驗證找出漏洞後補的，3 項是 E2-1 加的佇列中斷 |
 | `make platform-driver` | PASS，9/9（2026-12-31）；同一批向量在 8 個 hart 的 Linux 下經由 driver 執行，逐 byte 相同；含三種出錯後的復原。漏清 cache 由 `make platform-coherence` 檢查，其他限制在 `platform/README.md` |
-| `make neg-platform-driver` | 41/41 PASS |
-| `make platform-coherence` | PASS，10/10（2026-12-31）；driver 該清、該失效 cache 的地方都做了。檢查器自己先通過 340 個已知答案的案例。規則與看不到的事在 `docs/arch/coherence.md` |
-| `make neg-platform-coherence` | 42/42 PASS；其中 3 項是獨立審查找出漏洞後補的 |
+| `make neg-platform-driver` | 43/43 PASS |
+| `make platform-coherence` | PASS，12/12（2026-12-31）；driver 該清、該失效 cache 的地方都做了。檢查器自己先通過 340 個已知答案的案例。規則與看不到的事在 `docs/arch/coherence.md` |
+| `make neg-platform-coherence` | 55/55 PASS；其中一部分是三次獨立審查找出漏洞後補的 |
 | `make platform-llm` | PASS，7/7（2026-12-31）；Qwen3-0.6B，INT8 與 INT4，在平台的 Linux 上，NPU 與純 CPU 的每個 token、每個 logit 的每個 bit 都相同；浮點部分和 Mac 上的模擬比對。限制列在 `platform/README.md` |
 | `make neg-platform-llm` | 37/37 PASS；其中 5 項是獨立的反向驗證找出漏洞後補的 |
 | `make platform-count` | PASS，18/18（2026-12-30）；`make count` 的 guest 與已知答案，在 qbox 平台上跑。限制列在 `platform/README.md` |
 | `make neg-platform-count` | 13/13 PASS |
 | `make platform-traffic` | PASS，13/13（2026-12-31）；NPU 的命令、DMA 的 byte 數、`cbo.*` 與 CPU 指令數，各有已知答案；driver 等 NPU 時沒有輪詢。限制列在 `platform/README.md` |
-| `make neg-platform-traffic` | 50/50 PASS |
+| `make neg-platform-traffic` | 58/58 PASS |
 | `make traffic-llm` | PASS，2/2（2026-12-31）；完整的 28 層，INT8 與 INT4，數字在 [`docs/analysis/2026-12-31_llm-counts.md`](docs/analysis/2026-12-31_llm-counts.md)。是事件的數目，不是時間 |
 | `make platform-map` | PASS，4/4（2026-12-31）；`docs/arch/platform.md` 的表和平台程式、device tree 一致 |
 | `make neg-platform-map` | 30/30 PASS |
@@ -154,11 +154,13 @@
 | D48 | INT4：先在 `open-npu` 加「INT4 weight 配 INT8 輸入」的模式，再更新釘住的版本 |
 | D49 | INT4 weight 每 128 個輸入共用一個 scale |
 | D50 | E2-2 的純 CPU 參考：同一個 runtime，只換掉矩陣乘法 |
-| D51 | driver 對沒有人改寫過的 weight 只清一次 cache，由程式註明；還沒實作（E2-4a） |
+| D51 | driver 對沒有人改寫過的 weight 只清一次 cache，由程式註明 |
 | D52 | NPU 與 CPU 都開放，不做成公司私有 |
 | D53 | 公開的 repo 只放乾淨的快照，不帶歷史，不含 private repo 的內容 |
 | D54 | 自己寫的部分用 Apache-2.0；driver 仍是 GPL-2.0 |
 | D3' | 目標是虛擬平台上 CPU 加 NPU 加 DDR 的模型層級架構探討；不做商用 IP，不做 RTL |
+| D55 | 程式說明每一段前面多少列沒有寫過，driver 只清後面的；KV cache 只清新的部分，輸出在工作前不清 |
+| D56 | 先細查送命令的成本（E2-4b），再決定要不要改 NPU 或 driver |
 
 ## 目前缺口
 
@@ -202,4 +204,4 @@ P2-T 完成（2026-12-28）：Yosys、OpenROAD、ASAP7、gem5、XS-GEM5 都裝�
 
 Gate A 之前能做的試驗都做完了。還沒有具名的目標客戶，不進 P2 的其他工作（D37）。使用者 2026-12-28 確認維持這個裁決，先停在這裡；有具名客戶時從 Gate A 接續。
 
-**2026-12-30**：使用者提出新方向並裁決（D1'、D13'、D37'、D41–D44），見最上面一段。當天完成的只有分析與草案（[`docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html`](docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html)），事實與數字經一次獨立的反向驗證後修正；沒有執行任何模擬。`open-npu` 那邊暫停把運算單元送進 RTL 產生流程，並加一條終端的探討線，決策記在它自己的計畫文件。同一天使用者核定階段草案（D45），並指定核心型態與參考核心（D16'）；project-plan.md 的 §0、§3、§5、§6、§8、§9 與 task-list.md 已照此改寫。E0 同一天完成：釘住 `open-npu` 與 qbox v7.4.6，`open-npu` 的 regression 14/14，負載的主要設定已裁決（D46）。E1-1 到 E1-3 也在同一天完成：qbox 的 hart 能選三級設定並通過 isa-probe，8 個 hart 開得了 Ubuntu 26.04（[`platform/README.md`](platform/README.md)）。E1-4 也完成：NPU 陣列接上平台。E1-5 也完成：計數 plugin 在平台上通過已知答案測試；過程中發現測試用的 guest 有一個 race（在平台上 35 次有 4 次誤報 FAIL，計數本身都對），已修好。E1-6 的平台文件是 [`docs/arch/platform.md`](docs/arch/platform.md)。E1-7 也完成：E1 [出關](docs/phase_exit/e1.md)，六個條件都通過，平台的檢查與反向測試都在乾淨副本重跑過；沒跑的項目列在紀錄第 4 節。E2-1 也完成：Linux 的 NPU driver（[`sw/npu/README.md`](sw/npu/README.md)），結果和裸機逐 byte 相同；獨立審查找到一個隔離的洞（下一個程式讀得到上一個留在陣列裡的結果），已修好並有反向測試。E2-2（runtime 與模型轉換）：模型選定 Qwen3-0.6B（D47）；INT4 用的模式已加進 `open-npu`（D48，它的 D29），釘住的版本已更新到 `3f0d2e1`，平台與 driver 的檢查用新版的測試向量重跑過。**2026-12-31：E2-2 完成**：模型轉換、runtime 與純 CPU 的參考都在 [`sw/llm/`](sw/llm/README.md)，`make platform-llm` 7/7，反向測試 37/37。獨立審查的 session 中途關閉，沒有交出報告；它植入後存活的錯誤已逐一補進檢查，它列的其他題目沒有全部做完。**E2-3 完成（2026-12-31）**：[`docs/arch/coherence.md`](docs/arch/coherence.md) 初稿與檢查器，`make platform-coherence` 10/10，反向測試 42/42；拿掉 driver 任何一次必要的清或失效都會 FAIL。經一次獨立審查，找到的漏洞已補，補不了的寫進文件。語言模型的 runtime 只留一層時也是零報告（一次性）。順帶發現：driver 每個工作都把 weight 重新清一次，約一半的 `cbo.clean` 是多餘的，要不要改等 E2-4 的計數。**E2-4 完成（2026-12-31）**：計數與「driver 沒有輪詢」的檢查，`make platform-traffic` 13/13，反向測試 50/50。Qwen3-0.6B 回答階段每個 token，NPU 用 DMA 搬 610 MB（INT8）或 402 MB（INT4），九成以上是 weight；`cbo.*` 也有九成以上是重複清 weight，所以使用者裁決只清一次（D51）。經一次獨立審查，沒有找到數錯的地方，找到的漏洞已補。使用者同一天裁決 NPU 與 CPU 都開放（D52–D54），並把目標定為模型層級的架構探討（D3'）。下一步是 E2-4a（weight 只清一次）。同一天稍後使用者再指定只做大核、不做小核，寬度也對齊 Cortex-A725，取消 dual-issue（D44'）。要向使用者確認的一點記在 D16'：原話含「亂序排程與退休」，一般的亂序核心是循序退休。
+**2026-12-30**：使用者提出新方向並裁決（D1'、D13'、D37'、D41–D44），見最上面一段。當天完成的只有分析與草案（[`docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html`](docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html)），事實與數字經一次獨立的反向驗證後修正；沒有執行任何模擬。`open-npu` 那邊暫停把運算單元送進 RTL 產生流程，並加一條終端的探討線，決策記在它自己的計畫文件。同一天使用者核定階段草案（D45），並指定核心型態與參考核心（D16'）；project-plan.md 的 §0、§3、§5、§6、§8、§9 與 task-list.md 已照此改寫。E0 同一天完成：釘住 `open-npu` 與 qbox v7.4.6，`open-npu` 的 regression 14/14，負載的主要設定已裁決（D46）。E1-1 到 E1-3 也在同一天完成：qbox 的 hart 能選三級設定並通過 isa-probe，8 個 hart 開得了 Ubuntu 26.04（[`platform/README.md`](platform/README.md)）。E1-4 也完成：NPU 陣列接上平台。E1-5 也完成：計數 plugin 在平台上通過已知答案測試；過程中發現測試用的 guest 有一個 race（在平台上 35 次有 4 次誤報 FAIL，計數本身都對），已修好。E1-6 的平台文件是 [`docs/arch/platform.md`](docs/arch/platform.md)。E1-7 也完成：E1 [出關](docs/phase_exit/e1.md)，六個條件都通過，平台的檢查與反向測試都在乾淨副本重跑過；沒跑的項目列在紀錄第 4 節。E2-1 也完成：Linux 的 NPU driver（[`sw/npu/README.md`](sw/npu/README.md)），結果和裸機逐 byte 相同；獨立審查找到一個隔離的洞（下一個程式讀得到上一個留在陣列裡的結果），已修好並有反向測試。E2-2（runtime 與模型轉換）：模型選定 Qwen3-0.6B（D47）；INT4 用的模式已加進 `open-npu`（D48，它的 D29），釘住的版本已更新到 `3f0d2e1`，平台與 driver 的檢查用新版的測試向量重跑過。**2026-12-31：E2-2 完成**：模型轉換、runtime 與純 CPU 的參考都在 [`sw/llm/`](sw/llm/README.md)，`make platform-llm` 7/7，反向測試 37/37。獨立審查的 session 中途關閉，沒有交出報告；它植入後存活的錯誤已逐一補進檢查，它列的其他題目沒有全部做完。**E2-3 完成（2026-12-31）**：[`docs/arch/coherence.md`](docs/arch/coherence.md) 初稿與檢查器，`make platform-coherence` 10/10，反向測試 42/42；拿掉 driver 任何一次必要的清或失效都會 FAIL。經一次獨立審查，找到的漏洞已補，補不了的寫進文件。語言模型的 runtime 只留一層時也是零報告（一次性）。順帶發現：driver 每個工作都把 weight 重新清一次，約一半的 `cbo.clean` 是多餘的，要不要改等 E2-4 的計數。**E2-4 完成（2026-12-31）**：計數與「driver 沒有輪詢」的檢查，`make platform-traffic` 13/13，反向測試 50/50。Qwen3-0.6B 回答階段每個 token，NPU 用 DMA 搬 610 MB（INT8）或 402 MB（INT4），九成以上是 weight；`cbo.*` 也有九成以上是重複清 weight，所以使用者裁決只清一次（D51）。經一次獨立審查，沒有找到數錯的地方，找到的漏洞已補。使用者同一天裁決 NPU 與 CPU 都開放（D52–D54），並把目標定為模型層級的架構探討（D3'）。**E2-4a 完成（2026-12-31）**：沒寫過的資料不重清 cache（D51、D55），回答階段每個 token 的 `cbo.*` 從 957 萬次降到 9.5 萬次（INT8）、從 652 萬次降到 28.8 萬次（INT4）。經兩次獨立審查，沒有找到做錯的地方；第二次找到兩種植入後檢查不出來的錯誤，已補上測試與反向測試。**E2-4b 量完（2026-12-31）**：核心為送命令執行的指令，76% 和中斷有關，只看算在程式頭上的部分則是檢查命令與「睡著與醒來」各約 42%（只留一層；`docs/analysis/2026-12-31_llm-counts.md` 第 4 節，經一次獨立審查更正）。要不要改 driver 或 NPU，等使用者裁決；之後是 E2-5。同一天稍後使用者再指定只做大核、不做小核，寬度也對齊 Cortex-A725，取消 dual-issue（D44'）。要向使用者確認的一點記在 D16'：原話含「亂序排程與退休」，一般的亂序核心是循序退休。

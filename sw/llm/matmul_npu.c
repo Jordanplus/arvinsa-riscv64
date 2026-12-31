@@ -48,7 +48,9 @@ u64 npu_bytes(struct matrix *x) {
   return UP(x->out, D) * x->step;
 }
 
-void npu_pack(const struct matrix *x, u32 out0, u32 outs, u32 in0, u32 ins) {
+void npu_pack(struct matrix *x, u32 out0, u32 outs, u32 in0, u32 ins) {
+  if (out0 < x->old_out) x->old_out = out0;
+  if (in0 < x->old_in) x->old_in = in0;
   for (u32 n = out0; n < out0 + outs; n++) {
     const s8 *w = x->w + (u64)n * x->stride;
     s8 *to = weights.at + x->packed + n / D * x->step + n % D;
@@ -60,7 +62,7 @@ void npu_pack(const struct matrix *x, u32 out0, u32 outs, u32 in0, u32 ins) {
   }
 }
 
-void npu_matmul(const s8 *a, u32 rows, const struct matrix *x, s32 *r) {
+void npu_matmul(const s8 *a, u32 rows, struct matrix *x, s32 *r) {
   const u32 per = inputs(x), halves = per / D, ka = UP(x->in, D), groups = UP(x->in, x->group), tiles = UP(x->group, per);
   const u32 sp = 128 * D - 2 * TILES * D, columns = UP(x->out, D);
   u32 most = sp / ka < 16 * D ? sp / ka : 16 * D;                    // rows of A that fit at once, and of the accumulator
@@ -88,9 +90,11 @@ void npu_matmul(const s8 *a, u32 rows, const struct matrix *x, s32 *r) {
                                             (t % tiles || h ? ACCUM : 0) | (halves == 2 ? W4 : 0) | (h ? WHI : 0) };
         if (t + 1 == all || (t + 1) % (kept * tiles) == 0) c[nc++] = (struct npu_command){ 0, 0, (g % kept + 1) * m << 16 | INT32 | STORE };
       }
-      in[ni++] = (struct npu_piece){ weights.offset + x->packed + n * x->step, all * D, 0 };
+      const u32 old = (n + 1) * D <= x->old_out ? ~0u : x->bits == 8 ? x->old_in : x->old_in / per * D;  // rows
+      in[ni++] = (struct npu_piece){ weights.offset + x->packed + n * x->step, all * D, old < all * D ? old : all * D };
       if (n + 1 < columns && n + 1 - first < room && nc + longest <= COMMANDS) continue;
-      struct npu_piece out = { output.offset, (n + 1 - first) * groups * m * 4, 0 };
+      const u32 beats = (n + 1 - first) * groups * m * 4;
+      struct npu_piece out = { output.offset, beats, beats };         // nobody writes there but the array
       const struct npu_job job = { (u64)c, (u64)in, (u64)&out, nc, ni, 1, 0 };
       const long e = sys(IOCTL, fd, NPU_RUN, (long)&job, 0, 0, 0);
       if (e) die("NPU_RUN", e);
@@ -103,5 +107,6 @@ void npu_matmul(const s8 *a, u32 rows, const struct matrix *x, s32 *r) {
             for (u32 k = 0; k < D && v * D + k < x->out; k++) r[((u64)(m0 + i) * groups + g) * x->out + v * D + k] = from[k];
       nc = ni = 0, first = n + 1;
     }
+    x->old_out = x->old_in = ~0u;
   }
 }

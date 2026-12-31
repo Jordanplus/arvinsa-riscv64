@@ -98,6 +98,8 @@ CASES = [  # name, machine, what to break, how, the reason
     ("a rule is missing: rows of a STORE", ONE, *rule("			if (!npu_written(a->acc, acc_rows, acc, rows))\n				return -EINVAL;\n			*out", "			*out"), LINE.format("(0|-110)", "-22")),
     ("a rule is missing: no rows", ONE, *rule("		if (!rows)", "		if (0)"), REFUSED),
     ("a rule is missing: no such command", ONE, *rule("		default:\n			return -EINVAL;", "		default:\n			break;"), REFUSED),
+    ("a rule is missing: more kept than there is", ONE, *rule("p->kept > p->beats", "0"), LINE.format("0", "-22")),
+    ("a rule is missing: more kept than there is, of an output", ONE, *rule("p->kept > p->beats", "(p->kept > p->beats && s->dir == DMA_TO_DEVICE)"), LINE.format("0", "-22")),
     ("a rule is missing: too few beats", ONE, *rule("return beats ? -EINVAL : 0;", "return 0;"), LINE.format("-?\\d+", "-22")),
     ("a rule is missing: beyond the memory", ONE, *rule("offset - b->offset <= b->size - size", "1"), LINE.format("-?\\d+", "-22")),
 

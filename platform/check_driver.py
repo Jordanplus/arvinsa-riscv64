@@ -40,7 +40,7 @@ CUTS = (1, 5, 40, 400)
 LEFT_OUT = {d: {"looks at registers": r, "waits until idle": q, "no output allowed now": n, "refused commands": c, "clears of ERROR": e,
                 "writes to other registers": 28, "errors of the bus": 106, "commands without their data": 84, "segments": 3, "cases": 1}
             for d, r, q, n, c, e in ((4, 11690, 2585, 128, 841, 802), (16, 11142, 2564, 137, 833, 794), (64, 7083, 1951, 133, 523, 484))}
-DRIVER = 59  # comparisons in driver() of main.c besides those that depend on DIM; change it together with the program
+DRIVER = 65  # comparisons in driver() of main.c besides those that depend on DIM; change it together with the program
 TIMEOUT = 100
 RAM = {"four-16": 4096}  # MiB; here a part of the memory for the arrays is above 4 GiB, elsewhere (1 GiB) all is below
 # The first job ends badly, and all that follows has to be right: the driver with one change that acts once, the error of the program,
@@ -230,7 +230,7 @@ def check(dims, vectors, files, more, trouble, says, talk=boot.talk):
     got = {(int(u), n): v for u, n, v in re.findall(r"^CASE (\d+) (\S+) (.*)$", text, re.M)}
     units = re.findall(r"^UNIT (\d+) from (\d+) to (\d+)$", text, re.M)
     irqs = re.findall(r"^ *\d+: ([ \d]+?) +SiFive PLIC +(\d+) \w+ +(\w+)\.npu$", text, re.M)
-    want = {(i, n): f"ok {c}" for i, d in enumerate(dims) for n, c in {"driver": DRIVER + d * d + 3 * bool(trouble), **names[i]}.items()}
+    want = {(i, n): f"ok {c}" for i, d in enumerate(dims) for n, c in {"driver": DRIVER + 3 * d * d + 3 * bool(trouble), **names[i]}.items()}
     bad = re.findall(r"^broken: .*$", text, re.M) + [f"array {i} {n}: {got.get((i, n))}, not {want.get((i, n))}" for i, n in sorted({*got, *want}, key=lambda x: (x not in got, x)) if got.get((i, n)) != want.get((i, n))]
     kernel = re.findall(r"^\[ *\d+\.\d+\] (?!cpu\d+: rdtime lacks|reboot: |npu: loading out-of-tree module taints kernel|hrtimer: interrupt took \d+ ns)(.*)$", text.partition("] reboot: ")[0], re.M)  # what comes later is the end of the machine, see linux.py --qemu
     if says:

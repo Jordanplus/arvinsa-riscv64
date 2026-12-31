@@ -32,11 +32,19 @@ struct npu_command {
 	__u32 push;
 };
 
-/* Memory for the next beats of a stream. All of it has to be inside one npu_alloc. */
+/*
+ * Memory for the next beats of a stream. All of it has to be inside one npu_alloc.
+ *
+ * kept: the first beats that the driver need not clean, 0 if in doubt. It cleans all of an npu_alloc at first, and later what a job names
+ * behind `kept`, if the job is not refused. Since then nobody may have written to the cache lines of these beats: not the program, and
+ * nobody for it, as in read(). Only the line that they share with the next beats of the piece may be written: it is cleaned with those.
+ * If somebody has, the array may read what the program had there before, or the output may get lost. It never sees what is not the
+ * program's.
+ */
 struct npu_piece {
 	__u64 offset;
 	__u32 beats;
-	__u32 pad;
+	__u32 kept;
 };
 
 /*
