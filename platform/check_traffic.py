@@ -19,7 +19,9 @@ In all runs of Linux also:
     locks, a number of times that depends on what else the host does, so this is only written down;
   - llm-* also see a loop that reads only the memory. Without cpu_relax() the kernel needs more instructions for the program than MOST allows.
     With it the hart gives way, in QEMU too, so there are few instructions, but the program sleeps less often than SLEPT of the interrupts,
-    also when the cpu_relax() is in a function of the kernel, as in udelay().
+    also when the cpu_relax() is in a function of the kernel, as in udelay();
+  - in llm-* the program runs on the hart that takes the interrupts of the array (D57): otherwise the kernel asks the firmware to wake another
+    one, and the firmware needs more than WAKE instructions for an interrupt.
 That count.c gives instructions to the right process is for platform-count, which runs the same copy of it.
 
 Not a measure of time.
@@ -77,6 +79,7 @@ PLACES = "programs and firmware", "modules", "kernel"  # of the lines relax
 REFILL = 6  # of sw/npu/driver/npu.c: that many entries of the queue are free when it goes on
 NEW = "cbo.flush", "cbo.zero"  # by the kernel, for new memory; not known, so not compared where no region is marked
 SDTRIG = "sdtrig=false,debug=false,num-triggers=0"
+WAKE = 100  # instructions of the firmware for an interrupt. Seen on 2026-12-31: at most 6 with the program on the hart of the interrupts (D57), 1,670 on another, which has to be woken
 SLEPT = 0.98  # of the interrupts have to wake the program. Seen on 2026-12-31: 98.9 % to 99.7 %
 TIMEOUT = 300  # for a run that hangs; without other load the longest needs some 30 s
 
@@ -329,6 +332,9 @@ def llm(name, disk, files, elf, prompt, work, modules, plugins, numbers):
         kernel, most = by_phase(rows).get(PHASES[phase], {}).get("kernel: for the program", 0), int(sum(a * b for a, b in zip(n, MOST)))
         says += f"\n{PHASES[phase]}: {kernel} instructions of the kernel, at most {most}"
         bad += [f"polling: {kernel} instructions of the kernel in {PHASES[phase]}, more than {most}"] * (kernel > most)
+        firmware, n = by_phase(rows).get(PHASES[phase], {}).get("firmware", 0), t.registers.get((phase, 0, IRQ_STATUS), (0, 0))[0]
+        says += f"\n{PHASES[phase]}: {firmware} instructions of the firmware, {n} interrupts"
+        bad += [f"wrong hart: {firmware} instructions of the firmware in {PHASES[phase]}, for {n} interrupts"] * (firmware > WAKE * n)
     slept, interrupts = said.get("times it slept", 0), sum(r for (_, _, reg), (r, _) in t.registers.items() if reg == IRQ_STATUS)
     says += f"\npause and wrs.* by phase and place: {t.relax}\nthe program slept {slept} times, {interrupts} interrupts"
     bad += [f"polling: the program slept {slept} times, for {interrupts} interrupts"] * (slept < SLEPT * interrupts)

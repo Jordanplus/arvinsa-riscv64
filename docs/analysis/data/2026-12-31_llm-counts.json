@@ -6,7 +6,7 @@
   "tokens of the prompt": 145,
   "tokens of the answer": 9,
   "jobs": 8381,
-  "times it slept": 132831,
+  "times it slept": 131618,
   "commands": {
    "prompt": {
     "LOAD": [
@@ -46,7 +46,7 @@
     "cbo.inval": 0,
     "cbo.clean": 0,
     "cbo.flush": 16384,
-    "cbo.zero": 791808
+    "cbo.zero": 793408
    },
    "loading, other": {
     "read": 0,
@@ -54,7 +54,7 @@
     "cbo.inval": 0,
     "cbo.clean": 9623552,
     "cbo.flush": 0,
-    "cbo.zero": 18942912
+    "cbo.zero": 18941760
    },
    "prompt, other": {
     "read": 0,
@@ -102,7 +102,7 @@
     "cbo.inval": 0,
     "cbo.clean": 0,
     "cbo.flush": 0,
-    "cbo.zero": 312896
+    "cbo.zero": 311296
    },
    "answer, inputs": {
     "read": 3448832,
@@ -171,7 +171,7 @@
     696583
    ],
    "prompt, 0xc": [
-    116056,
+    115846,
     0
    ],
    "prompt, 0x10": [
@@ -179,8 +179,8 @@
     0
    ],
    "prompt, 0x1008": [
-    44590,
-    44588
+    44460,
+    44460
    ],
    "prompt, 0x1010": [
     0,
@@ -208,7 +208,7 @@
    ],
    "prompt, 0x1030": [
     0,
-    37269
+    37169
    ],
    "answer, 0x0": [
     0,
@@ -223,7 +223,7 @@
     1416120
    ],
    "answer, 0xc": [
-    235269,
+    233862,
     0
    ],
    "answer, 0x10": [
@@ -231,8 +231,8 @@
     0
    ],
    "answer, 0x1008": [
-    89354,
-    89340
+    88526,
+    88526
    ],
    "answer, 0x1010": [
     0,
@@ -260,16 +260,16 @@
    ],
    "answer, 0x1030": [
     0,
-    76800
+    76102
    ]
   },
   "instructions": {
    "answer": {
-    "kernel: other threads": 223512,
-    "kernel: idle": 825599493,
-    "firmware": 108923814,
-    "timer interrupts": 4425435,
-    "kernel: for the program": 741763178,
+    "kernel: other threads": 121576,
+    "kernel: idle": 567443338,
+    "firmware": 34984,
+    "timer interrupts": 3248521,
+    "kernel: for the program": 739090890,
     "program: npu_matmul": 204705976,
     "program: npu_pack": 7768320,
     "program: quantize": 56524175,
@@ -284,10 +284,11 @@
     "program: rest": 196080
    },
    "before and after": {
-    "firmware": 45735815,
-    "timer interrupts": 3077787,
-    "kernel: other threads": 180003599,
-    "kernel: idle": 308642377,
+    "firmware": 46317243,
+    "kernel: other threads": 180684693,
+    "timer interrupts": 3394374,
+    "kernel: for the program": 378383673,
+    "kernel: idle": 308736572,
     "program: npu_matmul": 0,
     "program: npu_pack": 0,
     "program: quantize": 0,
@@ -298,16 +299,15 @@
     "program: feed": 0,
     "program: forward": 0,
     "program: load": 0,
-    "program: main": 199,
-    "program: rest": 1641,
-    "kernel: for the program": 378530348
+    "program: main": 209,
+    "program: rest": 1641
    },
    "choosing": {
-    "firmware": 1666,
-    "kernel: for the program": 259564,
-    "kernel: idle": 26467,
-    "kernel: other threads": 11572,
-    "timer interrupts": 46578,
+    "kernel: for the program": 387293,
+    "firmware": 1951,
+    "kernel: idle": 17536,
+    "kernel: other threads": 7988,
+    "timer interrupts": 46842,
     "program: npu_matmul": 0,
     "program: npu_pack": 0,
     "program: quantize": 0,
@@ -322,10 +322,10 @@
     "program: rest": 5010
    },
    "loading": {
-    "firmware": 2660907,
-    "kernel: idle": 1700389,
-    "kernel: other threads": 560317,
-    "timer interrupts": 5682430,
+    "firmware": 1634581,
+    "kernel: other threads": 700779,
+    "kernel: idle": 1030361,
+    "timer interrupts": 5676126,
     "program: npu_matmul": 0,
     "program: npu_pack": 2991338194,
     "program: quantize": 0,
@@ -338,13 +338,13 @@
     "program: load": 20513,
     "program: main": 12,
     "program: rest": 16004,
-    "kernel: for the program": 456174841
+    "kernel: for the program": 456834388
    },
    "prompt": {
-    "firmware": 15369700,
-    "timer interrupts": 10393205,
-    "kernel: other threads": 384928,
-    "kernel: idle": 327721158,
+    "firmware": 96575,
+    "timer interrupts": 10193767,
+    "kernel: other threads": 368722,
+    "kernel: idle": 285738688,
     "program: npu_matmul": 1703877669,
     "program: npu_pack": 45717280,
     "program: quantize": 961973068,
@@ -357,7 +357,7 @@
     "program: load": 0,
     "program: main": 204,
     "program: rest": 122819,
-    "kernel: for the program": 440359301
+    "kernel: for the program": 439728810
    }
   }
  },
@@ -368,7 +368,7 @@
   "tokens of the prompt": 145,
   "tokens of the answer": 9,
   "jobs": 8381,
-  "times it slept": 132609,
+  "times it slept": 131518,
   "commands": {
    "prompt": {
     "LOAD": [
@@ -408,7 +408,7 @@
     "cbo.inval": 0,
     "cbo.clean": 0,
     "cbo.flush": 16384,
-    "cbo.zero": 791232
+    "cbo.zero": 792192
    },
    "loading, other": {
     "read": 0,
@@ -416,7 +416,7 @@
     "cbo.inval": 0,
     "cbo.clean": 6182912,
     "cbo.flush": 0,
-    "cbo.zero": 15691008
+    "cbo.zero": 15688768
    },
    "prompt, other": {
     "read": 0,
@@ -424,7 +424,7 @@
     "cbo.inval": 0,
     "cbo.clean": 0,
     "cbo.flush": 0,
-    "cbo.zero": 443456
+    "cbo.zero": 443264
    },
    "prompt, inputs": {
     "read": 56857600,
@@ -533,7 +533,7 @@
     662983
    ],
    "prompt, 0xc": [
-    115913,
+    115831,
     0
    ],
    "prompt, 0x10": [
@@ -541,8 +541,8 @@
     0
    ],
    "prompt, 0x1008": [
-    44589,
-    44582
+    44457,
+    44457
    ],
    "prompt, 0x1010": [
     0,
@@ -570,7 +570,7 @@
    ],
    "prompt, 0x1030": [
     0,
-    37205
+    37162
    ],
    "answer, 0x0": [
     0,
@@ -585,7 +585,7 @@
     1362360
    ],
    "answer, 0xc": [
-    234440,
+    233813,
     0
    ],
    "answer, 0x10": [
@@ -593,8 +593,8 @@
     0
    ],
    "answer, 0x1008": [
-    88834,
-    88821
+    88506,
+    88506
    ],
    "answer, 0x1010": [
     0,
@@ -622,16 +622,16 @@
    ],
    "answer, 0x1030": [
     0,
-    76402
+    76088
    ]
   },
   "instructions": {
    "answer": {
-    "kernel: other threads": 425321,
-    "kernel: idle": 906857359,
-    "firmware": 148096068,
-    "timer interrupts": 5777519,
-    "kernel: for the program": 693045397,
+    "kernel: idle": 567099029,
+    "firmware": 26745,
+    "timer interrupts": 4005032,
+    "kernel: other threads": 76913,
+    "kernel: for the program": 692008380,
     "program: npu_matmul": 568627576,
     "program: npu_pack": 7768320,
     "program: quantize": 56523332,
@@ -646,10 +646,11 @@
     "program: rest": 196080
    },
    "before and after": {
-    "firmware": 46883797,
-    "kernel: other threads": 180287782,
-    "timer interrupts": 3195043,
-    "kernel: idle": 308739329,
+    "firmware": 45837595,
+    "kernel: other threads": 178026549,
+    "timer interrupts": 3307759,
+    "kernel: for the program": 378235936,
+    "kernel: idle": 308610025,
     "program: npu_matmul": 0,
     "program: npu_pack": 0,
     "program: quantize": 0,
@@ -660,16 +661,14 @@
     "program: feed": 0,
     "program: forward": 0,
     "program: load": 0,
-    "program: main": 199,
-    "program: rest": 1659,
-    "kernel: for the program": 378155421
+    "program: main": 209,
+    "program: rest": 1659
    },
    "choosing": {
-    "firmware": 4418,
-    "kernel: for the program": 189060,
-    "kernel: idle": 26957,
-    "kernel: other threads": 12293,
-    "timer interrupts": 50844,
+    "kernel: for the program": 387118,
+    "firmware": 290,
+    "kernel: idle": 8064,
+    "timer interrupts": 21496,
     "program: npu_matmul": 0,
     "program: npu_pack": 0,
     "program: quantize": 0,
@@ -681,13 +680,14 @@
     "program: forward": 0,
     "program: load": 0,
     "program: main": 20511539,
-    "program: rest": 4920
+    "program: rest": 4920,
+    "kernel: other threads": 12605
    },
    "loading": {
-    "kernel: idle": 2412088,
-    "kernel: other threads": 1069591,
-    "firmware": 2188234,
-    "timer interrupts": 16577810,
+    "kernel: other threads": 1017966,
+    "kernel: idle": 1823249,
+    "firmware": 1965032,
+    "timer interrupts": 16599373,
     "program: npu_matmul": 0,
     "program: npu_pack": 10477138642,
     "program: quantize": 0,
@@ -700,13 +700,12 @@
     "program: load": 20507,
     "program: main": 12,
     "program: rest": 16200,
-    "kernel: for the program": 320228449
+    "kernel: for the program": 321534085
    },
    "prompt": {
-    "firmware": 74541636,
-    "kernel: idle": 457418176,
-    "kernel: other threads": 1335323,
-    "timer interrupts": 26710247,
+    "firmware": 250218,
+    "timer interrupts": 25673966,
+    "kernel: idle": 286325840,
     "program: npu_matmul": 8528987037,
     "program: npu_pack": 45717280,
     "program: quantize": 961965465,
@@ -719,7 +718,8 @@
     "program: load": 0,
     "program: main": 204,
     "program: rest": 122855,
-    "kernel: for the program": 487635449
+    "kernel: other threads": 1047516,
+    "kernel: for the program": 487093155
    }
   }
  }

@@ -20,6 +20,7 @@
 - **CPU 做其餘部分**，float32：找每一列輸入的 scale 並轉成 INT8、乘回 scale、RMSNorm、位置旋轉、softmax、SiLU。
 - KV cache 是 INT8，每個 token 一個 scale。V 的 scale 先乘進 softmax 的結果，因為一次矩陣乘法的一列輸入只能有一個 scale。
 - 選字那一層（也是 embedding）在 INT4 的設定裡仍是 INT8。
+- 程式固定在 hart 0，Linux 把陣列的中斷都交給它（D57）。這是平台上看到的行為，不是查詢得來的；換了中斷控制器要重看，錯了結果不變，只是多花指令，`make platform-traffic` 會 FAIL。
 - prompt 每 32 個 token 一批。每次選 logit 最大的 token，沒有取樣。
 
 ## 權重放在哪裡

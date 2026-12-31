@@ -126,6 +126,7 @@ CASES = [  # name, item, what to break, how, the reason
                                                          "longest = all / TILES + 1 +", "longest = 2 * (all / TILES + 1) +"),
      r"prompt LOAD: \(\d+, \d+\), not \(\d+, \d+\); prompt, weights cbo\.clean: \d+, not \d+; prompt, weights read: \d+, not \d+; .*"),
     ("the runtime takes the cache for weights", L4, array, ("REGION(weights.at + fixed, bytes - fixed, CACHE);", "REGION(weights.at + fixed, bytes - fixed, WEIGHTS);"), r"prompt, weights cbo\.clean: .*"),
+    ("the runtime stays on another hart than the interrupts", L8, model, ("const u64 first = 1;", "const u64 first = 2;"), r"wrong hart: \d+ instructions of the firmware in prompt, for \d+ interrupts; wrong hart: \d+ .* in answer, for \d+ interrupts"),
     ("the runtime does not say when the prompt is over", L4, model, ("    PHASE(ANSWER);\n", ""), r"answer LOAD: 0, not .*"),
     ("the functions are not those that run", L4, model, ("PART static float quantize(", "static inline __attribute__((always_inline)) float quantize("), r"no function for .*|functions: .*"),
 

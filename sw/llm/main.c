@@ -225,6 +225,11 @@ void main(void) {
   const u32 *prompt = (u32 *)(run + 1);
   how = run->how;
   if (how & NPU) { const long m = sys(FINIT_MODULE, open_("/npu.ko", 0), (long)"", 0, 0, 0, 0); if (m) die("npu.ko", m); }
+  if (how & NPU) {                                                   // stay on the hart that Linux gives the interrupts of the arrays: no other has to be woken (D57)
+    const u64 first = 1;
+    const long s = sys(SCHED_SETAFFINITY, 0, sizeof first, (long)&first, 0, 0, 0);
+    if (s) die("affinity", s);
+  }
   const int disk = open_("/dev/vda", 0);
   h = map(PAGE * 4, PRIVATE, disk, 0);
   if (h->magic != 0x334E5751) die("not a model", h->magic);

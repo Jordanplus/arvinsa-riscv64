@@ -93,4 +93,5 @@
 
 - coherence 的做法（O13）：初稿在 [`coherence.md`](coherence.md)，E4 用時間模型決定。
 - NPU 要不要 IOMMU（O24）：E2 先用 driver 配置的連續記憶體。
+- CPU 怎麼送命令：現在由 driver 逐一寫暫存器，runtime 固定在收中斷的那顆 hart（D57）。NPU 自己從記憶體讀命令是 E4 的題目，成本見 [`../analysis/2026-12-31_llm-counts.md`](../analysis/2026-12-31_llm-counts.md) 第 4 節。
 - 一個 hart 管幾個陣列、陣列幾個、多大：E4，用時間模型決定。

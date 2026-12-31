@@ -12,7 +12,7 @@ static inline long sys(long n, long a, long b, long c, long d, long e, long f) {
   __asm__ volatile("ecall" : "+r"(a0) : "r"(a1), "r"(a2), "r"(a3), "r"(a4), "r"(a5), "r"(a7) : "memory");
   return a0;
 }
-enum { IOCTL = 29, MKDIRAT = 34, MOUNT = 40, OPENAT = 56, LSEEK = 62, WRITE = 64, EXIT = 93, CLOCK_GETTIME = 113, REBOOT = 142, GETRUSAGE = 165, MMAP = 222, FINIT_MODULE = 273 };
+enum { IOCTL = 29, MKDIRAT = 34, MOUNT = 40, OPENAT = 56, LSEEK = 62, WRITE = 64, EXIT = 93, CLOCK_GETTIME = 113, SCHED_SETAFFINITY = 122, REBOOT = 142, GETRUSAGE = 165, MMAP = 222, FINIT_MODULE = 273 };
 enum { SHARED = 1, PRIVATE = 2, ANONYMOUS = 0x20 };
 #define PAGE 4096ul
 
