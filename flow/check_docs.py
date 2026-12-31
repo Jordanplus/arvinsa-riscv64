@@ -19,8 +19,8 @@ EVIDENCE = (RAW, "docs/analysis/data/2026-12-25_p1-decisions-evidence.json", NEG
 # Named in the plan, written later. An entry whose file exists, or that no document names any more, is an error.
 PLANNED = {
     "docs/phase_exit/p2.md", "docs/arch/perf-model.md",
-    "docs/arch/microarchitecture.md", "docs/arch/threat-model.md", "docs/errata.md", "docs/ip/", "verification-plan.md",
-    "rtl/", "dv/", "formal/", "synth/", "sta/", "power/", "release/",
+    "docs/arch/microarchitecture.md", "docs/arch/threat-model.md",
+    "rtl/", "dv/", "formal/",
 }
 # Not in this repo: (document, name) -> where it is.
 ELSEWHERE = {
@@ -176,7 +176,7 @@ def numbers():
     done = set(re.findall(r"(?m)^\| (D\d+'*) \|", plan))
     open_ = set(re.findall(r"(?m)^\| (O\d+) \|", plan))
     closed = set(re.findall(r"(?m)^\| ~~([DO]\d+'*)~~ \|", plan))
-    defined = done | open_ | closed | set(re.findall(r"(?m)^\| (H\d+[a-z]?|R\d+) ", plan)) \
+    defined = done | open_ | closed | set(re.findall(r"(?m)^\| (?:~~)?(H\d+[a-z]?|R\d+)(?:~~)? ", plan)) \
         | {"H6"} | set(re.findall(r"(?m)^\| (P\d-\w+) \|", tasks))
     bad, log = [], [f"defined: {' '.join(sorted(defined))}"]
 

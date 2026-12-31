@@ -1,8 +1,8 @@
 # 工作項清單
 
-最後更新：2026-12-30
+最後更新：2026-12-31
 
-細列 P0–P2 與 E0–E2；E3、E4 與 P3 以後列里程碑，等前一個階段的結果出來再展開。E 開頭的階段是 2026-12-30 改判後的平台工作（D45）。每項的「驗收」都是能執行的檢查。Phase 的完整出關條件見 [`project-plan.md`](project-plan.md) §6。
+細列 P0–P2 與 E0–E2；E3、E4 列里程碑，等前一個階段的結果出來再展開。E 開頭的階段是 2026-12-30 改判後的平台工作（D45）。每項的「驗收」都是能執行的檢查。Phase 的完整出關條件見 [`project-plan.md`](project-plan.md) §6。
 
 狀態：`NOT_STARTED`／`IN_PROGRESS`／`DONE`／`BLOCKED`（附原因）／`CANCELLED`（附決策編號）。
 
@@ -42,7 +42,7 @@ P1 只在 QEMU 上數指令與事件，不在現成晶片上量時間（D12）�
 | P1-10 | 工具實測速度 | status.md 的速度表 | QEMU（icount、MTTCG、開關 plugin）與 Spike 的每秒指令數 | P1-6 | DONE（2026-12-27。`status.md` 的速度表，數據在 `docs/analysis/data/2026-12-27_tool-speed.json`） |
 | P1-11 | 特性報告 | `docs/analysis/` 報告 | H4 有 PASS／FAIL／INCONCLUSIVE，只報告的項目有數據；待量測 extension 逐項附代理指標；列出丟棄了什麼 | P1-4、P1-5、P1-6、P1-7、P1-9 | DONE（2026-12-27。`docs/analysis/2026-12-27_p1-characterization.html`） |
 | P1-12 | P1 出關 | `docs/phase_exit/p1.md` | 出關條件逐條對照 | P1-10、P1-11 | DONE（2026-12-27，PASS；commit `ede6f2a` 的乾淨 clone） |
-| Gate A | 定位 go／no-go | 決議寫入 project-plan.md | 有具名的目標客戶（D13）；沒有就先修訂定位，不進 P2 | P1-12、O16 | BLOCKED（還沒有具名的目標客戶，D37'；依 D13' 只擋產品 RTL，不擋虛擬平台的工作） |
+| Gate A | 定位 go／no-go | 決議寫入 project-plan.md | 有具名的目標客戶（D13）；沒有就先修訂定位，不進 P2 | P1-12、O16 | CANCELLED（D3'） |
 
 P1-6 的註記：`private-ai-cpu` 的文件記載 QBox 上 cache plugin 的結果不可信，原因沒寫。兩專案不互相依賴，但這個警訊要自己查證。
 
@@ -63,7 +63,7 @@ O19（誤差門檻）要在開始前裁決；O8、O12 已裁決（D38、D39）�
 | P2-5 | 取樣方法 | 取樣程式與誤差報告 | 誤差在 O19 門檻內；丟棄量有 log | P2-3；採 trace-driven 時加 P2-0 | CANCELLED（D45：併入 E3） |
 | P2-6 | 試驗 A：Spike lockstep | `experiments/` 原型與一頁結論 | 能單步並輸出退休事件；植入一個錯誤時比對必 FAIL | P0-4、D38 | DONE（2026-12-27，可行；`experiments/spike-lockstep/README.md`） |
 | P2-7 | 試驗 B：時序與面積 | `experiments/` 腳本、延遲與面積表 | 至少三種寬度、兩種容量，做到 global route | P2-T、D39、D40' | DONE（2026-12-28；`experiments/timing-area/README.md`；30 個組態，只有 8-wide 224 項暫存器檔沒有繞通） |
-| P2-8 | 試驗 C：產能 | P4 模組清單與所需產能；`experiments/` 模組與工時紀錄 | 所需產能先寫定再開始；模組含推測狀態，通過自我檢查與植入錯誤測試；分開記錄人與 agent 的時間 | Gate A、P2-6、D39 | BLOCKED（D42：先不做 RTL） |
+| P2-8 | 試驗 C：產能 | P4 模組清單與所需產能；`experiments/` 模組與工時紀錄 | 所需產能先寫定再開始；模組含推測狀態，通過自我檢查與植入錯誤測試；分開記錄人與 agent 的時間 | Gate A、P2-6、D39 | CANCELLED（D3'：不做 RTL） |
 | P2-9 | agents/core 算法可行性 | 一頁結論 | full-system 模型實測速度、單次評估預估時間；太慢就定出替代算法 | P2-1 | CANCELLED（D45：併入 E4） |
 | P2-11 | footprint（D22） | 每題碰過的不同 cache line 與分頁，指令與資料分開 | 依 cgroup 分開；通過已知答案測試。由 P2-0 的 trace 或 P2-1 選定的模型產生 | P2-0 或 P2-1 | CANCELLED（D45：併入 E3） |
 | P2-10 | P2 出關、重估時程 | `docs/phase_exit/p2.md`、更新 project-plan.md | 用試驗 C 的數據重估 P3–P7 | 全部 | CANCELLED（D45：併入 E3 與 E4 各自的出關） |
@@ -112,16 +112,6 @@ P2-T 與試驗 A、B（P2-6、P2-7）可以在 Gate A 之前先跑，作法見 D
 | 里程碑 | 內容 | 進入前提 | 期間要裁決 |
 |---|---|---|---|
 | E3 | 時間層 v0：基底試驗、LPDDR5、cache 與 coherence、CPU 與 NPU 的時間模型 | E2 出關；O19 的門檻核定 | O6、O7 |
-| E4 | 架構探討與平台架構規格的第一版 | E3 出關 | O13、O26、O1、O2 |
+| E4 | 架構探討與平台架構規格的第一版 | E3 出關 | O13、O26、O1、O2、O10 |
 
-## P3 以後（里程碑）
-
-P3 併入 E4（D45）；P4 以後擱置（D42）。下表是改判前的內容。
-
-| 里程碑 | 內容 | 進入前提 | 期間要裁決 |
-|---|---|---|---|
-| P3 | 規格 v1.0 凍結，每個參數附 DSE 編號；面積模型 | P2 出關 | O1、O2、O10、O11、O13、O14、O17；確認 O15 的經費與取得管道 |
-| P4 | 單核 RTL 開 Linux，lockstep 0 mismatch | P3 出關；P5–P7 的經費與取得管道有著落（R16） | O15 的 FPGA 選型 |
-| P5 | RVA23S64 完整，FPGA 上機 | P4 出關；FPGA 到位 | — |
-| P6 | 多核 SMP Linux，記憶體一致性驗證 | P5 出關 | O15 的商用 EDA 選型 |
-| P7 | IP release | P6 出關；商用 EDA 與法務到位 | — |
+E4 是最後一個階段。P3 併入 E4（D45）；P4 到 P7（RTL 到 IP release）取消（D3'）。

@@ -18,4 +18,4 @@
 - **cache**：工作開始前清輸入與輸出的那幾段，結束後讓輸出的那幾段失效，用 Linux 的 DMA API。device tree 標了 `dma-noncoherent`，核心就用 `cbo.*` 做。漏了一次在平台上看不出來，由 `make platform-coherence` 檢查。這是目前的做法，不是定案（D43、O13），見 [`docs/arch/coherence.md`](../../docs/arch/coherence.md)。
 - **等待一律靠中斷**，不輪詢（[`docs/arch/platform.md`](../../docs/arch/platform.md) 第 4 節）。為此包裝多了一個中斷：命令佇列空出指定的格數（`QUEUE_WAIT`）。driver 沒有另外輪詢，由 `make platform-traffic` 在 icount 下檢查。
 - 10 秒沒有任何中斷就 reset 陣列並回 `ETIMEDOUT`。DMA 出錯回 `EIO`，工作執行中程式被殺掉回 `EINTR`，也都會 reset。
-- 授權是 GPL-2.0：用到只給 GPL 模組的核心函式。公開的 repo 裡是完整的原始碼（D53、D54）；和商用 IP 一起交付的邊界仍照 O14 過法務。
+- 授權是 GPL-2.0：用到只給 GPL 模組的核心函式。公開的 repo 裡是完整的原始碼（D53、D54）。

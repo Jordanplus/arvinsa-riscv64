@@ -17,7 +17,7 @@
 | 級別 | 內容 | 用途 |
 |---|---|---|
 | `rva23` | RVA23S64 必要項目 | 合規基準 |
-| `server` | 再加 Server Platform v1.0 規則 RVA_020 的 extension 與 SEE_020 的 trigger 數量 | 建議的商用目標線，待 O1 裁決；P1 的 VP 要開 AIA，所以從這級開始用 |
+| `server` | 再加 Server Platform v1.0 規則 RVA_020 的 extension 與 SEE_020 的 trigger 數量 | 建議的目標線，待 O1 裁決；P1 的 VP 要開 AIA，所以從這級開始用 |
 | `candidate` | 再加待量測的項目 | 只供 VP 量測，不代表要做 |
 
 標 `mmode` 的項目不在 profile 裡，是核心為了提供對應的 S-mode 功能需要的 M-mode 部分；產品要哪些 M-mode extension 由 O2 決定。
@@ -48,4 +48,4 @@
 
 ## 為什麼不直接用 ACT4 或 Sail 的格式
 
-ACT4 用 UDB 設定檔，Sail 用自己的 JSON。兩者都沒有分級、理由與工具例外的欄位，所以本專案用自己的 TOML（Python 標準函式庫可讀），但 extension 名稱與 UDB 相同。P4 接 ACT4 時，再由本檔產生 UDB 設定檔；目前沒有這個輸出。
+ACT4 用 UDB 設定檔，Sail 用自己的 JSON。兩者都沒有分級、理由與工具例外的欄位，所以本專案用自己的 TOML（Python 標準函式庫可讀），但 extension 名稱與 UDB 相同。本檔沒有產生 UDB 設定檔的輸出。

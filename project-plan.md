@@ -1,6 +1,6 @@
 # arvinsa-riscv64 專案計畫
 
-最後更新：2026-12-30　狀態：**P0、P1 完成；2026-12-30 改判為終端的 AP 加 LPDDR5 加 NPU 虛擬平台（D1'、D41–D44），先只做虛擬平台，不做 RTL；階段是 E0 到 E4（D45），還沒動工**（進度見 [`status.md`](status.md)）
+最後更新：2026-12-31　狀態：**P0、P1、E0、E1 完成，E2 進行中。目標是在虛擬平台上，以模型做 CPU 加 NPU 加 DDR 的架構探討；不做商用 IP，不做 RTL（D3'）**（進度見 [`status.md`](status.md)）
 
 本文件是單一計畫來源（工作區 `CLAUDE.md` 所說的 plan.md 角色）：決策、目標、ISA 基準、建模策略、Phase、風險、目錄與文件規劃。目前做到哪見 [`status.md`](status.md)，工作項見 [`task-list.md`](task-list.md)，工具見 [`toolchain.md`](toolchain.md)。
 
@@ -11,7 +11,7 @@
 ## 0. 一頁結論
 
 - **做什麼**：一個終端（edge）application processor 的虛擬平台：全新自研的 64-bit RISC-V 多核 CPU、LPDDR5 統一記憶體與 NPU，用來探討終端 AI 應用的架構與軟體（D1'、D41）。CPU 做 agent 的編排與推論的前後處理，LLM 推論在本機的 NPU。NPU 的模型取自 `open-npu`，只讀取用。
-- **現在只做虛擬平台，不做 RTL**（D42）。最終目標仍是可交付的商用 IP（D3）；寫產品 RTL 之前要有具名的目標客戶（D13'）。CPU 與 NPU 都開放，不做成公司私有（D52）；這對 D3、D13' 的影響還沒裁決（O28）。
+- **目標是模型層級的架構探討**（D3'）：在虛擬平台上，用模型探討 CPU、NPU 與 DDR（LPDDR5）怎麼搭配。不做商用 IP，不寫產品 RTL，所以也不需要目標客戶。最後一個階段是 E4，產出是有數據支持的架構結論與可重跑的平台。CPU 與 NPU 都開放（D52）。
 - **CPU 的起始組態**（D44'、D16'）：多核，只做大核、不做小核，不做 SMT；前端循序、後端亂序；寬度、後端結構與 L1、L2、L3 三層 cache 都對齊參考核心 Arm Cortex-A725。各項大小與核數是掃描參數，不是規格。
 - **怎麼做**：分兩層（§5）。功能平台回答軟體能不能跑、做了多少事；時間層回答要多久、卡在哪。**架構結論只能出自時間層**，QEMU 的數字不能回答與時間有關的問題。
 - **現在最重要的事實：平台需要的模型大多還沒有。** 已有的是 P0、P1 的成果（RVA23S64 的功能 VP、計數、4 題 agent 負載）與 `open-npu` 對過 RTL 的 NPU cycle 模型。NPU 在平台上的包裝與 DMA 已在 E1-4 做好，只有功能。沒有的是：LPDDR5、cache 與 coherence、CPU 的時間模型。
@@ -29,11 +29,11 @@
 | # | 決策 | 理由與取捨 | 出處 |
 |---|---|---|---|
 | ~~D1~~ | ~~目標負載＝agent 編排，LLM 推論在遠端~~（改判見 D1'） | 決定最佳化方向是多行程、整數、分支與 kernel 路徑，不是向量推論。代價：不追求本機推論效能 | 使用者 2026-12-25 |
-| D2 | 全新自研核心，從 virtual platform／performance modeling 先做起，並探討 ISA 要加哪些 extension | 取代「演進 CVA6」與「採用現成開源 OoO 核心」兩案。代價：RTL 與驗證都從零開始 | 使用者 2026-12-25 |
-| D3 | 最終目標是可交付的商用 IP | 因此從一開始就要求可重現、可追溯、每個 checker 有 negative test | 使用者 2026-12-25 |
+| D2 | 全新自研核心，從 virtual platform／performance modeling 先做起，並探討 ISA 要加哪些 extension | 取代「演進 CVA6」與「採用現成開源 OoO 核心」兩案。代價：RTL 與驗證都從零開始。**2026-12-31：只做到模型，不做 RTL（D3'）** | 使用者 2026-12-25 |
+| ~~D3~~ | ~~最終目標是可交付的商用 IP~~（改判見 D3'） | 因此從一開始就要求可重現、可追溯、每個 checker 有 negative test | 使用者 2026-12-25 |
 | D4 | 獨立 repo，從 `open-riscv-cva6` 複製需要的基礎設施 | 複製基準取 HEAD `df66849`（修正了 negative test 假 PASS `[reuse F01]`）；74/74 PASS 的證據對應的是 `d93e7f3`（該專案 `README.md:18`）。所以複製來的 checker 一律視為未驗證，在本 repo 重跑自己的 negative test 才算數 | 使用者 2026-12-25；基準 commit 與「checker 視為未驗證」為規劃時補充 |
 | D5 | 與 `private-ai-cpu` 各做各的，互不依賴 | 兩邊不必互等。代價：RISC-V Linux 映像與部分量測會各做一次，結論可能不一致。本專案的 `D` 編號與該專案無關 | 使用者 2026-12-25 |
-| D6 | 效能模型凍結規格後才寫 RTL，但提早做便宜的風險試驗 | 每個參數都有數據。代價：第一份產品 RTL 約一年後才出現（推測） | 使用者 2026-12-25；三項試驗的內容（§6 P2）為規劃時補充 |
+| ~~D6~~ | ~~效能模型凍結規格後才寫 RTL，但提早做便宜的風險試驗~~（改判見 D3'） | 每個參數都有數據。代價：第一份產品 RTL 約一年後才出現（推測） | 使用者 2026-12-25；三項試驗的內容（§6 P2）為規劃時補充 |
 | D7 | 運算資源：開發機 Mac（Apple M5、10 核、32 GB）原生、lima aarch64 VM、Colab x86_64 VM | 不需要新採購。代價：沒有可讀 PMU 的裸機 Linux（R3），Colab session 不常駐。同一題中沒有選的選項：自有 x86_64 Linux 主機、短期租裸機量 PMU；日後需要時要由使用者改判本項 | 使用者 2026-12-25 |
 | D8 | 計畫文件用 `project-plan.md` + `status.md`，不另建 `plan.md` | 沿用 `open-riscv-cva6` 慣例，避免兩份計畫來源 | 使用者 2026-12-25 |
 | D9 | 檢查結果（status JSON）用本專案自訂的格式，不引用 `private-flow` 的 schema 或定義（原 O9） | 查核後發現：該 schema 寫死四個流程階段與六個 repo，不含本專案；該 repo 也禁止把 schema 複製進出。自訂格式只用標準函式庫、不依賴隔壁 repo。代價：公司內多一種格式，日後若要登錄該流程需要轉換 | 使用者 2026-12-25 |
@@ -70,14 +70,14 @@
 | D36 | P1 出關條件第 2 項不放寬成「例外清單都可以」：先修好 QEMU 多算 `minstret` 的三段（`minstret_write`、`shadow_stack`、`landing_pad`），再重新判定；手冊允許的 `lrsc_retry` 仍列為具名例外。測試另加兩段（計數器停住時讀、停住時寫）。修補範圍因此再納入 `0040`、`0041`（D10 的延伸） | 原文是「完全相等」，沒有例外條款；出關紀錄初稿用例外清單判了 PASS，反向驗證指出沒有人裁決過。`lrsc_retry` 不同是因為 Spike 每 5000 道指令取消一次 reservation，手冊允許，修不掉也不是錯。沒有選的選項：接受全部的具名例外；維持原文，P1 標 INCOMPLETE。代價：QEMU 又換一版，出關要重跑，並確認已有的計數不受影響 | 使用者 2026-12-27 |
 | ~~D37~~ | ~~Gate A 目前不通過：還沒有具名的目標客戶（O16）。P1 出關後先做試驗 A、B，不進 P2 的其他工作~~（改判見 D37'） | D13 的規則不變，兩個試驗本來就不必等 Gate A（D6）。沒有選的選項：先修訂產品定位；停下來等客戶。代價：試驗的結果可能因為之後定位改變而用不上 | 使用者 2026-12-27 |
 | D38 | 參考模型三方分工（原 O8）：上游 Spike 做逐指令比對（lockstep），Sail 給 ACT4 的期望值，QEMU 補 AIA、IOMMU、Ssctr 的行為比對 | 沒有單一模型涵蓋全部：Sail 缺 AIA 與 Sdext，上游 Spike 缺 Ssctr 與 IOMMU `[isa ISA-11]` `[sw_platform 遺漏]`。沒有選的選項：只用 Spike、缺的自己補（自己寫的答案沒有獨立對照）；以 Sail 為主。代價：維護三個模型，彼此不同時要逐項判斷誰對 | 使用者 2026-12-27 |
-| D39 | RTL 照公司內兩個專案的作法（原 O12）：`private-rtl-kit` 的 arch-plan 與 rtl-designer，以及 `private-flow` 的階段順序，從模型、架構規格到 RTL。交付的 SystemVerilog 由產生器產出，手寫的 `.sv` 不算交付物。試驗 B 在本專案的 `experiments/` 照同樣方法做，只讀取並執行那兩個專案的程式，不修改它們 | 原 O12 的建議是手寫 SystemVerilog，使用者改為這個作法；語言仍是 SystemVerilog，產物可讀 `[ip_product F22]`。D4、D5、D9 不變：本專案保持獨立，檢查結果用自己的格式。代價：試驗 B 不會有 frontend-flow 的正式紀錄；那個產生器庫沒有亂序核心的結構，要自己寫。產品 RTL 放哪裡，P4 開始前再定（O22） | 使用者 2026-12-27 |
+| ~~D39~~ | ~~RTL 照公司內兩個專案的作法（原 O12）：`private-rtl-kit` 的 arch-plan 與 rtl-designer，以及 `private-flow` 的階段順序，從模型、架構規格到 RTL。交付的 SystemVerilog 由產生器產出，手寫的 `.sv` 不算交付物。試驗 B 在本專案的 `experiments/` 照同樣方法做，只讀取並執行那兩個專案的程式，不修改它們~~（改判見 D3'） | 原 O12 的建議是手寫 SystemVerilog，使用者改為這個作法；語言仍是 SystemVerilog，產物可讀 `[ip_product F22]`。D4、D5、D9 不變：本專案保持獨立，檢查結果用自己的格式。代價：試驗 B 不會有 frontend-flow 的正式紀錄；那個產生器庫沒有亂序核心的結構，要自己寫。產品 RTL 放哪裡，P4 開始前再定（O22） | 使用者 2026-12-27 |
 | ~~D40~~ | ~~試驗 B 在 Colab 上做擺放與繞線；上傳的只有拋棄式樣本的 SystemVerilog 與執行腳本，不含計畫文件或負載資料~~（改判見 D40'） | OpenROAD 的預建檔只有 x86_64 Linux `[sw_platform F23]`，這台 Mac 上也沒有它。沒有選的選項：在新的 lima VM 從原始碼編譯。代價：工作階段有時間上限，要分段跑 | 使用者 2026-12-27 |
 | D40' | 改判 D40：不必用 Colab 的工作就在這台 Mac 上做。試驗 B 與 P2-T 的工具改在本機的 lima VM（`arvinsa-trial-b`）執行 | 使用者指出這台 Mac 很空。OpenROAD 仍然只有 x86_64 Linux 的預建檔，但 VM 可以透過 Rosetta 執行同一份。2026-12-27 實測：Colab 已完成的兩個 LSQ 組態在本機重跑，繞線後的 netlist 逐位元相同；其中一個從 10 分 23 秒縮短為 79 秒（Colab 當時同時在編譯 gem5）。代價：與其他工作共用 32 GB 記憶體；日後的 macOS 若拿掉 Rosetta，要回到 Colab 或另找 x86_64 主機 | 使用者 2026-12-27 |
 | D1' | 改判 D1：目標負載＝終端裝置上的 AI agent。CPU 做 agent 的編排與推論的前後處理，LLM 推論在本機的 NPU | 使用者提出把本專案的 CPU 和 `open-npu` 的 NPU 模型做成終端的平台。P1 錄好的 4 題沿用為 CPU 側的負載；LLM 那一半由錄音帶重播改成本機推論，負載定義要重寫（O26）。沒有選的選項：只看裝置上的推論（P1 的 4 題用不上）；兩種都要（工作量約加倍）。代價：P1 的數據只涵蓋 CPU 側；以伺服器為前提的假設與指標要重看 | 使用者 2026-12-30 |
-| D13' | 改判 D13：只做虛擬平台的架構與軟體探討，不受 Gate A 限制；寫任何產品 RTL 之前，仍然要有具名的目標客戶 | 平台需要的時間層就是 P2 的效能模型，照原判不能動工。沒有選的選項：維持原判（只能做功能平台與軟體堆疊）；取消 Gate A。代價：沒有客戶需求時，探討的方向只靠自己的假設（O16 仍然沒有答案） | 使用者 2026-12-30 |
-| D37' | 改判 D37：仍然沒有具名的目標客戶；依 D13'，虛擬平台的工作可以進行，產品 RTL 不行 | D37 的「不進 P2 的其他工作」由 D13' 取代。試驗 A、B 已完成 | 使用者 2026-12-30（隨 D13'） |
+| ~~D13'~~ | ~~改判 D13：只做虛擬平台的架構與軟體探討，不受 Gate A 限制；寫任何產品 RTL 之前，仍然要有具名的目標客戶~~（改判見 D3'） | 平台需要的時間層就是 P2 的效能模型，照原判不能動工。沒有選的選項：維持原判（只能做功能平台與軟體堆疊）；取消 Gate A。代價：沒有客戶需求時，探討的方向只靠自己的假設（O16 仍然沒有答案） | 使用者 2026-12-30 |
+| ~~D37'~~ | ~~改判 D37：仍然沒有具名的目標客戶；依 D13'，虛擬平台的工作可以進行，產品 RTL 不行~~（改判見 D3'） | D37 的「不進 P2 的其他工作」由 D13' 取代。試驗 A、B 已完成 | 使用者 2026-12-30（隨 D13'） |
 | D41 | 終端的 AP 加 LPDDR5 加 NPU 虛擬平台以本專案為主體。`open-npu` 以 commit 釘住、只讀取用，不從本專案修改它；NPU 自己的探討（LPDDR5 下的陣列大小與個數、記憶體介面）留在 `open-npu` 做。只有本專案取用 `open-npu`，反方向不引用 | 平台要重用的 isa-probe、開機檢查、計數 plugin、負載重播與檢查規則都在本專案；cache 與 coherence 本來就是本專案的題目（O13）。沒有選的選項：新開第三個 repo（邊界最乾淨，但多一套計畫與檢查，每一步都要跨 repo）；放進 `private-vp`（它的 RISC-V 平台只有 README）；兩個 repo 合併。代價：本專案的範圍從 CPU IP 變成 AP 平台，§0、§3、§5、§6、§8、§9 要改寫（已依 D45 改寫）；本專案開始依賴另一個 repo。D4、D5 不變：仍是獨立 repo，與 `private-ai-cpu` 互不依賴。分析頁第 8 節 | 使用者 2026-12-30 |
-| D42 | 先只在虛擬平台做架構與軟體探討，不做 RTL。P4 到 P7 與試驗 C（P2-8）擱置 | 使用者提出構想時指定，`open-npu` 也一樣（它把運算單元送進 RTL 產生流程的階段暫停）。D3 不變：最終目標仍是可交付的商用 IP。D6 不變 | 使用者 2026-12-30 |
+| ~~D42~~ | ~~先只在虛擬平台做架構與軟體探討，不做 RTL。P4 到 P7 與試驗 C（P2-8）擱置~~（改判見 D3'） | 使用者提出構想時指定，`open-npu` 也一樣（它把運算單元送進 RTL 產生流程的階段暫停）。D3 不變：最終目標仍是可交付的商用 IP。D6 不變 | 使用者 2026-12-30 |
 | D43 | 平台需求：CPU 與 NPU 共用統一記憶體（LPDDR5），要有 coherence 架構。哪一級、哪個協定還沒定（O13） | 使用者指定。NPU 直接讀寫 DRAM 時，CPU cache 裡的資料可能比 DRAM 新，也可能比 DRAM 舊。QEMU 沒有 cache，功能平台上看不到這個問題：要在時間層建模，功能平台另加檢查器。候選做法四種（軟體維護、I/O coherent、完全 coherent、混合）見分析頁第 7 節 | 使用者 2026-12-30；候選做法為規劃時補充 |
 | ~~D44~~ | ~~CPU 的起始組態：多核、dual-issue、不做 SMT（原 O11）；cache 是 L1、L2、L3 三層，對齊 Armv9 的 performance core~~（改判見 D44'） | 使用者指定（cache 先說 L1、L2 兩層，同一天改為三層）。§3.3 的 4 到 8-wide 級距與 §6 P3 的寬度、ROB 掃描範圍因此不再適用（已依 D45 改寫）；cache 的大小仍是掃描參數。還沒定：in-order 或 out-of-order、整顆核心的效能和誰比（D16 是 Graviton 5，與此衝突；同一天由 D16' 改判）、核數。代價：Armv9 的 performance core 本身是寬的亂序核心（推測，未附出處），「小的核心配大核的 cache」值不值得沒有數據，由時間層回答；試驗 B 量的 4、6、8-wide 結構幾乎用不上 | 使用者 2026-12-30；「解讀為每核 L1 與 L2、叢集共用 L3」為規劃時補充 |
 | D16' | 改判 D16：參考核心是 Arm Cortex-A725。核心型態照它的做法：前端（fetch、decode、rename）循序推進，後端（issue、execution、completion）亂序排程；寬度仍是 dual-issue（D44；同一天由 D44' 改成對齊 Cortex-A725） | 使用者指定（原 O23），同時回答「in-order 還是 out-of-order」與「和誰比」。沒有選的選項：in-order（對標 Cortex-A53、A55 這一級，模型最簡單，單核最慢）；兩種都建模；之後再定。代價：dual-issue 的亂序核心沒有同級距的外部錨點；Cortex-A725 本身比 dual-issue 寬（推測，未附出處），所以它是結構與 cache 的參考，效能只能當量級對照。使用者的原話含「亂序排程與退休」；一般的亂序核心是循序退休（未附出處），寫 CPU 模型的規格時再向使用者確認 | 使用者 2026-12-30；使用者並引述 Arm 對 Cortex-A725 的描述是 in-order frontend、out-of-order backend（本專案沒有查證原文） |
@@ -92,6 +92,7 @@
 | D52 | NPU 與這顆 CPU 都開放，不做成公司私有 | 使用者主動提出。`open-npu` 已經公開（MIT），所以改變的是 CPU 與平台。取代 O25 的建議（平台整體留在本專案）。原話沒有講到、後來補上的：公開方式（D53）、授權（D54）。還沒有決定的：D3 的「商用 IP」與 D13' 的客戶條件要不要改（O28） | 使用者 2026-12-31 |
 | D53 | 公開的方式：在 GitHub 新建公開的 repo <https://github.com/Jordanplus/arvinsa-riscv64>，只放乾淨的快照，不帶舊歷史；完整歷史留在原處。摘要了 private repo 的三個研究檔只留編號 | 使用者要求把 GitHub 的 repo 設為 public；查核後發現本專案在 GitHub 上沒有 repo，`open-npu` 則早已公開。沒有選的選項：完整歷史直接公開（最透明，但 private repo 的內容摘要、本機路徑都會出去）；先建私有的、看過再公開。代價：外面看不到決策過程的 commit，兩邊要各自同步，做法在 `flow/README.md` | 使用者 2026-12-31 |
 | D54 | 本專案自己寫的部分用 Apache-2.0（O28 的第一題） | 有明文的專利授權，對硬體設計比較有保障，也和 `open-npu` 的 MIT 相容。沒有選的選項：MIT；CERN-OHL-S-2.0。例外不變：Linux driver 是 GPL-2.0，`env/` 裡的修補照被修改的檔案，見 `docs/provenance.md` | 使用者 2026-12-31 |
+| D3' | 改判 D3：目標是在虛擬平台上做 CPU 加 NPU 加 DDR 的模型層級架構探討，不做商用 IP，也不做 RTL。同時取代 D6、D13'、D37'、D39、D42 | 使用者在回答 O28 時指定，沒有選「維持可交付的品質」這個建議。連帶的結果（規劃時補充）：P4 到 P7、Gate A 與試驗 C 取消，不再是擱置；O14 到 O17、O22、O28 關閉；最後一個階段是 E4。**不變的**：可重現、可追溯、每個 checker 有 negative test（這是工作準則，不是因為要賣 IP）；E2 到 E4 的內容與出關條件；DDR 仍是 LPDDR5（D43、D46）；「不做 RTL」指不寫自己的，拿別人現成的 RTL 或它的數據來校準模型仍然可以（§5）。代價：不會有 RTL 的 cycle、時序、面積可以回頭校準自己的 CPU 模型，結論停在相對比較（R18）。`open-npu` 自己的計畫不在這個裁決的範圍 | 使用者 2026-12-31 |
 
 改判時用撇號開新列（例如 D6'），舊列加刪除線保留。
 
@@ -103,23 +104,23 @@
 
 | # | 問題 | 選項與取捨 | 建議 | 最晚 |
 |---|---|---|---|---|
-| O1 | ISA 基準與合規目標線 | (a) 只到 RVA23S64：可跑 Ubuntu 25.10 以後版本，但缺 AIA、Sv48、debug 要求。(b) 再加 Server Platform v1.0 的 hart 規則：符合雲端多沙箱定位，但 CSR、中斷、debug 驗證量明顯增加，AIA 在 Sail 沒有參考模型 `[isa ISA-14、ISA-18]`。(c) 低於 RVA23（例如 RV64GC＋B）：省掉 V 與 H，工作量最小；代價是不在 Ubuntu 25.10 以後的支援範圍，只能用 Debian、Fedora（查證時仍為 RV64GC `[isa ISA-07]`）或舊版 Ubuntu | (b)。P1 的 VP 以 RVA23 開工，不影響之後改選。對外只能寫「滿足這幾條 hart 規則」 | P3 |
-| O2 | M-mode 組合（Smepmp、Smstateen、Smrnmi、Smdbltrp、PMP 項數） | RVA23 不規範 M-mode，IP 必須自己定 `[isa 遺漏]` | P1 先列出相依閉包，P3 定案 | P3 |
+| O1 | ISA 基準與合規目標線 | (a) 只到 RVA23S64：可跑 Ubuntu 25.10 以後版本，但缺 AIA、Sv48、debug 要求。(b) 再加 Server Platform v1.0 的 hart 規則：符合雲端多沙箱定位，但 CSR、中斷、debug 驗證量明顯增加，AIA 在 Sail 沒有參考模型 `[isa ISA-14、ISA-18]`。(c) 低於 RVA23（例如 RV64GC＋B）：省掉 V 與 H，工作量最小；代價是不在 Ubuntu 25.10 以後的支援範圍，只能用 Debian、Fedora（查證時仍為 RV64GC `[isa ISA-07]`）或舊版 Ubuntu | (b)。P1 的 VP 以 RVA23 開工，不影響之後改選。對外只能寫「滿足這幾條 hart 規則」。2026-12-31：(b) 的理由是伺服器與商用定位，兩者都已改判（D1'、D3'），E4 要重新評估 | E4 |
+| O2 | M-mode 組合（Smepmp、Smstateen、Smrnmi、Smdbltrp、PMP 項數） | RVA23 不規範 M-mode，要自己定 `[isa 遺漏]`。2026-12-31 起只影響平台模型的設定（D3'） | P1 先列出相依閉包，E4 定案 | E4 |
 | ~~O3~~ | ~~Gate A 的門檻~~ | 已裁決，見 D13 | — | — |
-| ~~O4~~ | ~~代表性 agent harness、並行數、hart 數~~ | harness 已裁決，見 D14。產品目標 N 併入 O16，由客戶需求決定。hart 數已裁決，見 D10'。P1 只跑 N＝1，已核定（D21） | — | — |
+| ~~O4~~ | ~~代表性 agent harness、並行數、hart 數~~ | harness 已裁決，見 D14。產品目標 N 原本併入 O16，現在不需要（D3'）。hart 數已裁決，見 D10'。P1 只跑 N＝1，已核定（D21） | — | — |
 | ~~O5~~ | ~~沙箱型態~~ | 已裁決，見 D14 | — | — |
 | O6 | 效能模型基底（2026-12-30：範圍擴大成整個平台的時間層，含 cache 與 coherence、LPDDR5、NPU；CPU 對齊 Cortex-A725 這一級的大核，D44'） | (a) 自寫最小模型：完全自有、可演進成交付物，但要自己驗證。(b) XS-GEM5：已對 6-wide RVA23 RTL 校準，但綁香山微架構 `[modeling F17]`。(c) 上游 gem5 26.0：社群大，但「多核 O3 + RVA23 userland」沒有一手確認 `[modeling F16 更正]` | P2 開頭各做短試驗再定；傾向 (a) 為主、(b) 當外部錨點 | P2-1 完成時 |
 | O7 | 模型前端形式 | trace-driven：掃參數快，但沒有 wrong-path 與多核時序回饋。execution-driven：較準、較慢 `[modeling 質疑]` | 與 O6 一起試；trace 做不出來就選 execution-driven | P2-1 完成時 |
 | ~~O8~~ | ~~參考模型分工~~ | 已裁決，見 D38 | — | — |
 | ~~O9~~ | ~~status JSON 格式~~ | 已裁決，見 D9 | — | — |
-| O10 | SPEC CPU 2026 授權（新客戶 3000 美元 `[cores 遺漏]`） | 買：有對外刻度。不買：只能用開源負載，對外數字較難被接受 | P1–P2 先用開源負載，P3 凍結對外目標前購買 | P3 |
+| O10 | SPEC CPU 2026 授權（新客戶 3000 美元 `[cores 遺漏]`） | 買：有對外刻度。不買：只能用開源負載，對外數字較難被接受 | 用開源負載，不買：沒有產品要對外報分數了（D3'；原本建議 P3 前購買） | E4 |
 | ~~O11~~ | ~~SMT~~ | 已裁決，見 D44' | — | — |
 | ~~O12~~ | ~~RTL 語言~~ | 已裁決，見 D39 | — | — |
 | O13 | 叢集內 coherence 與對外匯流排；CPU 與 NPU 之間的 coherence（D43） | 分兩題：叢集內（TileLink TL-C、CHI、自訂）與對外（AXI4、CHI）。AXI4 不帶 snoop，不能當多核一致性協定 `[microarch 質疑]`。2026-12-30 擴大到 NPU：軟體維護、I/O coherent、混合三種可選，完全 coherent 不建議（分析頁第 7 節） | 先盤點目前開源 CHI 資源再定。NPU 的部分三種都建模，以混合（weight 走不經 snoop 的路徑，其餘走 I/O coherent）為起始假設，由時間層的數據決定 | 時間層的掃描完成時 |
-| O14 | IP 交付邊界 | 是否含 L2／L3、IMSIC／APLIC、Debug Module、entropy source；隨附 VP 的形式。QEMU 是 GPLv2，商用 IP 隨附時的授權邊界要過法務 `[modeling F11]` | IMSIC／APLIC 列 companion IP，IOMMU 與 RERI 不做 | P3 |
-| O15 | FPGA 平台與商用 EDA | 取得方式與預算。Vivado 沒有 macOS 版，需要 x86_64 Linux 主機 `[ip_product 遺漏]`，屬於 D7 沒有選的資源，需改判 | P3 結束時依核心大小估需求並確認經費；型號與廠商較晚決定 | 經費與取得管道：P4 開工前（R16）；選型：FPGA 於 P4 期間、EDA 於 P7 前 |
-| O16 | 目標客戶與商業模式 | 本次研究沒有任何客戶訪談或市場資料，現在的定位是假設。**沒有具名客戶就不寫產品 RTL**（D13'）；產品目標也由這裡決定 | 使用者提供 | 寫產品 RTL 之前 |
-| O17 | V 與 H 何時進 RTL | (a) H 在 P4、V 在 P5：H 會動到 TLB 與 page walker，趁核心還小先做；代價是 **P4 的核心跑不了 Ubuntu 25.10 以後的程式**。(b) 兩者都在 P4：最早能跑發行版，但第一份 RTL 風險最高。(c) 兩者都在 P5：P4 最簡單，但事後改動核心骨架 | (a) | P3 |
+| ~~O14~~ | ~~IP 交付邊界~~ | 不再需要，見 D3' | — | — |
+| ~~O15~~ | ~~FPGA 平台與商用 EDA~~ | 不再需要，見 D3' | — | — |
+| ~~O16~~ | ~~目標客戶與商業模式~~ | 不再需要，見 D3' | — | — |
+| ~~O17~~ | ~~V 與 H 何時進 RTL~~ | 不再需要，見 D3' | — | — |
 | ~~O18~~ | ~~P1 的重播誤差~~ | 已裁決，見 D17；假設部分見 D15 | — | — |
 | O19 | 時間層的誤差門檻（原本是 P2 的；E3 開始前核定） | CVA6 錨點、取樣誤差；OoO 錨點做不到時的後果 | §6 P2 的建議值 | P2 開始前 |
 | ~~O20~~ | ~~QEMU 在 RVA23S64 必要項目上的錯誤怎麼處理~~ | 已裁決，見 D10 | — | — |
@@ -129,8 +130,8 @@
 | ~~O25~~ | ~~平台的結果能不能公開~~ | 已裁決，見 D52；時點與條款見 O28 | — | — |
 | O26 | 終端負載的其餘設定與掃描範圍 | 模型、量化、回答來源、記憶體基準已裁決（D46、D47、D48）。剩下：CPU 核數與 cache 大小、NPU 陣列的個數與邊長。負載定義與門檻要在量測前凍結 | 建議值：CPU 4 與 8 顆；NPU 陣列 1、2、4 個，邊長 16、32、64 | 時間層開工前 |
 | ~~O27~~ | ~~新的階段規劃~~ | 已裁決，見 D45 | — | — |
-| O28 | 開放（D52）對定位的影響 | D3 的「可交付的商用 IP」與 D13' 的「沒有具名客戶就不寫產品 RTL」要不要改：維持可交付的品質，只是不綁私有；或改成研究用的公開平台，不以交付為目標。授權與公開方式已裁決（D53、D54） | 維持可交付的品質 | E2 出關時 |
-| O22 | 產品 RTL 與產生器放在哪個 repo | 留在本專案：維持獨立（D4）。放進 `private-rtl-kit`：照那邊的規則與人審停點走，接 `private-flow` 最順，但本專案不再獨立 | 試驗 B、C 做完再定 | P4 前 |
+| ~~O28~~ | ~~開放（D52）對定位的影響~~ | 已裁決，見 D3' | — | — |
+| ~~O22~~ | ~~產品 RTL 與產生器放在哪個 repo~~ | 不再需要，見 D3' | — | — |
 
 ---
 
@@ -155,7 +156,7 @@ E1、E2 的功能平台只給得出指令數、NPU 指令數與搬運量，不�
 
 ### 3.2 對外刻度
 
-- SPEC CPU 2026 INT rate（2026-05 發布，含 cpython、sqlite、llvm、zstd `[cores 遺漏]`），報 rate-1 與 rate-n；買不買仍是 O10。
+- SPEC CPU 2026 INT rate（2026-05 發布，含 cpython、sqlite、llvm、zstd `[cores 遺漏]`），報 rate-1 與 rate-n；買不買仍是 O10，目前建議不買。
 - SPECint2006/GHz 只用來對照廠商宣稱；CoreMark 只當迴歸檢查，不當最佳化目標 `[cores F23]`。
 - NPU 與整機的對外刻度還沒有選（O26）。
 
@@ -182,7 +183,7 @@ E1、E2 的功能平台只給得出指令數、NPU 指令數與搬運量，不�
 
 ### 3.4 直接競爭者
 
-改判前調查過的是伺服器定位下的對手：Tenstorrent 於 2026-06 發表 Ascalon S，4-wide decode、RVA23，明確以 agentic AI 的編排負載為目標 `[cores 遺漏]`。**終端的 AP 加 NPU 有哪些競品沒有調查過**；E4 出關前要補（R15）。
+改判前調查過的是伺服器定位下的對手：Tenstorrent 於 2026-06 發表 Ascalon S，4-wide decode、RVA23，明確以 agentic AI 的編排負載為目標 `[cores 遺漏]`。**終端的 AP 加 NPU 有哪些競品沒有調查過**；E4 出關前要補。
 
 ---
 
@@ -190,13 +191,13 @@ E1、E2 的功能平台只給得出指令數、NPU 指令數與搬運量，不�
 
 逐項理由、成本、軟體成熟度與參考模型缺口見 [`docs/arch/isa-extensions.md`](docs/arch/isa-extensions.md)。
 
-| 分級 | 內容 | VP | RTL |
-|---|---|---|---|
-| 合規線（採用 RVA23 時不可裁，O1） | RVA23S64 全部必要項目，含 V、H（Sha）、F/D、B | 全開 | 分期見 O17 |
-| 商用目標線（建議，O1） | Sv48、Ssaia、Sdtrig、Sdext、Zkr、Ssccfg、Ssstrict 與相依閉包 | 能開的全開 | 由 P3 定 |
-| VP 先建、RTL 待量測 | Zicfilp／Zicfiss、Zvkng＋Zvbc、Zacas／Zabha（連帶 Ziccamoc、Zama16b）、Sspm、Svadu、Svvptc、Svrsw60t59b、Ssqosid（QEMU 沒有）、Ssctr（Spike 沒有）、Ssdbltrp | 可開關 | 由量測決定 |
-| 延後 | Sv57、CoVE／Smmtt；IOMMU、RERI、CBQRI（SoC 層） | 不建 | 不做 |
-| 不做 | Zkn／Zks、Q、Zfinx、P、Ztso、Zcmp／Zcmt、RVB23 | — | — |
+| 分級 | 內容 | VP |
+|---|---|---|
+| 合規線（採用 RVA23 時不可裁，O1） | RVA23S64 全部必要項目，含 V、H（Sha）、F/D、B | 全開 |
+| Server Platform 線（建議，O1） | Sv48、Ssaia、Sdtrig、Sdext、Zkr、Ssccfg、Ssstrict 與相依閉包 | 能開的全開 |
+| 待量測 | Zicfilp／Zicfiss、Zvkng＋Zvbc、Zacas／Zabha（連帶 Ziccamoc、Zama16b）、Sspm、Svadu、Svvptc、Svrsw60t59b、Ssqosid（QEMU 沒有）、Ssctr（Spike 沒有）、Ssdbltrp | 可開關 |
+| 延後 | Sv57、CoVE／Smmtt；IOMMU、RERI、CBQRI（SoC 層） | 不建 |
+| 不做 | Zkn／Zks、Q、Zfinx、P、Ztso、Zcmp／Zcmt、RVB23 | — |
 
 ---
 
@@ -207,7 +208,8 @@ E1、E2 的功能平台只給得出指令數、NPU 指令數與搬運量，不�
 | CPU 的功能 VP（P1，已完成） | 指令組成、syscall 與 trap 計數、extension 動態使用率、kernel 佔比 | 修補過的 QEMU `virt`（多 hart、AIA，CPU 設定由 `spec/isa.py` 產生）＋TCG plugin；Spike 交叉比對 | **任何與時間有關的事** `[modeling 遺漏]`；沒有 NPU |
 | F 功能平台（E1、E2） | Linux、driver、runtime 能不能跑；NPU 的結果對不對；CPU 指令數、NPU 指令數、DMA 搬運量、`cbo.*` 的次數 | qbox（SystemC 與 TLM-2.0）：QEMU 的 RVA23S64 hart；`open-npu` 的運算單元功能模型，加上本專案寫的記憶體映射與 DMA 包裝；平坦的記憶體 | 任何與時間有關的事。QEMU 沒有 cache，**漏清 cache 的軟體在這裡照樣得到正確結果**，所以另加檢查器 |
 | T 時間層（E3、E4） | 每秒 token 數、第一個 token 的時間、CPU 與 NPU 誰卡住誰；NPU 陣列的大小與個數、記憶體通道、coherence 做法、cache 與核數各值多少 | 基底由 E3 開頭的短試驗決定（O6、O7）。候選：gem5 全系統；或 trace 驅動（F 層的 trace，加 ramulator2 的 LPDDR5、`open-npu` 的 NPU cycle 模型、自寫的 CPU、cache 與 coherence 模型） | 可實作的頻率、面積、功耗 |
-| RTL（擱置，D42） | 真實 cycle、時序、面積 | — | — |
+
+不做 RTL（D3'），所以真實的 cycle、時序與面積沒有任何一層能回答。
 
 F 層的 hart 不是 P1 驗過的那一份 QEMU：釘住的 qbox v7.4.6 內含 QEMU 11.0.50，本專案的 41 個修補是為 11.2.0 寫的，已移植過去（E1-2）。`make platform-isa` 在 qbox 的 hart 上跑 isa-probe：必要項目只有一個具名例外（R20）。
 
@@ -262,19 +264,16 @@ Exit criteria：
 | H2 backend／記憶體受限 | P1 不量。P3 用模型掃描 L2、prefetcher 與 ROB 的敏感度 | P3 規格 |
 | H3 間接分支重要 | 只報告：每千條指令的間接跳躍次數（不含函式返回） | P3 決定間接預測器容量時的參考 |
 | H4 kernel 路徑重 | **判定**：容器內行程的 kernel 態佔退休指令數 ≥ 20% 即成立，扣除 idle 與計時器中斷；以全系統的佔比複核（D18）。這是指令比例，不是時間比例 | 成立：P2、P3 的評估負載必須含 kernel，不能只跑 user mode。結果是 FAIL（2026-12-27），但仍然包含 kernel（D35） |
-| H5 記憶體比 CPU 先滿 | 只報告每個 agent 的記憶體；CPU 部分不量 | O16 與 P3 的參考 |
+| H5 記憶體比 CPU 先滿 | 只報告每個 agent 的記憶體；CPU 部分不量 | E4 的參考 |
 | H6a 向量用得少 | 只報告：向量指令動態佔比、處理的 byte 數、guest 的 glibc 版本 | P3 決定向量單元時的參考 |
-| H6b 加解密值得加速 | 只報告：AES-GCM 與 SHA-2 佔 user mode 指令的比例，在沒有 Zvkng 時量；重播必須走真實 TLS 連線，否則會量成接近 0 | 要不要做 Zvkng 由目標客戶的需求決定（O16） |
+| H6b 加解密值得加速 | 只報告：AES-GCM 與 SHA-2 佔 user mode 指令的比例，在沒有 Zvkng 時量；重播必須走真實 TLS 連線，否則會量成接近 0 | 要不要列入 Zvkng 由 E4 的模型探討決定（原本由客戶需求決定，D3'） |
 | H7 時間主要不在 CPU 上 | 刪除：需要時間數據 | — |
 
 計數都用 QEMU plugin 與 icount，8 個 hart（D10'），N＝1。定義與設定見 [`docs/workloads.md`](docs/workloads.md)。**不得用未校準的模型替 H1、H2 作結**；P3 凍結規格時，frontend 與 cache 相關參數要標「無實測依據」（D12）。
 
 ### Gate A 定位 go／no-go
 
-**2026-12-30 改判（D13'）：這一關只擋產品 RTL。** 只做虛擬平台的架構與軟體探討不受限；寫任何產品 RTL 之前，要有具名的目標客戶（O16）。目前沒有（D37'）。
-
-- 「具名」的定義（使用者 2026-12-25 確認）：說得出是哪一家公司或哪個產品團隊，並記錄他們要什麼、怎麼得知；紀錄寫進本文件 §1。
-- 原本的寫法是「有具名客戶才進 P2」（D13），更早是以 CPU 時間比例判定；原文在 commit `34e16f7` 與 `f76b87b`。
+**取消（D3'）**：不做產品，就沒有要不要為產品往下走的關卡。原文在 commit `e1583de`；更早的寫法在 `34e16f7` 與 `f76b87b`。
 
 ### P2 效能模型 v0、方法驗證、三個風險試驗
 
@@ -284,11 +283,11 @@ Exit criteria：
 |---|---|---|---|
 | A Spike lockstep | 以上游 Spike 當函式庫單步並輸出退休事件的最小原型 | 上游明言 C++ 介面不是公開 API `[reuse F08 備註]`，既有 tandem 要重寫多少 | 完成，可行（P2-6） |
 | B 時序與面積 | 參數化 regfile、IQ、LSQ 在 ASAP7 做到 global route（x86_64 Linux，D40'） | BOOMv2 的 regfile 問題在繞線後才出現 `[microarch F20 備註]`；對照公開的 MegaBoom 流程 `[microarch F22 更正]` | 完成（P2-7）。量的是 4、6、8-wide；核心對齊 Cortex-A725 之後（D44'），4 與 6-wide 的結果可以回填時間層 |
-| C 產能 | 以 agent 寫一個帶推測狀態的 SystemVerilog 模組並做到驗證通過，記錄實際工時 | 一人加 agent 的產能是整個時程的最大未知數 | 擱置（P2-8，D42） |
+| C 產能 | 以 agent 寫一個帶推測狀態的 SystemVerilog 模組並做到驗證通過，記錄實際工時 | 一人加 agent 的產能是整個時程的最大未知數 | 取消（P2-8，D3'） |
 
 ### P3 DSE 與規格 v1.0 凍結
 
-**2026-12-30（D45）：併入 E4。** 原文與起始掃描表在 commit `34e16f7`。寬度、ROB、cache、TLB、prefetcher、VLEN 的掃描點移到 E4，中心值改用參考核心的配置（D44'）；8-wide 不在範圍內。P1 的假設表裡寫「P3」的地方，現在指 E4。規格 v1.0 的凍結要等 E4 完成，而且只有模型證據。
+**2026-12-30（D45）：併入 E4。** 原文與起始掃描表在 commit `34e16f7`。寬度、ROB、cache、TLB、prefetcher、VLEN 的掃描點移到 E4，中心值改用參考核心的配置（D44'）；8-wide 不在範圍內。P1 的假設表裡寫「P3」的地方，現在指 E4。不再有給 RTL 用的規格 v1.0；架構規格就是 E4 的產出，只有模型證據。
 
 ### E0 起手（推測數天）
 
@@ -344,7 +343,7 @@ Exit criteria：
 
 ### E4 架構探討（推測 2–3 個月）
 
-目標：用時間層回答平台的架構問題，寫出平台架構規格的第一版。只有模型證據。
+目標：用時間層回答平台的架構問題，寫出平台架構規格的第一版。只有模型證據。**這是計畫的最後一個階段（D3'）。**
 
 起始掃描範圍（不是決定；細節由 O26 定）：
 
@@ -361,33 +360,13 @@ Exit criteria：
 2. 乾淨 clone 能重現敏感度前 10 名。
 3. coherence 的做法有建議與數據（O13）。
 4. 沒有外部錨點的結論都標「未校準」，只報相對比較。
-5. 重做一次競品對照（R15），對象是終端的 AP。
+5. 做一次競品對照，對象是終端的 AP；只當架構結論的參考，不是市場分析（D3'）。
 6. 結論經過獨立的反向驗證。
 7. `docs/arch/microarchitecture.md` 寫成第一版，每個參數附 run 編號；沒有數據支持的標「無實測依據」。
 
-**P4 到 P7 擱置（D42）。** 下面是改判前的內容，寫的是 4 到 8-wide 的核心；恢復之前要先有具名的目標客戶（D13'），並依 E4 的結果改寫。
+**P4 到 P7（RTL、FPGA、多核驗證、IP release）取消（D3'）。** 原文在 commit `e1583de`。
 
-### P4 RTL 單核 alpha（推測 9–14 個月）
-
-含哪些 extension 由 O17 決定。依建議值（V 在 P5），這顆核心跑不了 Ubuntu 25.10 以後的程式，要用 RV64GC 基準的映像。
-
-ACT4 與 riscv-tests 對已實作的 extension 100% 通過；Verilator 開 Linux 到 shell 且 lockstep 0 mismatch；隨機測試 ≥ 1e8 條 0 mismatch；bug injection 檢出率 ≥ 90%，植入清單含 rename、ROB 回復、LSQ forwarding；model↔RTL 誤差在核定門檻內，改掉 RTL 的 BTB 大小時 gate 必須轉紅。
-
-### P5 RVA23S64 完整化與 FPGA 驗證配置（推測 8–12 個月）
-
-Ubuntu RVA23 映像在 RTL 上開機並跑 agent 負載 smoke；KVM guest 開機；ACT4 的 RVA23 測試集 100%；向量 load／store 的權限檢查有專門的植入錯誤測試。
-
-### P6 多核、uncore 與 SMP 驗證（推測 8–12 個月）
-
-4 核以上 SMP Linux 開機；litmus 測試有定義執行次數與壓力條件，未觀察到禁止結果；記憶體 checker 以植入錯誤自證；FPGA 上 agent 負載連跑 2 週；整機吞吐量的模型預測對實測誤差在核定門檻內。
-
-### P7 簽核與 IP release（推測 8–14 個月）
-
-商用簽核項目全過或逐項列 waiver；交付包由乾淨 clone 重建且 checksum 一致；未參與開發的人只照手冊完成一次試整合；連續 8 週沒有新的嚴重 bug。
-
-P4 以後的門檻是建議值，到時依實測修訂。
-
-**時程總量**：上列相加約 43–66 個月（約 3.5–5.5 年），不含重工與等待外部資源；本次研究**沒有查到公開先例**顯示小團隊加 agent 完成過商用級 OoO 多核 IP。最接近的參考點是香山第一代：2020-06 開始、2021-07 投片 `[ip_product F13]`，屬開源研究專案，團隊超過 20 人（The Register 2021-07-06 `[ip_product F13 備註]`）。
+**剩下的時程**：E2 到 E4 的推測工期相加約 5–9 個月，不含重工與等待外部資源。
 
 ---
 
@@ -395,22 +374,22 @@ P4 以後的門檻是建議值，到時依實測修訂。
 
 | # | 風險 | 影響 | 對策 | 觸發指標與止損 |
 |---|---|---|---|---|
-| R1 | 差異化不成立：瓶頸在 I/O、記憶體容量或 kernel，核心改善不了 | 產品沒有賣點 | Gate A 要求具名客戶（D13）；P1 沒有自己的時間數據（D12），賣點要到 P3 的競品對照才檢查（R15） | Gate A 沒有具名客戶 → 修訂定位，不進 P2（2026-12-30：依 D13' 改為不寫產品 RTL） |
+| ~~R1~~ | ~~差異化不成立~~ | 不再適用：不做商用 IP 與 RTL（D3'） | — | — |
 | R2 | 負載證據互相矛盾且樣本小：直接量測只有兩份，方向相反。一份 12 題、只含 user mode，兩個平台差一倍，且受單一題目影響大 `[workload F21 更正]`；另一份 36 題（arXiv 2612.31724） | 最佳化錯方向 | 不預設排序，由 P3 的模型同時掃描 frontend 與 backend | P3 前仍無結論 → 相關參數標「無實測依據」，由使用者決定是否凍結 |
 | R3 | 沒有可讀 PMU 的裸機 Linux（D7） | H1、H2 量不出來 | **已接受（D12）**：P1 不量 H1、H2，也不做 PMU 試驗。lima 與 Colab 的 VM 已確認沒有硬體 PMU（`docs/phase_exit/p0.md` 第 6 節） | P3 凍結時，相關參數標「無實測依據」；日後要量就要改判 D12 |
-| R4 | OoO 設計與驗證量超出一人加 agent 的產能 | 專案做不完 | P2-8 開始前先把 P4 拆成模組清單，以「每週通過驗證的功能點」估所需產能；試驗 C 實測。單一樣本外推有限，P4 期間每月重估 | 實測產能低於所需的一半 → 縮小寬度或重估時程 |
-| R5 | 效能模型失準：RTL 出來前沒有自己的校準對象 | DSE 結論是錯的 | 兩個外部錨點；未校準分數一律標示 | CVA6 錨點不過 → 不進 P3；OoO 錨點做不到 → 不凍結絕對目標 |
-| R6 | RVA23 範圍大：V、H 都動到核心骨架 | 工作量暴增 | VP 先全開；P3 凍結介面清單；RTL 分期（O17） | P3 依模組清單估出的 V＋H 工作量超過 P4 的一半 → 請使用者重新裁決 O1、O17 |
+| ~~R4~~ | ~~OoO 設計與驗證量超出一人加 agent 的產能~~ | 不再適用：不做商用 IP 與 RTL（D3'） | — | — |
+| R5 | 效能模型失準：不做 RTL（D3'），一直不會有自己的校準對象 | DSE 結論是錯的 | 兩個外部錨點；未校準分數一律標示 | CVA6 錨點不過 → 不進 E4；OoO 錨點做不到 → 不凍結絕對目標 |
+| ~~R6~~ | ~~RVA23 範圍大~~ | 不再適用：不做商用 IP 與 RTL（D3'） | — | — |
 | R7 | 參考模型有缺口：AIA、Sdext、Ssctr 沒有完整的第二模型 | 這些功能的 bug 抓不到 | Spike、Sail、QEMU 三方分工（D38），缺口逐項列在 ISA 文件 | 某功能只剩一個模型可比 → 該功能標「單一來源驗證」，列入交付限制 |
-| R8 | 時序不收斂：開源流程下 4–6 wide OoO 能到的頻率沒有可信數字 | 規格不可實作 | 試驗 B 做到 global route；頻率用三點敏感度 | 回填後前三大結論翻轉 → 規格重做 |
+| ~~R8~~ | ~~時序不收斂~~ | 不再適用：不做商用 IP 與 RTL（D3'） | — | — |
 | R9 | 運算資源不足：32 GB RAM 同時要給 macOS、VM、QEMU 與多個 agent；香山 V3 建 Verilator 模型要 128 GB `[cores F03]`（只當量級參考）；Colab 不常駐 | P1 跑不了大的 N；大組態與長跑中斷 | P1 只跑 4 題（D14）、N＝1（建議值）；checkpoint 與續跑；小組態先行 | guest 記憶體放不進開發機，或單次模擬超過 Colab session 上限且無法切分 → 請使用者改判 D7 |
 | R10 | AI 產出不可信：有 agent 捏造驗證報告的公開案例 `[ip_product F09]` | 錯誤被當成通過 | 只認決定性 gate 的輸出；每個 checker 有 negative test；重要結論獨立反向驗證 | 發現一次捏造或繞過檢查 → 該 agent 產出全部重驗 |
-| R11 | 推測執行側通道：RISC-V 沒有對應 IBRS／IBPB 的 ISA 控制 `[microarch 遺漏]`，本產品又主打多租戶沙箱 | 產品級安全問題 | P3 前寫威脅模型；預測器狀態從一開始就可依特權級與 ASID／VMID 隔離 | 威脅模型沒完成 → 不得凍結預測器規格 |
+| R11 | 推測執行側通道：RISC-V 沒有對應 IBRS／IBPB 的 ISA 控制 `[microarch 遺漏]`，改判前的定位又主打多租戶沙箱 | 架構規格漏掉安全的代價 | E4 前寫威脅模型；預測器狀態從一開始就可依特權級與 ASID／VMID 隔離 | 威脅模型沒完成 → 不得凍結預測器規格 |
 | R12 | 與 `private-ai-cpu` 重複或結論不一致（D5 的代價） | 浪費、對外說法矛盾 | 兩邊都要對外發布同一主題前先比對 | 結論矛盾 → 先查清原因再對外 |
-| R13 | 智財：參考開源核心時帶入授權或來源問題；專利檢索沒做 | 商用交付受阻 | `docs/provenance.md` 逐檔記錄來源；每個模組記錄參考資料；法律判斷交法務 | 來源說不清楚的模組 → 不得進交付包 |
-| R14 | 沒有客戶：定位完全是假設（O16） | 做出來沒人買 | Gate A 前由使用者提供目標客戶 | Gate A 時仍沒有 → 不進 P2，先修訂定位（D13）；~~或由使用者明確接受這個風險~~ |
-| R15 | 對手先到：Ascalon S 已鎖定同一定位，本專案推測還要 3.5–5.5 年 | 上市時規格已落後 | P3 凍結前重做競品對照 | 主指標沒有可量化優勢 → 重訂定位或停止 |
-| R16 | 單人依賴與資金：FPGA、商用 EDA、製程資料都沒有來源 | 後段做不下去 | 每個 Phase 都能獨立交接；P4 開工前確認 P5–P7 的資源 | P4 開工前沒有著落 → 只做到 P4，或暫停 |
+| R13 | 智財：參考開源核心時帶入授權或來源問題；專利檢索沒做 | 公開的內容有授權問題（D52、D53） | `docs/provenance.md` 逐檔記錄來源；每個模組記錄參考資料；法律判斷交法務 | 來源說不清楚的檔案 → 不得公開 |
+| ~~R14~~ | ~~沒有客戶~~ | 不再適用：不做商用 IP 與 RTL（D3'） | — | — |
+| ~~R15~~ | ~~對手先到~~ | 不再適用：不做商用 IP 與 RTL（D3'） | — | — |
+| ~~R16~~ | ~~單人依賴與資金~~ | 不再適用：不做商用 IP 與 RTL（D3'） | — | — |
 | R17 | 負載到模型的 trace 鏈沒打通：沒有現成工具能從 RVA23 多行程 Linux 產生效能模型用的 trace；XS-GEM5 只吃自家 checkpoint `[modeling F17、遺漏]` | P2 卡住 | P2-0 列為 P2 第一項；格式自訂為主，不預設現成格式 | 一個月內做不出含 kernel 與向量指令的 trace → 改用 execution-driven（O7） |
 | R18 | 時間層幾乎沒有外部錨點：LPDDR5 與 coherence 沒有實物可以對照；CPU 只有一個綁別人微架構的 6-wide 公開模型 | 絕對數字不可信 | 只報相對比較，其餘標「未校準」；NPU 用 `open-npu` 對過 RTL 的點當錨 | E3 出關時 NPU 以外沒有任何一塊對得上實物 → 請使用者決定要不要量一台現成的終端裝置（要改判 D7、D12） |
 | R19 | NPU 的 cycle 模型在終端的條件下沒驗過：INT4、LPDDR5、多陣列都在它對過 RTL 的範圍外 | NPU 的結論不可信 | 先在 `open-npu` 補校正依據 | 沒有依據 → 相關結論標推測 |
@@ -453,10 +432,6 @@ arvinsa-riscv64/
 |---|---|---|
 | `experiments/` | P1–P2 | 三個風險試驗的拋棄式程式與結論 |
 | `platform/` | E1 | 新寫：qbox 的平台設定、RVA23S64 的 hart 元件、NPU 的記憶體映射包裝與 DMA、coherence 檢查器、平台的開機與 regression。`open-npu` 的 TLM 模組包法可參考，取用的檔案記在 `docs/provenance.md` |
-| `rtl/`、`dv/` | P4（擱置，D42） | 新寫；`open-riscv-cva6/dv/` 的比對規則與 checker 架構可參考 |
-| `formal/` | P4（擱置） | `open-riscv-cva6/formal/` 的規格參考判斷要擴充 F/D/V/H |
-| `synth/`、`sta/`、`power/` | P4（擱置） | `open-riscv-cva6` 同名目錄，流程可帶、頂層與路徑要改 |
-| `release/` | P7（擱置） | `open-riscv-cva6/release/` |
 
 NPU 自己的探討（LPDDR5 下的陣列大小與個數、運算單元的記憶體埠）不放在本專案，在 `open-npu` 做（D41）。
 
@@ -479,9 +454,6 @@ NPU 自己的探討（LPDDR5 下的陣列大小與個數、運算單元的記憶
 | `docs/arch/perf-model.md` | 時間層的假設、校準誤差、沒有錨點的部分 | E3 |
 | `docs/arch/microarchitecture.md` | 平台與 CPU 的架構規格，每個參數附 run 編號 | E4 |
 | `docs/arch/threat-model.md` | 推測執行與多租戶威脅模型 | E4 前 |
-| `verification-plan.md` | 出關標準與平台分工 | P4 開始前（擱置，D42） |
-| `docs/errata.md` | RTL 錯誤紀錄 | 第一個 RTL bug 出現時（擱置） |
-| `docs/ip/` | 對客戶的交付文件 | P7（擱置） |
 | `docs/phase_exit/pN.md` | Phase 驗收紀錄；E 開頭的階段放同一個目錄 | 每個階段結束 |
 
 ---

@@ -97,19 +97,9 @@
 
 ---
 
-## 3. P4 以後需要
+## 3. RTL 階段的工具
 
-| 工具 | 用途 | 建議版本 | 備註 |
-|---|---|---|---|
-| riscv-arch-test（ACT4） | 相容性測試 | `act4` 分支固定 commit，安裝時確認 | 取代已棄用的 RISCOF；綁定 Sail 0.17.1 `[sw_platform F07]` |
-| riscv-tests | ISA 自測 | commit 安裝時確認 | — |
-| riscv-vector-tests | 向量單元測試 | commit 安裝時確認 | 需要 Go 與 Spike `[sw_platform F24]` |
-| SymbiYosys | property check | 0.72（Homebrew `sby`） | 與 Yosys 同版 `[sw_platform 遺漏]` |
-| EQY | equivalence | 安裝時確認 | Homebrew 沒有 |
-| bitwuzla、yices2 | SMT solver | 0.11.1、2.8.0 | Homebrew |
-| Verible | SystemVerilog lint | 安裝時確認 | — |
-| Vivado | FPGA | P4 決定 | 沒有 macOS 版，需要 x86_64 Linux 主機（O15） |
-| 商用 EDA | 簽核 | P7 前決定 | O15；經費與管道要在 P4 開工前確認 |
+不需要了（D3'）。原本的清單（ACT4、riscv-tests、SymbiYosys、Verible、Vivado 等）在 commit `e1583de`。
 
 ---
 

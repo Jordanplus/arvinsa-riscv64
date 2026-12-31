@@ -2,7 +2,9 @@
 
 最後更新：2026-12-31
 
-**2026-12-30 改判：方向改為終端（edge）的 application processor 加 LPDDR5 加 NPU 的虛擬平台，用來探討終端 AI 應用（D1'、D41–D44）。** 以本專案為主體，`open-npu` 的 NPU 模型只讀取用；CPU 是多核，只做大核、不做小核，不做 SMT；寬度、後端結構與三層 cache 都對齊 Arm Cortex-A725（D44'）；CPU 與 NPU 共用 LPDDR5，要有 coherence 架構。核心型態與參考核心照 Arm Cortex-A725：前端循序、後端亂序（D16'）。先只做虛擬平台上的架構與軟體探討，不做 RTL；這類工作不受 Gate A 限制（D13'）。階段是 E0 到 E4（D45）。**E0 完成（[出關紀錄](docs/phase_exit/e0.md)），E1 完成（[出關紀錄](docs/phase_exit/e1.md)）**：平台能用 8 個 hart 開 Ubuntu 26.04，裸機程式能用一個或多個 NPU 陣列做矩陣乘法。**E2 進行中**：Linux 程式能透過 driver 用 NPU（E2-1，[`sw/npu/README.md`](sw/npu/README.md)），結果和裸機相同；Qwen3-0.6B 能在平台的 Linux 上執行，矩陣乘法都由 NPU 做，每個 token 與 logit 都和純 CPU 的參考相同（E2-2，[`sw/llm/README.md`](sw/llm/README.md)）；driver 漏清 cache 抓得到（E2-3，[`docs/arch/coherence.md`](docs/arch/coherence.md)）；搬運量、`cbo.*` 與指令數量得到（E2-4，[`docs/analysis/2026-12-31_llm-counts.md`](docs/analysis/2026-12-31_llm-counts.md)）。還沒有 LPDDR5、coherence 與時間模型。分析與草案在 [`docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html`](docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html)。下面是改判之前的現況，仍然有效。
+**2026-12-31：目標定為在虛擬平台上做 CPU 加 NPU 加 DDR 的模型層級架構探討，不做商用 IP，也不做 RTL（D3'）。** P4 到 P7、Gate A 與試驗 C 取消；E2 到 E4 照原計畫。下面提到 RTL、客戶與 Gate A 的地方是改判前的紀錄。
+
+**2026-12-30 改判：方向改為終端（edge）的 application processor 加 LPDDR5 加 NPU 的虛擬平台，用來探討終端 AI 應用（D1'、D41–D44）。** 以本專案為主體，`open-npu` 的 NPU 模型只讀取用；CPU 是多核，只做大核、不做小核，不做 SMT；寬度、後端結構與三層 cache 都對齊 Arm Cortex-A725（D44'）；CPU 與 NPU 共用 LPDDR5，要有 coherence 架構。核心型態與參考核心照 Arm Cortex-A725：前端循序、後端亂序（D16'）。階段是 E0 到 E4（D45）。**E0 完成（[出關紀錄](docs/phase_exit/e0.md)），E1 完成（[出關紀錄](docs/phase_exit/e1.md)）**：平台能用 8 個 hart 開 Ubuntu 26.04，裸機程式能用一個或多個 NPU 陣列做矩陣乘法。**E2 進行中**：Linux 程式能透過 driver 用 NPU（E2-1，[`sw/npu/README.md`](sw/npu/README.md)），結果和裸機相同；Qwen3-0.6B 能在平台的 Linux 上執行，矩陣乘法都由 NPU 做，每個 token 與 logit 都和純 CPU 的參考相同（E2-2，[`sw/llm/README.md`](sw/llm/README.md)）；driver 漏清 cache 抓得到（E2-3，[`docs/arch/coherence.md`](docs/arch/coherence.md)）；搬運量、`cbo.*` 與指令數量得到（E2-4，[`docs/analysis/2026-12-31_llm-counts.md`](docs/analysis/2026-12-31_llm-counts.md)）。還沒有 LPDDR5、coherence 與時間模型。分析與草案在 [`docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html`](docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html)。下面是改判之前的現況，仍然有效。
 
 **P0 完成（2026-12-25，[出關紀錄](docs/phase_exit/p0.md)）：三個平台的環境、ISA 單一來源、isa-probe、出處紀錄與文件檢查都在乾淨 clone 重跑通過。QEMU 11.2.0 找到 37 項 RVA23S64 必要行為與手冊不符，已依 D10 用 35 個修補修好（另有 1 個修補處理多 hart 的 TLB 資料競爭）；Spike 找到 1 項，也比照修補（D11）。P1 完成（2026-12-27，[出關紀錄](docs/phase_exit/p1.md)；P1-2、P1-7b、P1-8 由 D12 取消）；P1-6 的 plugin（把指令歸屬到行程、cgroup、函式與 KVM guest，並分類計數，`make count`）在小型 Linux guest 裡通過已知答案測試，在完整的 Ubuntu 裡也與核心的 `perf` 相符，QEMU 能以 8 個 hart 開 Ubuntu 26.04 到 shell，54 段裸機程式在 QEMU 與 Spike 的退休指令數一致，只有手冊允許的 LR/SC 重試不同（D36）。** 4 題 agent 負載已在 QEMU 裡重播並計數：H4 是 FAIL（kernel 佔 9.87%，門檻 20%）。還沒有模型、沒有 RTL，也沒有任何時間數據。
 
@@ -39,7 +41,7 @@
 | `make platform-map` | PASS，4/4（2026-12-31）；`docs/arch/platform.md` 的表和平台程式、device tree 一致 |
 | `make neg-platform-map` | 30/30 PASS |
 | `make doc-check` | PASS，5/5：文件引用的檔案、finding、編號、make target 都存在，複製檔有出處 |
-| `make neg-doc` | 285/285 PASS；刪了也看不出來的檔案逐一印出 |
+| `make neg-doc` | 288/288 PASS；刪了也看不出來的檔案逐一印出 |
 | `make boot-check` | PASS，6/6；三級各開一次 Ubuntu 26.04 與一次只有 `init.c` 的核心，8 個 hart。核心與韌體都不會回報的 extension 沒有比對，逐項列在 evidence |
 | `make neg-boot` | 124/124 PASS |
 | `make instret` | PASS，19/19；54 段程式，三級，`minstret` 只有手冊允許的 LR/SC 重試不同，其他已知差異列在 `vp/instret/exceptions.toml` |
@@ -78,20 +80,15 @@
 |---|---|---|---|
 | P0 | 起手與環境 | PASS | [`docs/phase_exit/p0.md`](docs/phase_exit/p0.md) |
 | P1 | Functional VP 與負載特性 | PASS | [`docs/phase_exit/p1.md`](docs/phase_exit/p1.md) |
-| Gate A | 定位 go／no-go；只擋產品 RTL（D13'） | NOT_STARTED | — |
-| P2 | 效能模型 v0、方法驗證、風險試驗。模型併入 E3（D45）；試驗 A、B 已完成，試驗 C 擱置（D42） | NOT_STARTED | — |
+| P2 | 效能模型 v0、方法驗證、風險試驗。模型併入 E3（D45）；試驗 A、B 已完成，試驗 C 取消（D3'） | NOT_STARTED | — |
 | P3 | DSE 與規格 v1.0 凍結。併入 E4（D45） | NOT_STARTED | — |
 | E0 | 起手：釘住 `open-npu` 與 qbox 的版本，重建環境 | PASS | [`docs/phase_exit/e0.md`](docs/phase_exit/e0.md) |
 | E1 | 功能平台：qbox 上的 RVA23S64 多 hart 加 NPU 模型 | PASS | [`docs/phase_exit/e1.md`](docs/phase_exit/e1.md) |
 | E2 | 軟體堆疊：driver、runtime、小型 LLM 與一輪 agent 走通 | IN_PROGRESS | — |
 | E3 | 時間層 v0：LPDDR5、cache 與 coherence、CPU 與 NPU 的時間模型 | NOT_STARTED | — |
 | E4 | 架構探討 | NOT_STARTED | — |
-| P4 | RTL 單核 alpha | NOT_STARTED | — |
-| P5 | RVA23S64 完整化與 FPGA | NOT_STARTED | — |
-| P6 | 多核與 SMP | NOT_STARTED | — |
-| P7 | 簽核與 IP release | NOT_STARTED | — |
 
-沒有出關紀錄的 Phase 不能標 PASS。P4 到 P7 擱置（D42）。
+沒有出關紀錄的 Phase 不能標 PASS。Gate A 與 P4 到 P7 取消（D3'），所以不在表裡。
 
 ## 已定決策（摘要，全文見 project-plan.md §1）
 
@@ -99,10 +96,10 @@
 |---|---|
 | ~~D1~~ | ~~負載＝agent 編排，LLM 推論在遠端~~（D1'） |
 | D2 | 全新自研核心，從 VP／performance modeling 先做起，並探討 ISA extension |
-| D3 | 最終目標是可交付的商用 IP |
+| ~~D3~~ | ~~最終目標是可交付的商用 IP~~（D3'） |
 | D4 | 獨立 repo，從 `open-riscv-cva6` 複製需要的基礎設施（規劃時補充：基準為 `df66849`，複製來的 checker 視為未驗證） |
 | D5 | 與 `private-ai-cpu` 互不依賴 |
-| D6 | 模型凍結規格後才寫 RTL，但提早做便宜的風險試驗 |
+| ~~D6~~ | ~~模型凍結規格後才寫 RTL，但提早做便宜的風險試驗~~（D3'） |
 | D7 | 運算資源：Mac 原生、lima aarch64、Colab x86_64 |
 | D8 | 計畫文件用 `project-plan.md` + `status.md` |
 | D9 | 檢查結果用自訂格式，不引用 `private-flow` |
@@ -139,14 +136,14 @@
 | D36 | P1 出關條件 2：先修 QEMU 多算 `minstret` 的三段再判；只有手冊允許的 LR/SC 重試列為例外 |
 | ~~D37~~ | ~~還沒有具名的目標客戶，Gate A 不通過；P1 出關後先做試驗 A、B~~（D37'） |
 | D38 | 參考模型分工：Spike 逐指令比對，Sail 給 ACT4 期望值，QEMU 補 AIA、IOMMU、Ssctr |
-| D39 | RTL 照公司內 arch-plan、rtl-designer 的作法，SystemVerilog 由產生器產出；試驗 B 在本專案做 |
+| ~~D39~~ | ~~RTL 照公司內 arch-plan、rtl-designer 的作法，SystemVerilog 由產生器產出；試驗 B 在本專案做~~（D3'） |
 | ~~D40~~ | ~~試驗 B 的擺放與繞線在 Colab，只上傳拋棄式樣本與腳本~~（D40'） |
 | D40' | 不必用 Colab 的就在這台 Mac 上做；試驗 B 與 P2-T 改用本機的 lima VM |
 | D1' | 負載＝終端裝置上的 AI agent：CPU 做編排與前後處理，LLM 推論在本機的 NPU |
-| D13' | 只做虛擬平台的探討不受 Gate A 限制；寫產品 RTL 之前仍要有具名的目標客戶 |
-| D37' | 仍然沒有具名的目標客戶；虛擬平台的工作可以進行，產品 RTL 不行 |
+| ~~D13'~~ | ~~只做虛擬平台的探討不受 Gate A 限制；寫產品 RTL 之前仍要有具名的目標客戶~~（D3'） |
+| ~~D37'~~ | ~~仍然沒有具名的目標客戶；虛擬平台的工作可以進行，產品 RTL 不行~~（D3'） |
 | D41 | 終端的 AP 加 LPDDR5 加 NPU 虛擬平台以本專案為主體；`open-npu` 以 commit 釘住、只讀取用 |
-| D42 | 先只在虛擬平台做架構與軟體探討，不做 RTL；P4 以後與試驗 C 擱置 |
+| ~~D42~~ | ~~先只在虛擬平台做架構與軟體探討，不做 RTL；P4 以後與試驗 C 擱置~~（D3'） |
 | D43 | CPU 與 NPU 共用統一記憶體，要有 coherence 架構；做法還沒定 |
 | ~~D44~~ | ~~CPU：多核、dual-issue、不做 SMT；cache 三層，對齊 Armv9 的 performance core~~（D44'） |
 | D16' | 參考核心是 Arm Cortex-A725；前端循序、後端亂序 |
@@ -158,9 +155,10 @@
 | D49 | INT4 weight 每 128 個輸入共用一個 scale |
 | D50 | E2-2 的純 CPU 參考：同一個 runtime，只換掉矩陣乘法 |
 | D51 | driver 對沒有人改寫過的 weight 只清一次 cache，由程式註明；還沒實作（E2-4a） |
-| D52 | NPU 與 CPU 都開放，不做成公司私有；對 D3、D13' 的影響還沒定（O28） |
+| D52 | NPU 與 CPU 都開放，不做成公司私有 |
 | D53 | 公開的 repo 只放乾淨的快照，不帶歷史，不含 private repo 的內容 |
 | D54 | 自己寫的部分用 Apache-2.0；driver 仍是 GPL-2.0 |
+| D3' | 目標是虛擬平台上 CPU 加 NPU 加 DDR 的模型層級架構探討；不做商用 IP，不做 RTL |
 
 ## 目前缺口
 
@@ -169,22 +167,20 @@
 3. **本專案自己寫的 QEMU 修補沒有上游審查**。修補過的 QEMU 在 icount 下跑完 46 次正式執行，最長約 6 小時，沒有當掉。多 hart 的 TLB 資料競爭用上游修正處理，沒有檢查能證明有效；有一次開機出現 2 個失敗的服務、有一次 `/proc/cpuinfo` 輸出夾雜，都沒有重現，原因未證實。QEMU 修補裡有 24 個、Spike 修補 1 個是本專案自己寫的，沒有送上游、也沒有上游的審查；換 QEMU 版本時要重新核對（`env/README.md`）。
 4. **CVA6 錨點的原料不在本機**：`open-riscv-cva6` 的 submodule 沒有取回，也沒有建置產物。
 5. **兩個模擬器都不完全照規格走**：已知差異列在 `vp/isa_probe/exceptions.toml` 與 `vp/README.md`；屬於必要 extension 的都已修補。這是目前找到的，不保證完整：P0 出關前的兩輪反向驗證都還找得到新的。Ssqosid 只有 Spike 能試，Ssctr、Smctr 只有 QEMU 能試；I、Zicsr、Zkt、Zicbop、Ziccif、Zihintntl、Zihintpause 的探測在兩邊都無法證明會失敗，PASS 沒有說服力。
-6. **沒有客戶或市場資料**：產品定位目前是假設（O16）。沒有具名客戶就不能寫產品 RTL（D13'）。
+6. **自己的 CPU 模型不會有 RTL 可以校準**（D3'）：只能和外部的公開模型對照（第 9 項）。
 7. **平台需要的模型大多還沒有**（2026-12-30）：NPU 只有功能模型，沒有 LPDDR5、沒有 cache 與 coherence 模型、沒有任何時間模型。`open-npu` 的 NPU cycle 模型只在 INT8、HBM2 或固定延遲的條件下對過 RTL。
 8. **平台裡的 QEMU 是開發中的快照**（2026-12-30）：qbox v7.4.6 內含 11.0.50。41 個修補已移植，另補 8 處；三級設定的 isa-probe 通過，必要項目只有一個具名例外（對不存在的位址做 `cbo.*` 不報錯）。兩版之間其他的上游修正沒有逐一檢查。計數 plugin 在這版上通過同一套已知答案（E1-5），但韌體的指令數每次可差到 19%，不能拿來比較。
 9. **時間層幾乎沒有外部錨點**（2026-12-30）：LPDDR5 與 coherence 沒有實物可以對照，CPU 只有一個 6-wide 的公開亂序模型可以試著當錨；參考核心 Cortex-A725 的確切寬度也還沒查證。結論只能是相對比較，其餘標「未校準」。
 
 ## 需要使用者裁決
 
-全文與取捨見 project-plan.md §2，還有 15 題。P1 前的 12 題已於 2026-12-25 處理（D11–D17）；第 3、8、9、10 題因 D12 不再適用。題目與取捨留在 [`docs/analysis/2026-12-25_p1-decisions.html`](docs/analysis/2026-12-25_p1-decisions.html)。
+全文與取捨見 project-plan.md §2，還有 9 題。P1 前的 12 題已於 2026-12-25 處理（D11–D17）；第 3、8、9、10 題因 D12 不再適用。題目與取捨留在 [`docs/analysis/2026-12-25_p1-decisions.html`](docs/analysis/2026-12-25_p1-decisions.html)。
 
 | 時點 | 題目 |
 |---|---|
 | 時間層開工前 | O26 終端的負載細節與掃描範圍；O19 時間層的誤差門檻；O6、O7 時間層的基底 |
-| P4 開始前 | O22 產品 RTL 放在哪個 repo |
-| E2 出關時 | O28 開放對定位的影響 |
-| 寫產品 RTL 之前 | O16 目標客戶 |
-| 之後 | O1（ISA 基準）、O2、O10、O13–O15、O17、O24（IOMMU） |
+| E2 出關時 | O24（IOMMU） |
+| E4 | O1（ISA 基準）、O2、O10、O13（coherence） |
 
 ## 下一步
 
@@ -206,4 +202,4 @@ P2-T 完成（2026-12-28）：Yosys、OpenROAD、ASAP7、gem5、XS-GEM5 都裝�
 
 Gate A 之前能做的試驗都做完了。還沒有具名的目標客戶，不進 P2 的其他工作（D37）。使用者 2026-12-28 確認維持這個裁決，先停在這裡；有具名客戶時從 Gate A 接續。
 
-**2026-12-30**：使用者提出新方向並裁決（D1'、D13'、D37'、D41–D44），見最上面一段。當天完成的只有分析與草案（[`docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html`](docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html)），事實與數字經一次獨立的反向驗證後修正；沒有執行任何模擬。`open-npu` 那邊暫停把運算單元送進 RTL 產生流程，並加一條終端的探討線，決策記在它自己的計畫文件。同一天使用者核定階段草案（D45），並指定核心型態與參考核心（D16'）；project-plan.md 的 §0、§3、§5、§6、§8、§9 與 task-list.md 已照此改寫。E0 同一天完成：釘住 `open-npu` 與 qbox v7.4.6，`open-npu` 的 regression 14/14，負載的主要設定已裁決（D46）。E1-1 到 E1-3 也在同一天完成：qbox 的 hart 能選三級設定並通過 isa-probe，8 個 hart 開得了 Ubuntu 26.04（[`platform/README.md`](platform/README.md)）。E1-4 也完成：NPU 陣列接上平台。E1-5 也完成：計數 plugin 在平台上通過已知答案測試；過程中發現測試用的 guest 有一個 race（在平台上 35 次有 4 次誤報 FAIL，計數本身都對），已修好。E1-6 的平台文件是 [`docs/arch/platform.md`](docs/arch/platform.md)。E1-7 也完成：E1 [出關](docs/phase_exit/e1.md)，六個條件都通過，平台的檢查與反向測試都在乾淨副本重跑過；沒跑的項目列在紀錄第 4 節。E2-1 也完成：Linux 的 NPU driver（[`sw/npu/README.md`](sw/npu/README.md)），結果和裸機逐 byte 相同；獨立審查找到一個隔離的洞（下一個程式讀得到上一個留在陣列裡的結果），已修好並有反向測試。E2-2（runtime 與模型轉換）：模型選定 Qwen3-0.6B（D47）；INT4 用的模式已加進 `open-npu`（D48，它的 D29），釘住的版本已更新到 `3f0d2e1`，平台與 driver 的檢查用新版的測試向量重跑過。**2026-12-31：E2-2 完成**：模型轉換、runtime 與純 CPU 的參考都在 [`sw/llm/`](sw/llm/README.md)，`make platform-llm` 7/7，反向測試 37/37。獨立審查的 session 中途關閉，沒有交出報告；它植入後存活的錯誤已逐一補進檢查，它列的其他題目沒有全部做完。**E2-3 完成（2026-12-31）**：[`docs/arch/coherence.md`](docs/arch/coherence.md) 初稿與檢查器，`make platform-coherence` 10/10，反向測試 42/42；拿掉 driver 任何一次必要的清或失效都會 FAIL。經一次獨立審查，找到的漏洞已補，補不了的寫進文件。語言模型的 runtime 只留一層時也是零報告（一次性）。順帶發現：driver 每個工作都把 weight 重新清一次，約一半的 `cbo.clean` 是多餘的，要不要改等 E2-4 的計數。**E2-4 完成（2026-12-31）**：計數與「driver 沒有輪詢」的檢查，`make platform-traffic` 13/13，反向測試 50/50。Qwen3-0.6B 回答階段每個 token，NPU 用 DMA 搬 610 MB（INT8）或 402 MB（INT4），九成以上是 weight；`cbo.*` 也有九成以上是重複清 weight，所以使用者裁決只清一次（D51）。經一次獨立審查，沒有找到數錯的地方，找到的漏洞已補。使用者同一天裁決 NPU 與 CPU 都開放（D52–D54）。下一步是 E2-4a（weight 只清一次）。同一天稍後使用者再指定只做大核、不做小核，寬度也對齊 Cortex-A725，取消 dual-issue（D44'）。要向使用者確認的一點記在 D16'：原話含「亂序排程與退休」，一般的亂序核心是循序退休。
+**2026-12-30**：使用者提出新方向並裁決（D1'、D13'、D37'、D41–D44），見最上面一段。當天完成的只有分析與草案（[`docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html`](docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html)），事實與數字經一次獨立的反向驗證後修正；沒有執行任何模擬。`open-npu` 那邊暫停把運算單元送進 RTL 產生流程，並加一條終端的探討線，決策記在它自己的計畫文件。同一天使用者核定階段草案（D45），並指定核心型態與參考核心（D16'）；project-plan.md 的 §0、§3、§5、§6、§8、§9 與 task-list.md 已照此改寫。E0 同一天完成：釘住 `open-npu` 與 qbox v7.4.6，`open-npu` 的 regression 14/14，負載的主要設定已裁決（D46）。E1-1 到 E1-3 也在同一天完成：qbox 的 hart 能選三級設定並通過 isa-probe，8 個 hart 開得了 Ubuntu 26.04（[`platform/README.md`](platform/README.md)）。E1-4 也完成：NPU 陣列接上平台。E1-5 也完成：計數 plugin 在平台上通過已知答案測試；過程中發現測試用的 guest 有一個 race（在平台上 35 次有 4 次誤報 FAIL，計數本身都對），已修好。E1-6 的平台文件是 [`docs/arch/platform.md`](docs/arch/platform.md)。E1-7 也完成：E1 [出關](docs/phase_exit/e1.md)，六個條件都通過，平台的檢查與反向測試都在乾淨副本重跑過；沒跑的項目列在紀錄第 4 節。E2-1 也完成：Linux 的 NPU driver（[`sw/npu/README.md`](sw/npu/README.md)），結果和裸機逐 byte 相同；獨立審查找到一個隔離的洞（下一個程式讀得到上一個留在陣列裡的結果），已修好並有反向測試。E2-2（runtime 與模型轉換）：模型選定 Qwen3-0.6B（D47）；INT4 用的模式已加進 `open-npu`（D48，它的 D29），釘住的版本已更新到 `3f0d2e1`，平台與 driver 的檢查用新版的測試向量重跑過。**2026-12-31：E2-2 完成**：模型轉換、runtime 與純 CPU 的參考都在 [`sw/llm/`](sw/llm/README.md)，`make platform-llm` 7/7，反向測試 37/37。獨立審查的 session 中途關閉，沒有交出報告；它植入後存活的錯誤已逐一補進檢查，它列的其他題目沒有全部做完。**E2-3 完成（2026-12-31）**：[`docs/arch/coherence.md`](docs/arch/coherence.md) 初稿與檢查器，`make platform-coherence` 10/10，反向測試 42/42；拿掉 driver 任何一次必要的清或失效都會 FAIL。經一次獨立審查，找到的漏洞已補，補不了的寫進文件。語言模型的 runtime 只留一層時也是零報告（一次性）。順帶發現：driver 每個工作都把 weight 重新清一次，約一半的 `cbo.clean` 是多餘的，要不要改等 E2-4 的計數。**E2-4 完成（2026-12-31）**：計數與「driver 沒有輪詢」的檢查，`make platform-traffic` 13/13，反向測試 50/50。Qwen3-0.6B 回答階段每個 token，NPU 用 DMA 搬 610 MB（INT8）或 402 MB（INT4），九成以上是 weight；`cbo.*` 也有九成以上是重複清 weight，所以使用者裁決只清一次（D51）。經一次獨立審查，沒有找到數錯的地方，找到的漏洞已補。使用者同一天裁決 NPU 與 CPU 都開放（D52–D54），並把目標定為模型層級的架構探討（D3'）。下一步是 E2-4a（weight 只清一次）。同一天稍後使用者再指定只做大核、不做小核，寬度也對齊 Cortex-A725，取消 dual-issue（D44'）。要向使用者確認的一點記在 D16'：原話含「亂序排程與退休」，一般的亂序核心是循序退休。

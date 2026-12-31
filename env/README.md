@@ -30,7 +30,7 @@
 
 ## QEMU 修補
 
-- 每個檔案開頭寫明是上游哪個 commit 的 backport，或是本專案自己寫的。QEMU 是 GPLv2，這些修補也是；對外散布前要照 O14 過法務。
+- 每個檔案開頭寫明是上游哪個 commit 的 backport，或是本專案自己寫的。QEMU 是 GPLv2，這些修補也是。公開的 repo 裡是修補的原始碼（D53、D54），公開前沒有經過法務。
 - 修補檔的雜湊釘在 `versions.mk`，也編進 QEMU 的版本字串。改了修補卻沒重編，env-check 會 FAIL。
 - 換 QEMU 版本時：先刪掉新版已含的 backport，再跑 `make isa-probe`，看剩下的還需不需要。例外：`qemu/0015-keep-cycle-overflow-deadlines-in-virtual-nanosecon.patch`（cycle 計數器 overflow 的時間）只影響 `-icount shift` 大於 0 的執行，isa-probe 用 `shift=0`，拿掉它不會有任何檢查變紅，要自己對照上游。`qemu/0036-swap-victim-tlb-full-entries-under-the-tlb-lock.patch`（多 hart 的 TLB 資料競爭）也一樣，沒有檢查會變紅。`qemu/0037-*`、`qemu/0038-*`（多 hart 計數，D10'）與 `qemu/0040-*`、`qemu/0041-*`（`minstret` 多算，D36）由 `make instret` 檢查，不是 isa-probe。`qemu/0039-*`（等待中的 hart 讓出這一輪，D10''）由 `make count` 的 `wait` 檢查；只有 1 個 hart 時也會多離開迴圈一次，不影響結果。
 

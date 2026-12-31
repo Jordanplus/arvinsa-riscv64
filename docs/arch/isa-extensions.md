@@ -1,8 +1,10 @@
 # ISA 與 extension 探討（初版）
 
-最後更新：2026-12-27　狀態：**初版；P1 的代理指標已有數據（第 6 節），還沒有任何時間或 cycle 的數據**
+最後更新：2026-12-31　狀態：**初版；P1 的代理指標已有數據（第 6 節），還沒有任何時間或 cycle 的數據**
 
 本文件回答「ISA 要加哪些 extension」。結論欄是目前的建議；標「待量測」的項目由 P1 的動態使用率與 P3 的模型數據決定，之後在本文件補上數據出處。
+
+2026-12-31 起不做商用 IP 與 RTL（D3'），下面說的「實作」與「硬體成本」只用來決定模型裡放什麼。
 
 引用格式：`[面向 編號]` 見 [`../analysis/2026-12-25_research-findings.md`](../analysis/2026-12-25_research-findings.md)。標「推測」者沒有出處。**硬體成本欄全部是推測**，研究中沒有找到各 extension 的公開面積數字（V 與 CFI 除外，見各節）。
 
@@ -11,7 +13,7 @@
 ## 1. 結論
 
 1. **建議基準是 RVA23S64（待使用者確認，O1）。** 理由是軟體生態，不是效能：Ubuntu 25.10 起最低基準就是 RVA23，26.04 LTS 沿用 `[isa ISA-07]`。Debian 與 Fedora 在查證時仍是 RV64GC，所以說法限「Ubuntu 25.10 以後需要」。
-2. **採用 RVA23S64，V 與 H 就不能省。** 兩者都是必要項目 `[isa ISA-01、ISA-03]`。能調整的是實作規模與先後（O17），不是要不要做。
+2. **採用 RVA23S64，V 與 H 就不能省。** 兩者都是必要項目 `[isa ISA-01、ISA-03]`。能調整的是實作規模，不是要不要做。
 3. **建議再對齊 Server Platform v1.0 的 hart 規則**（待裁決 O1）。目標是多沙箱伺服器，AIA、Sv48、debug 這些東西事後補會動到特權架構。
 4. **目前不定義任何自訂指令。** 沒有證據顯示既有 extension 有解不了的缺口；新指令也會讓標準發行版用不到。P1 若找到具體缺口再議。
 5. **RVA23 之後沒有查到下一個 major profile 的草案**，只有加選項的 RVA23.1；其 TSC 送交 Board 的表決已於 2026-09-25 通過，Board 是否正式批准未確認 `[isa ISA-05、ISA-06]`。
@@ -40,7 +42,7 @@
 
 ---
 
-## 3. 商用目標線：Server Platform v1.0 的 hart 規則（建議，O1）
+## 3. Server Platform v1.0 的 hart 規則（建議，O1）
 
 依 `[isa ISA-14]`；規格於 2026-05-06 批准。
 
@@ -50,7 +52,7 @@
 | Ssaia（連帶 Smaia） | RVA_020 必須 | 每個 guest 有自己的中斷檔，VM 中斷不必每次經過 hypervisor | Sail 沒有 AIA `[isa ISA-18]`；用 Spike 與 QEMU 互比 |
 | Ssccfg（連帶 Smcdeleg、Smcsrind、Sscsrind） | RVA_020 必須 | S-mode 直接管理效能計數器 | 計數值本來就難與參考模型比對 |
 | Sdtrig、Sdext | RVA_020 必須；SEE_020 要求 4＋4 個位址 trigger 等 | 客戶除錯 | Sail 的 Sdext 仍在審查；需要 Debug Module |
-| Zkr | RVA_020 必須 | 開機熵源 | 需要實體 entropy source，交付邊界待定（O14） |
+| Zkr | RVA_020 必須 | 開機熵源 | 需要實體 entropy source |
 | Ssstrict | RVA_020 必須 | 保留編碼一律 trap | 適合用 formal 證明（推測） |
 | 至少 6 個 Zihpm 計數器 | RVA_060 必須 | 剖析 | — |
 | Svadu | RVA_030 建議；規格預告日後會轉必要 `[isa 遺漏]` | 硬體更新 A/D bit，減少 page fault | 與 Svade 的切換 |
@@ -82,12 +84,12 @@
 
 ## 6. VP 先建、RTL 待量測
 
-**不能直接看「使用率」。** 這些 extension 多半不在發行版的編譯基準裡，程式不會用到，使用率接近 0 只反映編譯方式，不代表沒有價值。所以量的是**代理指標**（例如鎖操作次數、page fault 次數），P1 只報這些次數、不作結論；要不要做由 P3 用模型估計省下的 cycle 決定。加解密也只報告（D15），要不要做由目標客戶的需求決定（O16）。
+**不能直接看「使用率」。** 這些 extension 多半不在發行版的編譯基準裡，程式不會用到，使用率接近 0 只反映編譯方式，不代表沒有價值。所以量的是**代理指標**（例如鎖操作次數、page fault 次數），P1 只報這些次數、不作結論；要不要做由 E4 用模型估計省下的 cycle 決定。加解密也只報告（D15），同樣由 E4 決定（D3'）。
 
 | Extension | RVA23 地位 | 可能的價值 | 軟體現況 | 用什麼數據決定 |
 |---|---|---|---|---|
 | Zicfilp、Zicfiss（CFI） | 選配 | 沙箱內跑不受信任的程式碼時，擋控制流程劫持 | **還不能用**：Linux 7.0 起支援，但 LLVM 仍標 experimental、上游 glibc 到 2.45 開發版沒有條目 `[isa ISA-19 備註]` | 理由是「架構上難以後補」（shadow stack 動到頁表語意），不是近期賣點。CVA6 上的研究回報面積 +1.0%、效能最多降 15.6% `[microarch F18]`，但那是 in-order 核心 |
-| Zvkng、Zvbc | 選配；Zvbc 規格預告會轉必要 | TLS、雜湊 | Linux 已辨識 | P1 的 H6b：列入清單的 AES-GCM 與 SHA-2 函式合計佔 user 指令 0.003–0.81%，是下限（重播走真實 TLS）；要不要做由目標客戶的需求決定（O16） |
+| Zvkng、Zvbc | 選配；Zvbc 規格預告會轉必要 | TLS、雜湊 | Linux 已辨識 | P1 的 H6b：列入清單的 AES-GCM 與 SHA-2 函式合計佔 user 指令 0.003–0.81%，是下限（重播走真實 TLS）；要不要列入由 E4 決定（D3'） |
 | Zacas、Zabha | 開發中選項，預期轉必要 | 鎖與 lock-free 結構 | Linux 有 Kconfig；Spike、Sail 支援 `[isa ISA-21]` | P1（`server` 級）：每千條指令 AMO 0.13–0.47 次、LR 0.08–0.32 次 |
 | Ziccamoc、Zama16b | 開發中選項 | 配合 Zacas | Spike、Sail 支援；Linux 主線沒有對應條目 | 隨 Zacas 決定 |
 | Sspm | 選配 | 讓 supervisor 自己也用 pointer masking；必要項目 Ssnpm 只管較低特權級（推測） | 未查 | 沒有已知需求，傾向不做；P3 前確認 |
@@ -106,7 +108,7 @@
 |---|---|---|
 | Sv57 | 延後 | Sv48 已有 256 TiB 虛擬位址；多一級會加深 two-stage walk（推測對本負載無益） `[isa ISA-17]` |
 | CoVE、Smmtt（機密運算） | 延後 | 查不到已批准的證據，Linux patch 未合併 `[isa ISA-23]` |
-| IOMMU、RERI、CBQRI | 不屬於 hart | SoC 層 IP。伺服器 SoC 需要，由整合方提供（O14） |
+| IOMMU、RERI、CBQRI | 不屬於 hart | SoC 層 IP。伺服器 SoC 需要，本專案不建（IOMMU 見 O24） |
 | Zfh、Zvfh、BF16 系列 | 延後 | 機器學習數值格式，本機不做推論 |
 | Zvksg（SM3／SM4） | 延後 | 看目標市場 |
 | Zkn、Zks（scalar crypto） | 不做 | RVA23 已不列為選項，方向是向量 crypto `[isa ISA-02]` |

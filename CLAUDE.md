@@ -2,7 +2,7 @@
 
 - **計畫文件**：`project-plan.md` 就是工作區 `CLAUDE.md` 所說的 plan.md，不要另建 plan.md。使用者的每個裁決都要回寫 `project-plan.md` §1／§2 與 `status.md`；影響定位時也更新 `README.md`。
 - **改判**：開新列（D6'），舊列加刪除線，不刪除。
-- **模型先行（D6）**：規格 v1.0 凍結前不寫產品 RTL。三個風險試驗是拋棄式樣本，放 `experiments/`。
+- **只做模型（D3'）**：目標是虛擬平台上 CPU 加 NPU 加 DDR 的架構探討，不寫產品 RTL，不做商用 IP。`experiments/` 是已完成的拋棄式試驗。
 - **狀態詞彙**：照 `project-plan.md` §10。沒跑就是 `NOT_RUN`；沒有 `docs/phase_exit/pN.md` 就不能把 Phase 標 PASS。
 - **每個 checker 都要有 negative test**：基準必須先 PASS，改壞後目標項必須 FAIL；checker 當掉或沒有狀態檔也算 FAIL。
 - **數字要有出處**：引用 `[面向 編號]`、檔案加行號、或 run 編號；沒有就標「推測」或「建議值」。被推翻的 finding 只能引用更正後的內容。
