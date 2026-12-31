@@ -1,0 +1,26 @@
+{
+ "module_id": "int_regfile",
+ "parameters": [
+  {"name": "NumRead", "default": 8, "comment": "read ports"},
+  {"name": "NumWrite", "default": 4, "comment": "write ports"},
+  {"name": "Depth", "default": 128, "comment": "registers"},
+  {"name": "Width", "default": 64, "comment": "bits of a register"}
+ ],
+ "function": {"statement": "Reads NumRead registers and writes NumWrite registers in each cycle. No bypass: a read does not see a write that is done in the same cycle."},
+ "microarchitecture": "All inputs and outputs are registers. In between: a decoder per port, an AND-OR over all registers per read port, an AND-OR over the write ports per register. No clock gates.",
+ "interface": "Latency 2 cycles from raddr_i to rdata_o, 1 result per port and cycle, no handshake, no reset of the registers.",
+ "ports": [
+  {"name": "clk_i", "direction": "input", "width": 1, "comment": "clock", "kind": "clock"},
+  {"name": "rst_n_i", "direction": "input", "width": 1, "comment": "reset, asynchronous, active low", "kind": "reset"},
+  {"name": "raddr_i", "direction": "input", "width": "NumRead*ADDR_WIDTH", "comment": "register that each read port wants"},
+  {"name": "wen_i", "direction": "input", "width": "NumWrite", "comment": "write port is used"},
+  {"name": "waddr_i", "direction": "input", "width": "NumWrite*ADDR_WIDTH", "comment": "register that each write port changes; two ports never have the same one"},
+  {"name": "wdata_i", "direction": "input", "width": "NumWrite*Width", "comment": "new value"},
+  {"name": "rdata_o", "direction": "output", "width": "NumRead*Width", "comment": "value, two cycles after raddr_i, without the write of the cycle of the read"}
+ ],
+ "acceptance_criteria": [
+  {"id": "A1", "verify_via": "check:lint"},
+  {"id": "A2", "verify_via": "check:synth"},
+  {"id": "A3", "verify_via": "tb:int_regfile/random"}
+ ]
+}

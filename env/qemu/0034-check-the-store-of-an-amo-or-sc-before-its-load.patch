@@ -1,0 +1,183 @@
+target/riscv: check the store of an AMO or SC before its load
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+Without CF_PARALLEL, which is with one hart, with -icount and in
+cpu_exec_step_atomic(), TCG makes an atomic operation from a load and a
+store. The load was the first to fault, so
+ - an AMO on a page that stage 1 does not let it store to, and that the
+   G-stage or PMP does not let it access at all, raised a store guest-page
+   or access fault in place of the store page fault, and
+ - an SC raised a load page fault when its page had gone away since the LR,
+   and a load access fault when nothing takes the store any more.
+
+Check the store first, for an SC with the helper for one without a
+reservation. With CF_PARALLEL atomic_mmu_lookup() does it. That one does not
+look for load triggers when the page refuses the store, so there an AMO
+raises a page fault where a load trigger should come first; this patch does
+not change that.
+
+Privileged spec: "AMOs never raise load page-fault exceptions", and the
+table "Synchronous exception priority in decreasing priority order".
+Unprivileged spec, Zalrsc: "a failed SC.W may be treated like a store".
+
+diff --git a/target/riscv/helper.h b/target/riscv/helper.h
+index 1cffcad..11d8630 100644
+--- a/target/riscv/helper.h
++++ b/target/riscv/helper.h
+@@ -1384,6 +1384,11 @@ DEF_HELPER_6(vwabdau_vx_h, void, ptr, ptr, tl, ptr, env, i32)
+ DEF_HELPER_1(ssamoswap_disabled, void, env)
+ #endif
+ 
++/* Store check of an AMO that is split into a load and a store */
++#ifndef CONFIG_USER_ONLY
++DEF_HELPER_FLAGS_3(amo_probe_write, TCG_CALL_NO_WG, void, env, tl, i32)
++#endif
++
+ /* Zalrsc SC write probe */
+ DEF_HELPER_FLAGS_3(sc_probe_write, TCG_CALL_NO_WG, void, env, tl, tl)
+ 
+diff --git a/target/riscv/tcg/insn_trans/trans_rva.c.inc b/target/riscv/tcg/insn_trans/trans_rva.c.inc
+index 44c1696..33c144d 100644
+--- a/target/riscv/tcg/insn_trans/trans_rva.c.inc
++++ b/target/riscv/tcg/insn_trans/trans_rva.c.inc
+@@ -77,6 +77,11 @@ static bool gen_sc(DisasContext *ctx, arg_atomic *a, MemOp mop)
+      */
+     dest = dest_gpr(ctx, a->rd);
+     src2 = get_gpr(ctx, a->rs2, EXT_NONE);
++    if (!(tb_cflags(ctx->base.tb) & CF_PARALLEL)) {
++        /* The load of the cmpxchg would be the first to fault. */
++        gen_helper_sc_probe_write(tcg_env, src1,
++                                  tcg_constant_tl(memop_size(mop)));
++    }
+     tcg_gen_atomic_cmpxchg_tl(dest, load_res, load_val, src2,
+                               ctx->mem_idx, mop);
+     tcg_gen_setcond_tl(TCG_COND_NE, dest, dest, load_val);
+diff --git a/target/riscv/tcg/insn_trans/trans_rvzacas.c.inc b/target/riscv/tcg/insn_trans/trans_rvzacas.c.inc
+index 79bca1e..cb872d6 100644
+--- a/target/riscv/tcg/insn_trans/trans_rvzacas.c.inc
++++ b/target/riscv/tcg/insn_trans/trans_rvzacas.c.inc
+@@ -78,6 +78,7 @@ static bool gen_cmpxchg64(DisasContext *ctx, arg_atomic *a, MemOp mop)
+ 
+     mop |= ctx->mo_endianness;
+     decode_save_opc(ctx, RISCV_UW2_ALWAYS_STORE_AMO);
++    gen_amo_probe_write(ctx, src1, ctx->mem_idx, mop);
+     tcg_gen_atomic_cmpxchg_i64(dest, src1, dest, src2, ctx->mem_idx, mop);
+ 
+     gen_set_gpr_pair(ctx, a->rd, dest);
+@@ -125,6 +126,7 @@ static bool trans_amocas_q(DisasContext *ctx, arg_amocas_q *a)
+     tcg_gen_concat_i64_i128(src2, src2l, src2h);
+     tcg_gen_concat_i64_i128(dest, destl, desth);
+     decode_save_opc(ctx, RISCV_UW2_ALWAYS_STORE_AMO);
++    gen_amo_probe_write(ctx, src1, ctx->mem_idx, memop);
+     tcg_gen_atomic_cmpxchg_i128(dest, src1, dest, src2, ctx->mem_idx, memop);
+ 
+     tcg_gen_extr_i128_i64(destl, desth, dest);
+diff --git a/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc b/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc
+index d47a9f9..2104c34 100644
+--- a/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc
++++ b/target/riscv/tcg/insn_trans/trans_rvzicfiss.c.inc
+@@ -114,6 +114,7 @@ static bool trans_ssamoswap_w(DisasContext *ctx, arg_amoswap_w *a)
+     src1 = get_address(ctx, a->rs1, 0);
+ 
+     memop |= ctx->mo_endianness;
++    gen_amo_probe_write(ctx, src1, SS_MMU_INDEX(ctx), memop);
+     tcg_gen_atomic_xchg_tl(dest, src1, src2, SS_MMU_INDEX(ctx), memop);
+     gen_set_gpr(ctx, a->rd, dest);
+     return true;
+@@ -144,6 +145,7 @@ static bool trans_ssamoswap_d(DisasContext *ctx, arg_amoswap_w *a)
+     src1 = get_address(ctx, a->rs1, 0);
+ 
+     memop |= ctx->mo_endianness;
++    gen_amo_probe_write(ctx, src1, SS_MMU_INDEX(ctx), memop);
+     tcg_gen_atomic_xchg_tl(dest, src1, src2, SS_MMU_INDEX(ctx), memop);
+     gen_set_gpr(ctx, a->rd, dest);
+     return true;
+diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
+index 4b75e41..5b18e60 100644
+--- a/target/riscv/tcg/op_helper.c
++++ b/target/riscv/tcg/op_helper.c
+@@ -30,6 +30,7 @@
+ #include "accel/tcg/cpu-loop.h"
+ #include "accel/tcg/probe.h"
+ #include "exec/helper-proto.h"
++#include "exec/target_page.h"
+ #include "exec/tlb-flags.h"
+ #include "trace.h"
+ 
+@@ -359,6 +360,32 @@ void HELPER(sc_probe_write)(CPURISCVState *env, target_ulong addr,
+ 
+ #ifndef CONFIG_USER_ONLY
+ 
++/*
++ * Raise what the store of an AMO raises, before its load is done. A misaligned
++ * address is left to the load.
++ */
++void HELPER(amo_probe_write)(CPURISCVState *env, target_ulong addr,
++                             uint32_t oi)
++{
++    uintptr_t ra = GETPC();
++    MemOp mop = get_memop(oi);
++    int mmu_idx = get_mmuidx(oi);
++    int size = memop_size(mop);
++    void *phost;
++
++    if (addr & ((1 << memop_alignment_bits(mop)) - 1) ||
++        -(addr | TARGET_PAGE_MASK) < size) {
++        return;
++    }
++    if (probe_access_flags(env, addr, size, MMU_DATA_STORE, mmu_idx, true,
++                           &phost, ra) & TLB_INVALID_MASK) {
++        /* A trigger comes before the fault; probe_write() looks for a store. */
++        cpu_check_watchpoint(env_cpu(env), addr, size, MEMTXATTRS_UNSPECIFIED,
++                             BP_MEM_READ, ra);
++        probe_write(env, addr, size, mmu_idx, ra);
++    }
++}
++
+ target_ulong HELPER(sret)(CPURISCVState *env)
+ {
+     uint64_t mstatus;
+diff --git a/target/riscv/tcg/translate.c b/target/riscv/tcg/translate.c
+index 79b0f44..2076076 100644
+--- a/target/riscv/tcg/translate.c
++++ b/target/riscv/tcg/translate.c
+@@ -1150,6 +1150,22 @@ static bool gen_unary_per_ol(DisasContext *ctx, arg_r2 *a, DisasExtend ext,
+     return gen_unary(ctx, a, ext, f_tl);
+ }
+ 
++/*
++ * Without CF_PARALLEL an atomic operation is a load and then a store, and the
++ * load would be the first to fault. An AMO raises only store exceptions, and
++ * what forbids the store comes first.
++ */
++static void gen_amo_probe_write(DisasContext *ctx, TCGv addr, int mmu_idx,
++                                MemOp mop)
++{
++#ifndef CONFIG_USER_ONLY
++    if (!(tb_cflags(ctx->base.tb) & CF_PARALLEL)) {
++        gen_helper_amo_probe_write(tcg_env, addr, tcg_constant_i32(
++                                   make_memop_idx(mop, mmu_idx)));
++    }
++#endif
++}
++
+ static bool gen_amo(DisasContext *ctx, arg_atomic *a,
+                     void(*func)(TCGv, TCGv, TCGv, TCGArg, MemOp),
+                     MemOp mop)
+@@ -1167,6 +1183,7 @@ static bool gen_amo(DisasContext *ctx, arg_atomic *a,
+ 
+     decode_save_opc(ctx, RISCV_UW2_ALWAYS_STORE_AMO);
+     src1 = get_address(ctx, a->rs1, 0);
++    gen_amo_probe_write(ctx, src1, ctx->mem_idx, mop);
+     func(dest, src1, src2, ctx->mem_idx, mop);
+ 
+     gen_set_gpr(ctx, a->rd, dest);
+@@ -1181,6 +1198,7 @@ static bool gen_cmpxchg(DisasContext *ctx, arg_atomic *a, MemOp mop)
+ 
+     mop |= ctx->mo_endianness;
+     decode_save_opc(ctx, RISCV_UW2_ALWAYS_STORE_AMO);
++    gen_amo_probe_write(ctx, src1, ctx->mem_idx, mop);
+     tcg_gen_atomic_cmpxchg_tl(dest, src1, dest, src2, ctx->mem_idx, mop);
+ 
+     gen_set_gpr(ctx, a->rd, dest);

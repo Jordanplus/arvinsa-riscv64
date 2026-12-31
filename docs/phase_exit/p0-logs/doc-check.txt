@@ -1,0 +1,7 @@
+  PASS      paths                  260 looked at
+  PASS      findings               144 looked at
+  PASS      numbers                20 looked at
+  PASS      targets                52 looked at
+  PASS      provenance             68 looked at
+doc-check: PASS (5/5 PASS)
+rc 0

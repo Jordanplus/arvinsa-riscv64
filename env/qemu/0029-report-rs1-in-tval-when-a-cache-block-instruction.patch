@@ -1,0 +1,114 @@
+target/riscv: report rs1 in tval when a cache-block instruction faults
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+The address was aligned to the cache block before the access was checked,
+so xtval had the start of the block.  The CMO spec requires the faulting
+effective address to be the value of rs1.  This covers faults of the
+translation, of PMP, and of the bus.
+
+diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
+index a154166..a53ec86 100644
+--- a/target/riscv/tcg/op_helper.c
++++ b/target/riscv/tcg/op_helper.c
+@@ -190,6 +190,32 @@ static G_NORETURN void raise_store_fault(CPURISCVState *env,
+     riscv_raise_exception(env, excp, ra);
+ }
+ 
++/*
++ * Check that the cache block of @address can be written. An exception has
++ * @address in badaddr, not the start of the block.
++ */
++static void *probe_write_block(CPURISCVState *env, target_ulong address,
++                               uint16_t len, int mmu_idx, uintptr_t ra)
++{
++    target_ulong block = address & ~(target_ulong)(len - 1);
++    void *phost;
++
++    if (probe_access_flags(env, block, len, MMU_DATA_STORE, mmu_idx, true,
++                           &phost, ra) & TLB_INVALID_MASK) {
++#ifndef CONFIG_USER_ONLY
++        /* A trigger on any byte of the block comes before the fault. */
++        cpu_check_watchpoint(env_cpu(env), block, len, MEMTXATTRS_UNSPECIFIED,
++                             BP_MEM_WRITE, ra);
++#endif
++        /* Everything that depends on the page is the same for the block. */
++        probe_write(env, address, 1, mmu_idx, ra);
++        /* What is left is PMP, for another part of the block. */
++        raise_store_fault(env, address, mmu_idx,
++                          RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
++    }
++    return probe_write(env, block, len, mmu_idx, ra);
++}
++
+ void HELPER(cbo_zero)(CPURISCVState *env, target_ulong address)
+ {
+     RISCVCPU *cpu = env_archcpu(env);
+@@ -200,14 +226,11 @@ void HELPER(cbo_zero)(CPURISCVState *env, target_ulong address)
+ 
+     check_zicbo_envcfg(env, MENVCFG_CBZE, ra);
+ 
+-    /* Mask off low-bits to align-down to the cache-block. */
+-    address &= ~(cbozlen - 1);
+-
+     /*
+      * cbo.zero requires MMU_DATA_STORE access. Do a probe_write()
+      * to raise any exceptions, including PMP.
+      */
+-    mem = probe_write(env, address, cbozlen, mmu_idx, ra);
++    mem = probe_write_block(env, address, cbozlen, mmu_idx, ra);
+ 
+     if (likely(mem)) {
+         memset(mem, 0, cbozlen);
+@@ -221,10 +244,12 @@ void HELPER(cbo_zero)(CPURISCVState *env, target_ulong address)
+          * cacheable."
+          *
+          * Write zeros in address + cbozlen regardless of not being
+-         * a RAM page.
++         * a RAM page. Start with the byte at rs1: if the bus refuses the
++         * access, that has to be the address in xtval.
+          */
+         for (int i = 0; i < cbozlen; i++) {
+-            cpu_stb_mmuidx_ra(env, address + i, 0, mmu_idx, ra);
++            cpu_stb_mmuidx_ra(env, deposit64(address, 0, ctz32(cbozlen),
++                                             address + i), 0, mmu_idx, ra);
+         }
+     }
+ }
+@@ -244,13 +269,9 @@ static void check_zicbom_access(CPURISCVState *env,
+     RISCVCPU *cpu = env_archcpu(env);
+     int mmu_idx = riscv_env_mmu_index(env, false);
+     uint16_t cbomlen = cpu->cfg.cbom_blocksize;
+-    uint64_t fault_addr = address;
+     void *phost;
+     int ret;
+ 
+-    /* Mask off low-bits to align-down to the cache-block. */
+-    address &= ~(cbomlen - 1);
+-
+     /*
+      * Section 2.5.2 of cmobase v1.0.1:
+      *
+@@ -263,10 +284,10 @@ static void check_zicbom_access(CPURISCVState *env,
+      * addresses, whether a cache-block management instruction is
+      * permitted to access the cache block is UNSPECIFIED."
+      */
+-    ret = probe_access_flags(env, address, cbomlen, MMU_DATA_LOAD,
+-                             mmu_idx, true, &phost, ra);
++    ret = probe_access_flags(env, address & ~(target_ulong)(cbomlen - 1),
++                             cbomlen, MMU_DATA_LOAD, mmu_idx, true, &phost, ra);
+     if (ret & TLB_MMIO) {
+-        raise_store_fault(env, fault_addr, mmu_idx,
++        raise_store_fault(env, address, mmu_idx,
+                           RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
+     } else if (ret != TLB_INVALID_MASK) {
+         /* Success: readable */
+@@ -279,7 +300,7 @@ static void check_zicbom_access(CPURISCVState *env,
+      * riscv_cpu_tlb_fill(). PMP exceptions will be caught
+      * there as well.
+      */
+-    probe_write(env, address, cbomlen, mmu_idx, ra);
++    probe_write_block(env, address, cbomlen, mmu_idx, ra);
+ }
+ 
+ void HELPER(cbo_clean_flush)(CPURISCVState *env, target_ulong address)

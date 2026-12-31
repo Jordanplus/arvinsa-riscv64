@@ -1,0 +1,46 @@
+target/riscv: filter out reserved (m|h)envcfg.CBIE value
+
+Backport of QEMU commit 2f322e23a0aea5270244e613bc1fba6305be40ae
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-11-25), without its tests.
+
+We can't allow CBIE = 10b to be written since it's marked as Reserved.
+
+Fixes: e979f6a15552 ("target/riscv: gate envcfg CBO fields on extensions")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4216
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261125132015.229955-9-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index 7a1e79c..436f90e 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -3397,7 +3397,12 @@ static RISCVException write_menvcfg(CPURISCVState *env, int csrno,
+ 
+     /* CBIE/CBCFE are read-only zero when Zicbom is not implemented. */
+     if (cfg->ext_zicbom) {
+-        mask |= MENVCFG_CBIE | MENVCFG_CBCFE;
++        mask |= MENVCFG_CBCFE;
++
++        /* CBIE = 0b10 is marked as Reserved.  */
++        if (get_field(val, MENVCFG_CBIE) != 0b10) {
++            mask |= MENVCFG_CBIE;
++        }
+     }
+ 
+     /* CBZE is read-only zero when Zicboz is not implemented. */
+@@ -3579,7 +3584,12 @@ static RISCVException write_henvcfg(CPURISCVState *env, int csrno,
+ 
+     /* CBIE/CBCFE are read-only zero when Zicbom is not implemented. */
+     if (cfg->ext_zicbom) {
+-        mask |= HENVCFG_CBIE | HENVCFG_CBCFE;
++        mask |= HENVCFG_CBCFE;
++
++        /* CBIE = 0b10 is marked as Reserved.  */
++        if (get_field(val, HENVCFG_CBIE) != 0b10) {
++            mask |= HENVCFG_CBIE;
++        }
+     }
+ 
+     /* CBZE is read-only zero when Zicboz is not implemented. */

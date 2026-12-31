@@ -1,0 +1,248 @@
+# ISA single source. Every tool setting comes from this file through spec/isa.py; `make spec-check` verifies it.
+# Names are those of the RISC-V Unified Database (UDB), which ACT4 also uses.
+#
+# levels, each contains the ones before it (docs/arch/isa-extensions.md, decision O1 is still open):
+#   rva23      everything mandatory in RVA23S64
+#   server     plus the extensions of Server Platform v1.0 rule RVA_020 and the trigger count of SEE_020.
+#              Not expressed here: RVA_060 (at least 6 HPM counters; QEMU has 16, Spike 29), SEE_010, the rest of SEE_020
+#   candidate  plus what the virtual platform offers for measurement; not a commitment to build it
+# implies: extensions this one depends on or contains, from the ISA manual. They must be in the same or a lower level.
+# mmode:   not named by the profile; the machine-level part that our core needs for the extension given.
+#          Which M-mode extensions the product gets is decision O2.
+
+[hart]
+xlen = 64
+priv = "1.13"          # Ss1p13
+vlen = 128             # V needs at least 128; docs/arch/isa-extensions.md section 5
+elen = 64
+cache_block = 64       # Zic64b
+# SEE_020: 4 instruction + 4 load/store + icount + interrupt + exception; used once Sdtrig is in. This is only the count:
+# QEMU 11.2.0 has no interrupt or exception trigger, no sselect, and only mhselect 0 and 4 (target/riscv/tcg/debug.c).
+triggers = 11
+
+[ext.rva23]
+# base and single letters
+I = {}
+M = { implies = ["Zmmul"] }
+A = { implies = ["Zaamo", "Zalrsc"] }
+F = { implies = ["Zicsr"] }
+D = { implies = ["F"] }
+C = { implies = ["Zca", "Zcd"] }                    # Zcd because D is present
+B = { implies = ["Zba", "Zbb", "Zbs"] }
+V = { implies = ["Zve64d", "Zvl128b"] }
+H = { implies = ["S", "Sv39"] }
+S = { implies = ["U", "Zicsr"] }
+U = {}
+# integer, CSR, hints
+Zmmul = {}
+Zicsr = {}
+Zicntr = { implies = ["Zicsr"] }
+Zihpm = { implies = ["Zicsr"] }
+Zifencei = {}
+Zicond = {}
+Zihintpause = {}
+Zihintntl = {}
+Zimop = {}
+Zba = {}
+Zbb = {}
+Zbs = {}
+Zkt = {}
+# atomics and main memory properties
+Zaamo = {}
+Zalrsc = {}
+Zawrs = { implies = ["Zalrsc"] }
+Za64rs = { implies = ["Za128rs"] }
+Za128rs = {}
+Ziccif = {}
+Ziccrse = {}
+Ziccamoa = { implies = ["Zaamo"] }
+Zicclsm = {}
+Zic64b = {}
+Zicbom = {}
+Zicbop = {}
+Zicboz = {}
+# compressed
+Zca = {}
+Zcb = { implies = ["Zca"] }
+Zcd = { implies = ["Zca", "D"] }
+Zcmop = { implies = ["Zca"] }
+# floating point
+Zfa = { implies = ["F"] }
+Zfhmin = { implies = ["F"] }
+# vector
+Zve64d = { implies = ["Zve64f", "D"] }
+Zve64f = { implies = ["Zve32f", "Zve64x"] }
+Zve64x = { implies = ["Zve32x", "Zvl64b"] }
+Zve32f = { implies = ["Zve32x", "F"] }
+Zve32x = { implies = ["Zicsr", "Zvl32b"] }
+Zvl128b = { implies = ["Zvl64b"] }
+Zvl64b = { implies = ["Zvl32b"] }
+Zvl32b = {}
+Zvfhmin = { implies = ["Zve32f"] }
+Zvbb = { implies = ["Zvkb"] }
+Zvkb = { implies = ["Zve32x"] }
+Zvkt = { implies = ["Zve32x"] }
+# supervisor
+Supm = { implies = ["Ssnpm"] }                      # with S-mode present, Ssnpm is how Supm is provided
+Ssnpm = { implies = ["S"] }
+Sscofpmf = { implies = ["Zihpm", "S"] }
+Sstc = { implies = ["S"] }
+Ssccptr = { implies = ["S"] }
+Sscounterenw = { implies = ["S", "Zihpm"] }
+Sstvala = { implies = ["S"] }
+Sstvecd = { implies = ["S"] }
+Ssu64xl = { implies = ["S"] }
+Svbare = { implies = ["S"] }
+Sv39 = { implies = ["S"] }
+Svade = { implies = ["Sv39"] }
+Svpbmt = { implies = ["Sv39"] }
+Svinval = { implies = ["S"] }
+Svnapot = { implies = ["Sv39"] }
+# hypervisor
+Sha = { implies = ["H", "Ssstateen", "Shcounterenw", "Shvstvala", "Shtvala", "Shvstvecd", "Shvsatpa", "Shgatpa"] }
+Shcounterenw = { implies = ["H"] }
+Shvstvala = { implies = ["H"] }
+Shtvala = { implies = ["H"] }
+Shvstvecd = { implies = ["H"] }
+Shvsatpa = { implies = ["H"] }
+Shgatpa = { implies = ["H"] }
+Ssstateen = { implies = ["S"] }
+Smstateen = { mmode = "Ssstateen", implies = ["Ssstateen"] }
+
+[ext.server]
+Sv48 = { implies = ["Sv39"] }                       # RVA_020, as the other names without mmode below, except Sscsrind
+Zkr = { implies = ["Zicsr"] }
+Sdtrig = {}
+Sdext = {}
+Ssstrict = { implies = ["S"] }
+Ssaia = { implies = ["S"] }
+Sscsrind = { implies = ["S"] }                      # needed by Ssccfg
+Ssccfg = { implies = ["Smcdeleg", "Sscsrind"] }     # the manual requires Smcdeleg and Ssccfg together
+Smcdeleg = { mmode = "Ssccfg", implies = ["Ssccfg", "Sscsrind"] }
+Smaia = { mmode = "Ssaia", implies = ["Ssaia"] }
+Smcsrind = { mmode = "Sscsrind", implies = ["Sscsrind"] }
+
+[ext.candidate]
+Zicfilp = { implies = ["Zicsr"] }
+Zicfiss = { implies = ["Zicsr", "Zimop", "Zaamo", "S"] }
+Zvkng = { implies = ["Zvkn", "Zvkg"] }
+Zvkn = { implies = ["Zvkned", "Zvknhb", "Zvkb", "Zvkt"] }
+Zvkned = { implies = ["Zve32x"] }
+Zvknhb = { implies = ["Zvknha", "Zve64x"] }
+Zvknha = { implies = ["Zve32x"] }
+Zvkg = { implies = ["Zve32x"] }
+Zvbc = { implies = ["Zve64x"] }
+Zacas = { implies = ["Zaamo"] }
+Zabha = { implies = ["Zaamo"] }
+Ziccamoc = { implies = ["Zacas"] }
+Zama16b = {}
+Sspm = { implies = ["S", "Smnpm"] }
+Smnpm = { mmode = "Sspm", implies = ["U"] }
+Svadu = { implies = ["Sv39"] }
+Svvptc = { implies = ["S"] }
+Svrsw60t59b = { implies = ["Sv39"] }
+Ssqosid = { implies = ["S"] }
+Ssctr = { implies = ["Sscsrind"] }
+Smctr = { mmode = "Ssctr", implies = ["Ssctr", "Sscsrind"] }
+Ssdbltrp = { implies = ["S"] }
+
+# Exceptions: where a tool cannot follow the list above. A difference that is not here makes spec-check FAIL,
+# and so does an entry here that is no longer true.
+#   missing        the tool does not have the extension
+#   no-switch      the tool has the behaviour, or does not need to know, but takes no option for it
+#   not-announced  the option works, but the tool does not list the extension in what it announces
+#   extra          the tool has it although our level does not
+#   forced-off     the tool turns it on by itself; the generator turns it off below the level that has it, with the
+#                  tool's option of that name or the one given in `option`
+
+[[exception]]
+tool = "qemu"
+what = "missing"
+ext = ["Ssqosid", "Ziccamoc"]
+why = "QEMU 11.2.0 has no such CPU property and never announces the names. srmcfg cannot be used there; AMOCAS on RAM works, only the name is absent."
+src = "qemu target/riscv/cpu.c, isa_edata_arr"
+
+[[exception]]
+tool = "qemu"
+what = "no-switch"
+ext = ["Ziccamoa", "Ziccif", "Za64rs", "Ssccptr", "Sscounterenw", "Sstvala", "Sstvecd", "Ssu64xl", "Ssstrict", "Shcounterenw", "Shvstvala", "Shtvala", "Shvstvecd", "Shvsatpa", "Shgatpa"]
+why = "Always announced when priv_spec is 1.12 or later, whatever the other options are. The announcement proves nothing about the behaviour. The same holds for Ziccrse: it has an option, but QEMU overwrites it."
+src = "qemu target/riscv/cpu.c, ISA_INTERNAL_EXT_DATA_ENTRY with has_priv_*; tcg/tcg-cpu.c, riscv_cpu_update_cfg"
+
+[[exception]]
+tool = "qemu"
+what = "no-switch"
+ext = ["Zic64b", "Sha", "Ssstateen"]
+why = "Derived: Zic64b from the three block sizes, Ssstateen from smstateen, Sha from h and smstateen."
+src = "qemu target/riscv/tcg/tcg-cpu.c, riscv_cpu_update_cfg"
+
+[[exception]]
+tool = "qemu"
+what = "no-switch"
+ext = ["Za128rs", "Zvl128b", "Zvl64b", "Zvl32b"]
+why = "Za128rs is not known by name but follows from Za64rs. The Zvl names are set by vlen."
+src = "qemu target/riscv/cpu.c, isa_edata_arr"
+
+[[exception]]
+tool = "qemu"
+what = "not-announced"
+ext = ["S", "U", "Svbare", "Za128rs", "Zvl128b", "Zvl64b", "Zvl32b"]
+why = "The device tree has no entry for them. isa-probe has to test them."
+src = "qemu target/riscv/cpu.c, isa_edata_arr"
+
+[[exception]]
+tool = "qemu"
+what = "extra"
+ext = ["Ssstrict"]
+why = "Announced for every CPU with priv_spec 1.12 or later, so also at level rva23."
+src = "qemu target/riscv/cpu.c, ISA_INTERNAL_EXT_DATA_ENTRY(ssstrict)"
+
+[[exception]]
+tool = "qemu"
+what = "forced-off"
+ext = ["Smnpm"]
+why = "supm turns on smnpm. RVA23 asks for pointer masking below S-mode only, which ssnpm gives."
+src = "qemu target/riscv/cpu.c, SUPM_IMPLIED"
+
+[[exception]]
+tool = "qemu"
+what = "forced-off"
+ext = ["Sdtrig"]
+option = "debug"
+why = "Every CPU has the triggers of the old Debug 0.13 unless debug=false, and then says sdtrig in riscv,isa."
+src = "qemu target/riscv/cpu.c, riscv_isa_string_ext; tcg/csr.c, debug"
+
+[[exception]]
+tool = "spike"
+what = "missing"
+ext = ["Ssctr", "Smctr"]
+why = "Not implemented in the pinned commit; the ISA string is refused."
+src = "spike disasm/isa_parser.cc, extension_infos"
+
+[[exception]]
+tool = "spike"
+what = "no-switch"
+ext = ["Sdext", "Sv39", "Sv48"]
+why = "Not names of the ISA string. The debug module is attached by default. The address translation mode comes from mmu-type in the device tree."
+src = "spike riscv/dts.cc and riscv/sim.cc"
+
+[[exception]]
+tool = "spike"
+what = "extra"
+ext = ["Sv48", "Sv57"]
+why = "The generated device tree always says riscv,sv57 and no option changes it. Limiting it needs an own device tree (--dtb)."
+src = "spike riscv/dts.cc, mmu-type"
+
+[[exception]]
+tool = "gcc"
+what = "no-switch"
+ext = ["S", "U", "Sv39", "Sv48", "Sdext", "Smcdeleg", "Ssccfg", "Smctr", "Ssctr", "Ssqosid", "Svrsw60t59b", "Ziccamoc", "Zama16b"]
+why = "No -march name in GCC 16.2.0, or, for Zama16b, in the assembler of binutils 2.47. None adds an instruction that compiled code uses. Assembly source needs .option arch, +ssctr for sctrclr; the CSR names work as they are."
+src = "riscv64-elf-gcc -march=help; riscv64-elf-as: unknown prefixed ISA extension"
+
+[[exception]]
+tool = "gcc"
+what = "extra"
+ext = ["zvknc"]
+why = "Only a short name for Zvkn plus Zvbc, which GCC adds when both are present. No further instructions."
+src = "riscv-isa-manual src/unpriv/zvk.adoc, Zvknc"

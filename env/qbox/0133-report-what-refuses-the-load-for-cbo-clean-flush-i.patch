@@ -1,0 +1,128 @@
+target/riscv: report what refuses the load for cbo.clean, flush, inval
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+When the block could be neither loaded nor stored, the exception came from
+the probe for a store.  On a page that stage 1 maps readable only, or not
+dirty without hardware A/D updates, that was a store page fault, although
+stage 1 permits the load and the G-stage or PMP is what refuses it.  A
+hypervisor that maps guest memory on demand never saw its fault.
+
+Neither a PTE nor a PMP entry can permit stores but no loads, so the load
+alone tells what is wrong.
+
+CMO spec: "raises a store page-fault or store guest-page-fault exception if
+address translation does not permit any access or raises a store
+access-fault exception otherwise".
+
+That load differs from one of a load instruction in two ways, for which it
+sets cbom_probe: a shadow stack page refuses it, and it is no match for a
+load trigger.
+
+Ported on 2026-12-30 from env/qemu/0033-report-what-refuses-the-load-for-cbo-clean-flush-i.patch to the QEMU 11.0.50 of qbox, with changes where the sources differ.
+
+diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
+index bda276a..67ffb37 100644
+--- a/target/riscv/cpu.h
++++ b/target/riscv/cpu.h
+@@ -512,6 +512,8 @@ struct CPUArchState {
+     bool two_stage_indirect_lookup;
+     /* That access was the store that updates A and D */
+     bool two_stage_indirect_store;
++    /* This load finds out why cbo.clean, cbo.flush or cbo.inval must fault */
++    bool cbom_probe;
+ 
+     uint32_t scounteren;
+     uint32_t mcounteren;
+diff --git a/target/riscv/cpu_helper.c b/target/riscv/cpu_helper.c
+index 5d22af6..83286b3 100644
+--- a/target/riscv/cpu_helper.c
++++ b/target/riscv/cpu_helper.c
+@@ -1609,7 +1609,8 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+              * if ss index, read and write allowed. else if not a probe
+              * then only read allowed
+              */
+-            rwx = is_sstack_idx ? (PTE_R | PTE_W) : (is_probe ? 0 :  PTE_R);
++            rwx = is_sstack_idx ? (PTE_R | PTE_W) :
++                  (is_probe || env->cbom_probe) ? 0 : PTE_R;
+             break;
+         }
+         return TRANSLATE_FAIL;
+@@ -2100,7 +2101,10 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+     } else {
+         int wp_access = 0;
+ 
+-        if (access_type == MMU_DATA_LOAD) {
++        if (env->cbom_probe) {
++            /* check_zicbom_access() has looked for store triggers */
++            env->cbom_probe = false;
++        } else if (access_type == MMU_DATA_LOAD) {
+             wp_access |= BP_MEM_READ;
+         } else if (access_type == MMU_DATA_STORE) {
+             wp_access |= BP_MEM_WRITE;
+diff --git a/target/riscv/insn_trans/trans_rvzicbo.c.inc b/target/riscv/insn_trans/trans_rvzicbo.c.inc
+index 096f7dd..2cbae30 100644
+--- a/target/riscv/insn_trans/trans_rvzicbo.c.inc
++++ b/target/riscv/insn_trans/trans_rvzicbo.c.inc
+@@ -34,7 +34,7 @@ static bool trans_cbo_clean(DisasContext *ctx, arg_cbo_clean *a)
+     TCGv src = get_address(ctx, a->rs1, 0);
+ 
+     /* The helper may raise ILLEGAL_INSN -- record binv for unwind. */
+-    decode_save_opc(ctx, 0);
++    decode_save_opc(ctx, RISCV_UW2_ALWAYS_STORE_AMO);
+     gen_helper_cbo_clean_flush(tcg_env, src);
+     return true;
+ }
+@@ -45,7 +45,7 @@ static bool trans_cbo_flush(DisasContext *ctx, arg_cbo_flush *a)
+     TCGv src = get_address(ctx, a->rs1, 0);
+ 
+     /* The helper may raise ILLEGAL_INSN -- record binv for unwind. */
+-    decode_save_opc(ctx, 0);
++    decode_save_opc(ctx, RISCV_UW2_ALWAYS_STORE_AMO);
+     gen_helper_cbo_clean_flush(tcg_env, src);
+     return true;
+ }
+@@ -56,7 +56,7 @@ static bool trans_cbo_inval(DisasContext *ctx, arg_cbo_inval *a)
+     TCGv src = get_address(ctx, a->rs1, 0);
+ 
+     /* The helper may raise ILLEGAL_INSN -- record binv for unwind. */
+-    decode_save_opc(ctx, 0);
++    decode_save_opc(ctx, RISCV_UW2_ALWAYS_STORE_AMO);
+     gen_helper_cbo_inval(tcg_env, src);
+     return true;
+ }
+diff --git a/target/riscv/op_helper.c b/target/riscv/op_helper.c
+index 5910e71..2a0789f 100644
+--- a/target/riscv/op_helper.c
++++ b/target/riscv/op_helper.c
+@@ -279,13 +279,25 @@ static void check_zicbom_access(CPURISCVState *env,
+         return;
+     }
+ 
++#ifndef CONFIG_USER_ONLY
++    /* A trigger on any byte of the block comes before the fault. */
++    cpu_check_watchpoint(env_cpu(env), address & ~(target_ulong)(cbomlen - 1),
++                         cbomlen, MEMTXATTRS_UNSPECIFIED, BP_MEM_WRITE, ra);
++#endif
+     /*
+-     * Since not readable, must be writable. On failure, store
+-     * fault/store guest amo fault will be raised by
+-     * riscv_cpu_tlb_fill(). PMP exceptions will be caught
+-     * there as well.
++     * What is not readable is not writable either. Let the load raise the
++     * exception; RISCV_UW2_ALWAYS_STORE_AMO makes it a store one.
+      */
+-    probe_write_block(env, address, cbomlen, mmu_idx, ra);
++#ifndef CONFIG_USER_ONLY
++    env->cbom_probe = true;
++#endif
++    probe_read(env, address, 1, mmu_idx, ra);
++#ifndef CONFIG_USER_ONLY
++    env->cbom_probe = false;
++#endif
++    /* What is left is PMP, for another part of the block. */
++    raise_store_fault(env, address, mmu_idx,
++                      RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
+ }
+ 
+ void helper_cbo_clean_flush(CPURISCVState *env, target_ulong address)

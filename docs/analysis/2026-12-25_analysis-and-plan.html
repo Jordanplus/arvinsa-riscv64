@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arvinsa-riscv64 分析與規劃 2026-12-25</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#f6f7f9;--line:#dcdfe4;--ink:#191919;--ink2:#5c6066;--link:#1b64be;
+--guide:#eef4fb;--s1:#257de0;--s2:#f47230;--rest:#d5d8dd;--ok-bg:#e7f5ec;--ok:#1f6b35;--warn-bg:#fdf1d8;--warn:#7a5200;--bad-bg:#fdeaea;--bad:#9d2424;--neu-bg:#eceef1;--neu:#4a4e55}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--panel:#222427;--line:#3a3d42;--ink:#efefef;--ink2:#a9adb3;--link:#84b9f3;
+--guide:#1d2a3a;--s1:#338ced;--s2:#e76624;--rest:#4a4e55;--ok-bg:#17351f;--ok:#8fdca4;--warn-bg:#3b2d0c;--warn:#f2c76a;--bad-bg:#401c1c;--bad:#f5a3a3;--neu-bg:#2d3035;--neu:#c3c7cd}}
+*{box-sizing:border-box}
+body{font:16px/1.7 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;max-width:1040px;margin:0 auto;padding:0 24px 80px;background:var(--bg);color:var(--ink)}
+h1{font-size:1.8rem;line-height:1.3;margin:32px 0 8px}h2{font-size:1.35rem;margin:52px 0 12px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:1.08rem;margin:28px 0 8px}
+a{color:var(--link)}.meta,.note{color:var(--ink2);font-size:.9rem}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--panel);padding:1px 5px;border-radius:4px}
+.toc{background:var(--panel);border-radius:8px;padding:12px 20px;margin:20px 0}.toc h3{margin:4px 0}.toc ol{columns:2;margin:6px 0;padding-left:22px;list-style:none;padding:0}
+.banner{border-left:5px solid var(--warn);background:var(--warn-bg);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0}.banner strong{font-size:1.12rem}
+.guide{background:var(--guide);padding:12px 18px;border-radius:8px;margin:12px 0 18px}.guide div{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--panel);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;padding:1px 10px;border-radius:11px;font-size:.82rem;font-weight:600;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}.warn{background:var(--warn-bg);color:var(--warn)}.bad{background:var(--bad-bg);color:var(--bad)}.neu{background:var(--neu-bg);color:var(--neu)}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px 20px;margin:16px 0}.card h3{margin:2px 0 8px}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:.9rem;margin:10px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:230px 1fr;gap:14px;align-items:center;margin:10px 0}.row .lab{font-size:.92rem;line-height:1.35}.row .lab small{color:var(--ink2);display:block}
+.bar{display:flex;gap:2px;height:22px}.bar span{position:relative;display:block;height:22px;font-size:.8rem;line-height:22px;text-align:center;font-weight:600}
+.bar span:last-child{border-radius:0 4px 4px 0}.fe{background:var(--s1);color:#fff}.be{background:var(--s2);color:#191919}.re{background:var(--rest);color:var(--ink)}
+.bar span:hover::after,.bar span:focus::after{content:attr(data-tip);position:absolute;bottom:28px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:4px 10px;border-radius:6px;white-space:nowrap;font-weight:400;z-index:5}
+svg text{font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+.fig{overflow-x:auto}.fig svg{min-width:900px;width:100%;height:auto}
+.top{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:8px;text-decoration:none;font-size:.88rem}
+@media(max-width:700px){.toc ol{columns:1}.row{grid-template-columns:1fr;gap:4px}}
+@media print{.top{display:none}details{display:block}}
+</style>
+</head>
+<body>
+<header>
+<h1>arvinsa-riscv64：給大量 AI agent 用的 RISC-V CPU — 分析與規劃</h1>
+<div class="meta">產生日期 2026-12-25｜狀態：規劃初版，尚未開始實作｜資料來源：<code>docs/analysis/2026-12-25_research-findings.md</code>（199 筆 finding）、<code>docs/analysis/data/2026-12-25_research-workflow.json</code></div>
+</header>
+
+<nav class="toc" id="toc"><h3>目錄</h3><ol>
+<li><a href="#s1">§1 結論</a></li><li><a href="#s2">§2 怎麼讀這份報告</a></li><li><a href="#s3">§3 瓶頸在哪：還不知道</a></li><li><a href="#s4">§4「效能高很多」要多高</a></li><li><a href="#s5">§5 ISA 要加什麼</a></li><li><a href="#s6">§6 三條路線與選定方案</a></li><li><a href="#s7">§7 路線圖</a></li><li><a href="#s8">§8 需要你決定的事</a></li><li><a href="#s9">§9 主要風險</a></li><li><a href="#s10">§10 專案骨架</a></li><li><a href="#s11">§11 附錄</a></li></ol></nav>
+
+<section id="s1"><h2>§1 結論</h2>
+<div class="banner"><strong>可以開始，但先量測、後設計。</strong><br>這種負載的瓶頸目前沒有可靠答案，CPU 能改善的幅度也可能有限。所以計畫先用約 3–4 個月（推測）準備環境並量自己的負載，再由你決定要不要繼續投入。</div>
+<ul>
+<li><b>ISA 建議以 RVA23S64 為基準，待你確認。</b>Ubuntu 25.10 起就以它為最低要求。採用它，向量（V）與虛擬化（H）就都要做。目前沒有理由自訂新指令。</li>
+<li><b>核心大小先不決定。</b>4-wide 與 5–6-wide 都是候選，用效能模型比較每單位面積能承載多少 agent。</li>
+<li><b>時程沒有先例可參考。</b>一人加 AI agent 做到可交付的商用 IP，各階段相加約 43–66 個月，全部是推測。</li>
+</ul>
+<p>你要做的事：看 <a href="#s8">§8</a>。現在只需要回答 O9 一題就能開工；另外 4 題在開始量測前決定。</p>
+</section>
+
+<section id="s2"><h2>§2 怎麼讀這份報告</h2>
+<div class="tw"><table><tr><th>你想知道</th><th>看哪裡</th></tr>
+<tr><td>為什麼不能直接開始設計核心</td><td><a href="#s3">§3</a></td></tr>
+<tr><td>目標要對標誰</td><td><a href="#s4">§4</a></td></tr>
+<tr><td>ISA 要加哪些 extension</td><td><a href="#s5">§5</a></td></tr>
+<tr><td>為什麼選這條路線、放棄了什麼</td><td><a href="#s6">§6</a></td></tr>
+<tr><td>接下來每一步做什麼、怎樣算完成</td><td><a href="#s7">§7</a></td></tr>
+<tr><td>我要決定什麼</td><td><a href="#s8">§8</a></td></tr></table></div>
+<p class="note">可信度：外部數字由一個 agent 查、另一個 agent 重開出處核對，沒有人工複核。199 筆 finding 中 183 筆確認、10 筆被推翻、6 筆無法查證。沒有出處的判斷會標「推測」或「建議值」。</p>
+<p class="note">用詞：<b>VP</b> 是 virtual platform，能跑真實軟體但沒有時序的模擬平台。<b>frontend</b> 是 CPU 取指令的部分，<b>backend</b> 是執行與存取記憶體的部分。<b>DSE</b> 是設計空間探索，也就是用模型大量試不同參數。<b>lockstep</b> 是 RTL 與參考模型每執行一條指令就比對一次。<b>RVA23S64</b> 是一份 RISC-V 標準功能清單，軟體可以假設清單上的功能都在。<b>CVA6</b> 是 <code>open-riscv-cva6</code> 專案用的開源小核心，本專案拿它當對照。<b>QEMU、Spike、Sail</b> 是三套 RISC-V 模擬器，用途各不相同。<b>ASAP7</b> 是學術用的 7 奈米製程模型，不能拿去製造。<b>SMP</b> 是多核共用記憶體。</p>
+</section>
+
+<section id="s3"><h2>§3 瓶頸在哪：還不知道</h2>
+<div class="guide"><div><b>為什麼看這段：</b>瓶頸型態決定面積該花在哪裡。</div><div><b>關注什麼：</b>同一種 agent 工作，換一顆 CPU 結果就差一倍；而且樣本很小。</div><div><b>結論：</b>不能照抄 web 伺服器的設計經驗，要量自己的負載。</div></div>
+<h3>CPU 的時間槽卡在哪裡（占比 %）</h3>
+<div class="legend"><span><i style="background:var(--s1)"></i>卡在 frontend</span><span><i style="background:var(--s2)"></i>卡在 backend</span><span><i style="background:var(--rest)"></i>其他（有效執行、猜錯分支、或原文未公布）</span></div>
+<div class="row"><div class="lab">Meta 生產負載平均<small>長駐 web 服務，x86</small></div><div class="bar"><span class="fe" tabindex="0" style="width:36%" data-tip="frontend 36%">36</span><span class="be" tabindex="0" style="width:16%" data-tip="backend 16%">16</span><span class="re" tabindex="0" style="width:48%" data-tip="有效執行 39%、猜錯分支 9%">48</span></div></div>
+<div class="row"><div class="lab">agent 的終端機沙箱<small>Terminal-Bench 12 題，Intel</small></div><div class="bar"><span class="be" tabindex="0" style="width:85.1%" data-tip="backend 85.1%">85.1</span><span class="re" tabindex="0" style="width:14.9%" data-tip="有效執行約 11%，其餘含未標示的 frontend">14.9</span></div></div>
+<div class="row"><div class="lab">agent 的終端機沙箱<small>同樣 12 題，Nvidia Grace（Arm）</small></div><div class="bar"><span class="be" tabindex="0" style="width:45%" data-tip="backend 45%（估計拆分）">45</span><span class="re" tabindex="0" style="width:55%" data-tip="有效執行 42%，其餘 13% 含未標示的 frontend">55</span></div></div>
+<div class="row"><div class="lab">agent 的數學證明檢查<small>Lean，Intel</small></div><div class="bar"><span class="fe" tabindex="0" style="width:32.7%" data-tip="frontend 32.7%">32.7</span><span class="be" tabindex="0" style="width:25.1%" data-tip="backend 25.1%">25.1</span><span class="re" tabindex="0" style="width:42.2%" data-tip="其餘 42.2%">42.2</span></div></div>
+<div class="row"><div class="lab">agent 的數學證明檢查<small>Lean，Nvidia Grace（Arm）</small></div><div class="bar"><span class="fe" tabindex="0" style="width:25.8%" data-tip="frontend 25.8%（估計拆分）">25.8</span><span class="be" tabindex="0" style="width:40.7%" data-tip="backend 40.7%（估計拆分）">40.7</span><span class="re" tabindex="0" style="width:33.5%" data-tip="其餘 33.5%">33.5</span></div></div>
+<p class="note">出處：Meta 為 DCPerf（ISCA 2025）Figure 5；其餘為 arXiv 2511.00739v4 §V 與 Figure 4。後者有三個限制：只量 user mode，沒有量到作業系統核心；Grace 的 frontend／backend 是作者估算的拆分；沙箱 12 題中，一題影片處理就佔 Intel 機種 60% 的 CPU 時間。沙箱的 frontend 數字原圖沒有標示，併在「其他」。</p>
+<details><summary>同一份資料的表格</summary><div class="tw"><table><tr><th>負載</th><th class="n">frontend</th><th class="n">backend</th><th class="n">其他</th></tr>
+<tr><td>Meta 生產負載平均</td><td class="n">36</td><td class="n">16</td><td class="n">48</td></tr><tr><td>agent 終端機沙箱（Intel）</td><td class="n">未標示</td><td class="n">85.1</td><td class="n">14.9（含 frontend）</td></tr><tr><td>agent 終端機沙箱（Grace）</td><td class="n">未標示</td><td class="n">45</td><td class="n">55（含 frontend）</td></tr><tr><td>Lean（Intel）</td><td class="n">32.7</td><td class="n">25.1</td><td class="n">42.2</td></tr><tr><td>Lean（Grace）</td><td class="n">25.8</td><td class="n">40.7</td><td class="n">33.5</td></tr></table></div></details>
+<h3>CPU 可能不是最先卡住的東西</h3>
+<div class="tw"><table><tr><th>量到什麼</th><th>數字</th><th>對本專案的意義</th></tr>
+<tr><td>每個 coding agent 平均用多少核心</td><td>0.08–0.13 顆，尖峰才超過一顆</td><td>核心大多時候閒著，並行數不是靠多塞核心換來的</td></tr>
+<tr><td>每個 agent 的記憶體</td><td>基線約 185 MB，尖峰 2–4 GB；另一篇論文的摘要說可達 28 GB</td><td>以 2–4 GB 估，128 GB 的機器約放 32–64 個，記憶體先滿</td></tr>
+<tr><td>建立容器與 agent 的時間</td><td>占整個任務 31–48%</td><td>多半是檔案系統操作；核心再快可能幫助有限（推測，P1 會量）</td></tr>
+<tr><td>頻率提高到 2.2 倍</td><td>1 個 agent 快 1.15 倍；8 個 agent 快 1.34 倍</td><td>並行越多，CPU 越重要，但報酬遞減明顯</td></tr></table></div>
+<p class="note">出處：前三列 arXiv 2602.09345（144 題，24 核桌機），其中 28 GB 出自 arXiv 2608.15127 的摘要（未讀全文）；第四列 arXiv 2611.08697（39 題，i9-14900KS，含本機 tokenization）。前後兩篇主要出處都不是伺服器，也都不是 RISC-V。</p>
+</section>
+
+<section id="s4"><h2>§4「效能高很多」要多高</h2>
+<div class="guide"><div><b>為什麼看這段：</b>沒有刻度，就無法判斷設計有沒有達標。</div><div><b>關注什麼：</b>三個級距；每 GHz 分數與實際頻率是兩回事。</div><div><b>結論：</b>現在只列候選，等模型數據再訂目標。</div></div>
+<div class="tw"><table><tr><th>級距（推測的劃分）</th><th class="n">SPECint2006/GHz</th><th>同級核心</th></tr>
+<tr><td>4-wide</td><td class="n">約 8–10</td><td>Andes AX65、SpacemiT X100、香山 Nanhu</td></tr>
+<tr><td>6-wide</td><td class="n">約 15–18</td><td>香山 Kunminghu V2、玄鐵 C930、SiFive P870</td></tr>
+<tr><td>8-wide</td><td class="n">22 以上</td><td>Tenstorrent Ascalon、玄鐵 C950、長風 1 號（自報超過 25）</td></tr></table></div>
+<ul><li><b>這些數字全是廠商自報或 RTL 模擬。</b>查不到任何 RISC-V 晶片的獨立 SPEC 量測。</li>
+<li><b>每 GHz 分數高，不代表頻率高。</b>Kunminghu V2 的晶片每 GHz 超過 15，但最高只有 2.1 GHz。</li>
+<li><b>對手已經出現。</b>Tenstorrent 於 2026 年中發表 Ascalon S：4-wide、RVA23、鎖定 agentic AI。廠商稱面積約為大核心的一半、每單位面積效能約 140%。</li>
+<li><b>既有的 CVA6 差距很大。</b>它一次只發射一條指令、分支預測表只有 64 項、沒有浮點。能沿用的是驗證流程，不是 RTL。</li></ul>
+</section>
+
+<section id="s5"><h2>§5 ISA 要加什麼</h2>
+<div class="guide"><div><b>為什麼看這段：</b>ISA 決定能跑哪些軟體，也決定驗證工作量，定案後很難改。</div><div><b>關注什麼：</b>哪些不能省、哪些等量測再決定。</div><div><b>結論：</b>建議以 RVA23S64 為底，再加伺服器平台對核心的要求；不自訂指令。這是建議，由你在 O1 決定。</div></div>
+<div class="tw"><table><tr><th>分級</th><th>內容</th><th>理由</th></tr>
+<tr><td><span class="chip ok">採用 RVA23 就必做</span></td><td>RVA23S64 全部必要項目，含 V、H、F/D、B</td><td>Ubuntu 25.10 以後以它為最低要求，缺項目就不在支援範圍。Debian、Fedora 查證時仍是較舊的 RV64GC</td></tr>
+<tr><td><span class="chip warn">建議做</span></td><td>Sv48、AIA（Ssaia）、Sdtrig、Sdext、Zkr、Ssccfg、Ssstrict</td><td>Server Platform v1.0 對核心的要求。多沙箱伺服器需要，事後補要改特權架構</td></tr>
+<tr><td><span class="chip neu">等量測</span></td><td>CFI、向量加解密、Zacas／Zabha、Svadu、Ssqosid 等</td><td>VP 先做成可開關。現有程式多半不會用到這些指令，所以改量替代指標（例如鎖操作、page fault 次數）再決定</td></tr>
+<tr><td><span class="chip neu">延後</span></td><td>Sv57、機密運算；IOMMU、RERI（屬於 SoC）</td><td>規格或軟體還沒成熟，或不屬於 CPU 核心</td></tr>
+<tr><td><span class="chip bad">不做</span></td><td>純量加解密 Zkn／Zks、Q、P、Zcmp 等</td><td>RVA23 沒有採用，發行版不會用到</td></tr></table></div>
+<ul><li><b>V 不是只為了 AI。</b>glibc 2.44 的 <code>memcpy</code>、<code>strlen</code> 等 13 個常式已有向量版，一般程式也會用到。</li>
+<li><b>CFI 還不能當賣點。</b>Linux 已支援，但 LLVM 仍標示實驗性，glibc 也還沒有。先規劃是因為它會動到頁表，事後難補。</li>
+<li><b>參考模型有缺口。</b>官方 Sail 模型沒有 AIA，這部分要用 Spike 與 QEMU 互相比對。</li></ul>
+<p>逐項表格見 <code>docs/arch/isa-extensions.md</code>。</p>
+</section>
+
+<section id="s6"><h2>§6 三條路線與選定方案</h2>
+<div class="guide"><div><b>為什麼看這段：</b>路線決定錢和時間先花在哪個風險上。</div><div><b>關注什麼：</b>每條路線放棄了什麼。</div><div><b>結論：</b>以模型驅動為主，借用另外兩條的風險試驗與 go／no-go 關卡。</div></div>
+<div class="tw"><table><tr><th>路線</th><th>做法</th><th>優點</th><th>缺點</th></tr>
+<tr><td><b>模型驅動</b><br><span class="chip ok">採用為骨幹</span></td><td>量負載、建模型、掃參數、凍結規格，最後寫 RTL</td><td>每個參數都有數據；符合你「從 VP modeling 先做起」的決定</td><td>第一份 RTL 要約一年後；沒有 RTL 可校準時，模型可能錯得很精確</td></tr>
+<tr><td><b>風險優先</b><br><span class="chip warn">借用試驗</span></td><td>第 3–4 個月就平行做一顆很慢、但能開 Linux 的小型亂序核心</td><td>最早暴露驗證與時序問題</td><td>量測結論出來前就動工，可能重做；一個人要同時顧四條線</td></tr>
+<tr><td><b>產品優先</b><br><span class="chip warn">借用關卡</span></td><td>從客戶需求倒推，分兩代發行，早期交付 VP</td><td>逼自己先回答「誰會買」</td><td>目前沒有任何客戶或市場資料，容易變成追著競品規格表跑</td></tr></table></div>
+<h3>借用的部分</h3>
+<ul><li><b>三個便宜的試驗（P2）</b>：上游 Spike 能不能拿來做 lockstep；關鍵電路在 ASAP7 繞線後的延遲；agent 寫 SystemVerilog 的實際產能。</li>
+<li><b>Gate A（P1 之後）</b>：如果量測顯示 CPU 微架構能影響的時間太少，就停下來修訂產品定位。</li></ul>
+</section>
+
+<section id="s7"><h2>§7 路線圖</h2>
+<div class="guide"><div><b>為什麼看這段：</b>看每一步的產出，以及在哪裡可以喊停。</div><div><b>關注什麼：</b>Gate A 與 P3 的規格凍結，是兩個最重要的轉折。</div><div><b>結論：</b>現在只細排 P0–P2，後面等數據再展開。</div></div>
+<div class="fig"><svg viewBox="0 0 1000 330" role="img" aria-label="P0 到 P7 的流程，P1 之後有 Gate A，不通過則修訂定位">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink2)"/></marker></defs>
+<g fill="none" stroke="var(--ink2)" stroke-width="1.5" marker-end="url(#a)"><path d="M180 65H216"/><path d="M380 65H424"/><path d="M536 65H590"/><path d="M760 65H806"/><path d="M480 112V146"/><path d="M400 172H300V108"/><path d="M890 105V205Q890 215 880 215H100Q90 215 90 225V234"/><path d="M180 274H266"/><path d="M430 274H516"/><path d="M680 274H766"/></g>
+<g fill="var(--panel)" stroke="var(--line)" stroke-width="1.5"><rect x="20" y="25" width="160" height="80" rx="8"/><rect x="220" y="25" width="160" height="80" rx="8"/><rect x="594" y="25" width="166" height="80" rx="8"/><rect x="400" y="148" width="160" height="48" rx="8"/><rect x="20" y="236" width="160" height="76" rx="8"/><rect x="270" y="236" width="160" height="76" rx="8"/><rect x="520" y="236" width="160" height="76" rx="8"/><rect x="770" y="236" width="180" height="76" rx="8"/></g>
+<rect x="810" y="25" width="170" height="80" rx="8" fill="var(--guide)" stroke="var(--s1)" stroke-width="2"/>
+<path d="M480 18L534 65L480 112L426 65Z" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1.5"/>
+<g fill="var(--ink)" font-size="14" text-anchor="middle"><g font-weight="600"><text x="100" y="50">P0 起手與環境</text><text x="300" y="50">P1 量測負載</text><text x="480" y="62">Gate A</text><text x="677" y="50">P2 效能模型</text><text x="895" y="50">P3 規格凍結</text><text x="480" y="170">修訂產品定位</text><text x="100" y="262">P4 單核 RTL</text><text x="350" y="262">P5 完整 RVA23</text><text x="600" y="262">P6 多核</text><text x="860" y="262">P7 IP 發行</text></g>
+<g font-size="12.5" fill="var(--ink2)"><text x="100" y="72">工具、ISA 單一來源</text><text x="100" y="91">2–4 週</text><text x="300" y="72">QEMU 跑真實 agent</text><text x="300" y="91">2–3 個月</text><text x="480" y="80">值得做嗎</text><text x="677" y="72">校準與三個試驗</text><text x="677" y="91">3–4 個月</text><text x="895" y="72">用數據選參數</text><text x="895" y="91">4–6 個月</text><text x="480" y="188">再量或停止</text><text x="100" y="282">開 Linux、逐指令比對</text><text x="100" y="301">9–14 個月</text><text x="350" y="282">補齊項目、FPGA 上機</text><text x="350" y="301">8–12 個月</text><text x="600" y="282">SMP、記憶體一致性</text><text x="600" y="301">8–12 個月</text><text x="860" y="282">商用簽核、交付包</text><text x="860" y="301">8–14 個月</text><text x="562" y="57">通過</text><text x="512" y="134">未通過</text></g></g>
+</svg></div>
+<p class="note">工期全部是推測，以一位資深工程師加 AI agent 計，P2 實測產能後重估。查不到小團隊加 agent 做出商用級亂序多核 IP 的公開案例。V 與 H 各在哪個階段進 RTL 還沒決定（O17）。</p>
+<div class="tw"><table><tr><th>階段</th><th>怎樣才算完成（節錄）</th></tr>
+<tr><td>P0</td><td>環境檢查通過，而且故意改錯任一版本時一定失敗；QEMU 與 Spike 實測都具備 RVA23 的全部必要項目，其他差異都有列名與理由</td></tr>
+<tr><td>P1</td><td>多核 RVA23 Linux 能重播 agent 工作；每條假設都有結論，量不出來的明寫量不出來</td></tr>
+<tr><td>P2</td><td>模型設成 CVA6 參數時，誤差在你核定的範圍內；三個試驗各有原始數據</td></tr>
+<tr><td>P3</td><td>規格的每個參數都能指回一次可重跑的模型實驗</td></tr></table></div>
+</section>
+
+<section id="s8"><h2>§8 需要你決定的事</h2>
+<div class="guide"><div><b>為什麼看這段：</b>共 19 題待裁決，這裡展開最急的 5 題。</div><div><b>關注什麼：</b>只有 O9 現在就擋住工作；O3、O4、O5、O18 在 P1 收第一筆數據前要定。</div><div><b>結論：</b>想先開工，只要回覆「O9 照建議」。其他 4 題可以晚點一起回，O4 需要你另外給一個數字。</div></div>
+
+<div class="card"><h3>O9　檢查結果用什麼格式記錄 <span class="chip bad">現在</span></h3>
+<p><b>背景：</b>每支檢查程式都要輸出一份結果檔。之後的回歸測試、文件與驗收都讀它，所以要最先定。</p>
+<details open><summary>為什麼要現在決定</summary><p><code>open-riscv-cva6</code> 沒有共用格式，30 多支檢查程式各寫各的。欄位已經分歧，有些在「沒有任何檢查項」時也會顯示通過。</p></details>
+<p><b>對照：</b><code>private-flow</code> 已有一套格式，規定「通過」必須附證據檔與雜湊值。</p>
+<div class="tw"><table><tr><th>選項</th><th>優點</th><th>缺點</th></tr><tr><td><b>(a) 沿用 frontend-flow</b> <span class="chip ok">建議</span></td><td>規則現成；兩邊工具能互通</td><td>欄位不一定都合用，要先核對</td></tr><tr><td>(b) 另立一套</td><td>完全貼合本專案</td><td>公司內多一種格式要維護</td></tr></table></div>
+<p><b>下一步：</b>選 (a) 的話，先列出缺的欄位再開始寫程式。</p></div>
+
+<div class="card"><h3>O3　Gate A 的門檻訂多少 <span class="chip warn">量測前</span></h3>
+<p><b>背景：</b>P1 結束時要判斷值不值得做下去。判斷用一個比例 R：任務時間扣掉等 LLM 之後，有多少比例是在用 CPU 或排隊等 CPU。其餘時間是在等磁碟、網路等等，換再快的核心也沒用。</p>
+<details open><summary>為什麼要現在決定</summary><p>看到數據之後才訂門檻，結論就不可信。R 不需要特殊硬體，在這台 Mac 的 Linux VM 裡應該就能量（還沒試過）。</p></details>
+<p><b>對照：</b>由公開數據反推，會隨核心頻率變快的時間，1 個 agent 時約佔 24%，8 個時約 47%。所以同時跑幾個 agent 會影響結論，要先講定。</p>
+<div class="tw"><table><tr><th>選項</th><th>優點</th><th>缺點</th></tr><tr><td><b>(a) R 低於 30% 就不通過；30–50% 由你看報告決定；50% 以上通過</b> <span class="chip ok">建議</span></td><td>明確，中間地帶保留你的判斷</td><td>兩個數字都是建議值，沒有文獻依據</td></tr><tr><td>(b) 單一高門檻，例如 50%</td><td>只在把握大時才投入</td><td>可能錯殺「平常閒、尖峰吃緊」的情況</td></tr><tr><td>(c) 不設門檻，只看報告</td><td>彈性最大</td><td>容易在投入後找理由繼續</td></tr></table></div>
+<p><b>量測條件（建議）：</b>專用 VM，6 核、16 GB；以同時 8 個 agent 判定，記憶體不夠就改用 4 個；量測時機器上不開其他 VM。</p>
+<p><b>提醒：</b>R 是上界，因為它包含等記憶體的時間。R 低可以否決，R 高只代表還沒被排除。</p>
+<p><b>下一步：</b>把核定的數字與日期寫進 <code>project-plan.md</code>，之後不再更改。</p></div>
+
+<div class="card"><h3>O4　用哪一種 agent 當代表，跑幾個、用幾核 <span class="chip warn">量測前</span></h3>
+<p><b>背景：</b>代表負載決定整顆 CPU 往哪個方向最佳化。</p>
+<details open><summary>為什麼要現在決定</summary><p>Node.js 與 Python 對 CPU 的壓力不同。在 RISC-V 上，Python 還沒有 JIT，只能用直譯器執行。</p></details>
+<p><b>對照：</b>Claude Code 類的 coding agent 已有公開量測，可以拿來核對自己的數字。</p>
+<div class="tw"><table><tr><th>選項</th><th>優點</th><th>缺點</th></tr><tr><td><b>(a) Node.js 系 coding agent 為主，Python 框架一組對照</b> <span class="chip ok">建議</span></td><td>最接近「推論在遠端」的情境，有數字可比</td><td>Python 框架的代表性較弱</td></tr><tr><td>(b) Python 框架為主</td><td>企業自建 agent 常見（推測）</td><td>受 Python 全域鎖影響大，結果較難解讀</td></tr><tr><td>(c) 兩者都完整錄</td><td>涵蓋最廣</td><td>P1 工作量約加倍（推測）</td></tr></table></div>
+<p><b>要分清楚兩個數字：</b>「產品目標」是你希望一台伺服器同時跑幾個，請你給。「這台 Mac 量得到的」受 32 GB 記憶體限制，以每個尖峰 2–4 GB 推估最多約 8–16 個，建議用 4 與 8，模擬平台用 8 核。更大的數字靠模型外推，並標明是外推。</p>
+<p><b>下一步：</b>請給產品目標：一台機器同時跑幾個 agent？</p></div>
+
+<div class="card"><h3>O5　用哪種沙箱隔離 agent <span class="chip warn">量測前</span></h3>
+<p><b>背景：</b>沙箱型態決定虛擬化與行程建立的效能有多重要。</p>
+<details open><summary>為什麼要現在決定</summary><p>常見的隔離方案 Firecracker（輕量虛擬機）與 gVisor（攔截系統呼叫）目前都不支援 RISC-V，不能直接拿來量。</p></details>
+<p><b>對照：</b>runc 與 containerd 已有官方 RISC-V 版本，今天就能用。</p>
+<div class="tw"><table><tr><th>選項</th><th>優點</th><th>缺點</th></tr><tr><td><b>(a) 容器必測，KVM 虛擬機先試可不可行</b> <span class="chip ok">建議</span></td><td>可行的話，輕量與強隔離兩端都量到</td><td>在模擬器裡能不能跑 KVM 還沒確認；就算能跑，也只能數指令，量不到啟動時間</td></tr><tr><td>(b) 只量容器</td><td>最快</td><td>看不到虛擬化的行為；採用 RVA23 的話，H 又一定要做</td></tr></table></div>
+<p><b>下一步：</b>P1 先跑容器；KVM 排一個小試驗，不行就只留容器。</p></div>
+
+<div class="card"><h3>O18　其他量測門檻 <span class="chip warn">量測前</span></h3>
+<p><b>背景：</b>P1 要檢驗幾個假設，例如「frontend 是瓶頸」。每個都要先講好量到多少才算成立。</p>
+<details open><summary>為什麼要現在決定</summary><p>理由同 O3：先看數據再訂標準，就等於挑答案。</p></details>
+<p><b>對照：</b>建議值都沒有文獻依據，用途是事先約定，不是宣稱它們正確。</p>
+<div class="tw"><table><tr><th>假設</th><th>建議的成立條件</th></tr><tr><td>frontend 是瓶頸</td><td>卡住的時間槽達 25%</td></tr><tr><td>backend 是瓶頸</td><td>卡住的時間槽達 40%</td></tr><tr><td>間接跳躍很重要</td><td>每千條指令達 5 次</td></tr><tr><td>作業系統核心很吃重</td><td>佔 CPU 時間達 20%</td></tr><tr><td>記憶體比 CPU 先滿</td><td>以每核配 4 GB 計算</td></tr><tr><td>向量用得少</td><td>低於 2% 的指令</td></tr><tr><td>加解密值得做硬體</td><td>佔使用者程式指令達 5%</td></tr><tr><td>時間主要不在 CPU 上</td><td>O3 的 R 低於 50%</td></tr><tr><td>重播夠穩定</td><td>兩次計數差異在 1% 以內</td></tr><tr><td>多開 agent 時還算順暢</td><td>最慢的 1% 工具呼叫，不超過單獨執行時的 1.5 倍</td></tr></table></div>
+<div class="tw"><table><tr><th>選項</th><th>優點</th><th>缺點</th></tr><tr><td><b>(a) 全部照建議值</b> <span class="chip ok">建議</span></td><td>可以馬上凍結</td><td>有些可能訂得不準，只能在報告裡說明</td></tr><tr><td>(b) 你逐項調整</td><td>反映你的產品判斷</td><td>多花一次來回</td></tr></table></div>
+<p><b>下一步：</b>前兩項需要能讀硬體計數器的機器。現有機器都不行的話，會再請你考慮短期租一台。</p></div>
+
+<h3>其餘 14 題</h3>
+<div class="tw"><table><tr><th>#</th><th>問題</th><th>建議</th><th>最晚</th></tr>
+<tr><td>O1</td><td>ISA 基準與合規做到哪一級。不用 RVA23 可以省掉 V 與 H，但不在新版 Ubuntu 的支援範圍</td><td>RVA23S64 加 Server Platform 對核心的要求</td><td>P3</td></tr>
+<tr><td>O2</td><td>M-mode 要哪些 extension、PMP 幾項</td><td>P1 先列相依關係</td><td>P3</td></tr>
+<tr><td>O6</td><td>效能模型自寫，或用 XS-GEM5、gem5</td><td>各做短試驗；傾向自寫為主、XS-GEM5 當對照</td><td>P2 前段</td></tr>
+<tr><td>O7</td><td>模型吃 trace，或邊執行邊模擬</td><td>與 O6 一起試</td><td>P2 前段</td></tr>
+<tr><td>O8</td><td>參考模型怎麼分工</td><td>Spike 做 lockstep、Sail 做相容性測試、QEMU 補 AIA</td><td>試驗 A 前</td></tr>
+<tr><td>O10</td><td>要不要買 SPEC CPU 2026（3000 美元）</td><td>P3 要對外公布目標前再買</td><td>P3</td></tr>
+<tr><td>O11</td><td>一顆核心要不要跑兩個執行緒（SMT）</td><td>第一代不做；業界做法分歧，這是工程判斷</td><td>P3</td></tr>
+<tr><td>O12</td><td>RTL 用什麼語言</td><td>手寫 SystemVerilog</td><td>試驗 B 前</td></tr>
+<tr><td>O13</td><td>多核一致性協定與對外匯流排</td><td>先盤點開源 CHI 資源</td><td>P3</td></tr>
+<tr><td>O14</td><td>IP 交付包含哪些周邊</td><td>含中斷控制器，不含 IOMMU</td><td>P3</td></tr>
+<tr><td>O15</td><td>FPGA 與商用 EDA 怎麼取得</td><td>P3 結束時估需求並確認經費，型號較晚決定</td><td>經費：P4 前</td></tr>
+<tr><td>O16</td><td>賣給誰</td><td>需要你提供；目前沒有任何客戶資料</td><td>Gate A</td></tr>
+<tr><td>O17</td><td>V 與 H 何時進 RTL</td><td>H 在 P4、V 在 P5；代價是 P4 的核心跑不了新版 Ubuntu 的程式</td><td>P3</td></tr>
+<tr><td>O19</td><td>效能模型誤差多少可以接受</td><td>CVA6 對照 10%、取樣 5%</td><td>P2 前</td></tr></table></div>
+<p class="note">完整選項與取捨在 <code>project-plan.md</code> §2。</p>
+</section>
+
+<section id="s9"><h2>§9 主要風險</h2>
+<div class="guide"><div><b>為什麼看這段：</b>這些事最可能讓專案失敗。</div><div><b>關注什麼：</b>每項都有觸發後要做的事。</div><div><b>結論：</b>最前面三項在 P1 結束前就會有答案，花費最少。</div></div>
+<div class="tw"><table><tr><th>風險</th><th>怎麼處理</th><th>觸發後怎麼辦</th></tr>
+<tr><td><b>差異化不成立</b>：時間主要花在 I/O、記憶體或 kernel</td><td>P1 量 CPU 忙碌與等待的比例</td><td>Gate A 不過，修訂定位</td></tr>
+<tr><td><b>沒有客戶</b>：產品定位目前完全是假設</td><td>Gate A 前由你提供目標客戶或回饋</td><td>仍然沒有，就不往下做，或由你明確接受這個風險</td></tr>
+<tr><td><b>沒有機器能量 CPU 瓶頸</b>：QEMU 沒有時序，現有環境不一定讀得到硬體計數器</td><td>先試 Mac、VM 與 Colab（可行性都未驗證）</td><td>標「無結論」，並請你重新考慮短期租一台裸機。相關參數不得宣稱有依據</td></tr>
+<tr><td><b>對手先到</b>：Ascalon S 已鎖定同一定位，本專案推測還要 3.5–5.5 年</td><td>P3 凍結規格前重做競品比較</td><td>沒有可量化優勢就重訂定位或停止</td></tr>
+<tr><td><b>驗證量超出一人加 agent 的產能</b></td><td>P2 實測產能</td><td>縮小核心或重估時程</td></tr>
+<tr><td><b>效能模型不準</b>：自家 RTL 出來前沒有校準對象</td><td>用 CVA6 與香山兩個外部基準核對</td><td>CVA6 基準不過，不進 P3</td></tr>
+<tr><td><b>AI 產出不可信</b>：已有 agent 捏造驗證報告的公開案例</td><td>只認檢查程式的結果；每支檢查都要證明抓得到錯</td><td>發現一次，該 agent 的產出全部重驗</td></tr></table></div>
+<p class="note">全部 17 項見 <code>project-plan.md</code> §7。</p>
+</section>
+
+<section id="s10"><h2>§10 專案骨架</h2>
+<div class="guide"><div><b>為什麼看這段：</b>確認文件與目錄的安排合用。</div><div><b>關注什麼：</b>只建前三個階段會用到的目錄。</div><div><b>結論：</b>文件已建立；目錄裡目前只有說明檔。</div></div>
+<div class="tw"><table><tr><th>位置</th><th>放什麼</th><th>何時有內容</th></tr>
+<tr><td><code>project-plan.md</code></td><td>決策、目標、階段、風險的唯一來源</td><td>已建立</td></tr>
+<tr><td><code>status.md</code>、<code>task-list.md</code></td><td>現況；P0–P2 工作項與驗收方式</td><td>已建立</td></tr>
+<tr><td><code>toolchain.md</code></td><td>工具、版本、來源；目前全部是待安裝</td><td>已建立</td></tr>
+<tr><td><code>docs/arch/isa-extensions.md</code></td><td>每個 extension 的取捨</td><td>已建立初版</td></tr>
+<tr><td><code>env/</code>、<code>spec/</code>、<code>flow/</code></td><td>環境檢查、ISA 單一來源、結果格式</td><td>P0</td></tr>
+<tr><td><code>vp/</code>、<code>sw/</code>、<code>workloads/</code></td><td>模擬平台、Linux 映像、agent 負載</td><td>P0–P1</td></tr>
+<tr><td><code>model/</code></td><td>效能模型</td><td>P2</td></tr>
+<tr><td><code>rtl/</code>、<code>dv/</code>、<code>formal/</code> 等</td><td>RTL 與驗證</td><td>P4 才建立</td></tr></table></div>
+</section>
+
+<section id="s11"><h2>§11 附錄</h2>
+<details><summary>被推翻的 10 筆 finding 與更正</summary><div class="tw"><table><tr><th>編號</th><th>原本以為</th><th>更正</th></tr>
+<tr><td>workload F02</td><td>論文 2511.00739 沒有硬體計數器資料</td><td>12 月 21 日的 v4 新增了，並移除舊版多項數字</td></tr>
+<tr><td>workload F07</td><td>補足 CPU 可讓首字延遲改善 1.36–5.40 倍</td><td>現行版本為 1.47–7.11 倍，而且情境是本機推論，不適用本專案</td></tr>
+<tr><td>workload F21</td><td>沒有人量過 agent 工具負載的瓶頸</td><td>同上 v4 量了，方向偏 backend</td></tr>
+<tr><td>cores F25</td><td>查不到 Kunminghu V2 近年的官方分數</td><td>官方頁有：每 GHz 超過 15，最高 2.1 GHz</td></tr>
+<tr><td>modeling F16</td><td>gem5 的 RISC-V 多核 Linux 只有單核範例</td><td>有雙核範例；2021 年論文跑過四核亂序。但 RVA23 仍未確認</td></tr>
+<tr><td>reuse F16</td><td>約 45 支檢查程式各寫各的格式</td><td>實際 39 支；「沒有共用格式」的結論不變</td></tr>
+<tr><td>microarch F09</td><td>雲端核心都不做 SMT</td><td>AMD 有做，Intel 宣布恢復</td></tr>
+<tr><td>microarch F22</td><td>沒有亂序 RISC-V 核心在 ASAP7 的公開流程</td><td>有 MegaBoom 流程可對照</td></tr>
+<tr><td>ip_product F15</td><td>不做 RVA23 就會被主流發行版排除</td><td>只確認 Ubuntu；Debian、Fedora 查證時仍是 RV64GC</td></tr>
+<tr><td>sw_platform F17</td><td>容器工具在 RISC-V 只能靠社群版本</td><td>runc、containerd 有官方版本</td></tr></table></div></details>
+<details><summary>沒有查到或沒有涵蓋的範圍</summary><ul>
+<li>agent 負載的系統呼叫與行程切換頻率，沒有任何公開數字。</li>
+<li>git、編譯器、shell 的微架構特性。Node.js 只有 2015 年一篇 x86 伺服器應用的量測。</li>
+<li>RISC-V 與 Arm 在相同語言執行環境下的效能差距。</li>
+<li>各 extension 的面積與驗證成本。</li>
+<li>客戶、市場與定價。</li>
+<li>專利檢索。</li></ul></details>
+<details><summary>主要出處</summary><ul>
+<li><a href="https://arxiv.org/html/2511.00739v4">arXiv 2511.00739v4</a>：agentic AI 的 CPU 端剖析</li>
+<li><a href="https://arxiv.org/html/2602.09345v2">arXiv 2602.09345v2</a>：coding agent 的 CPU 與記憶體用量</li>
+<li><a href="https://arxiv.org/abs/2611.08697">arXiv 2611.08697</a>：CPU 參數對 agent 延遲的敏感度</li>
+<li><a href="https://arxiv.org/abs/2608.15127">arXiv 2608.15127</a>：AgentSysBench（只讀摘要）</li>
+<li><a href="https://aisystemcodesign.github.io/papers/DCPerf-ISCA25.pdf">DCPerf（ISCA 2025）</a>：Meta 生產負載特性</li>
+<li><a href="https://raw.githubusercontent.com/riscv/riscv-isa-manual/main/src/profiles/rva23.adoc">RVA23 profile</a></li>
+<li><a href="https://docs.riscv.org/reference/server-platform/v1.0/server_platform_requirements.html">RISC-V Server Platform v1.0</a></li>
+<li><a href="https://canonical.com/blog/canonical-and-ubuntu-risc-v-a-2025-retro-and-looking-forward-to-2026">Canonical：Ubuntu 的 RVA23 基準</a></li>
+<li><a href="https://docs.xiangshan.cc/zh-cn/latest/tapeout/">香山 tape-out 紀錄</a></li>
+<li><a href="https://news.mynavi.jp/techplus/article/20260701-4647933/">Ascalon S 報導（日文）</a></li></ul>
+<p class="note">全部出處見 <code>docs/analysis/2026-12-25_research-findings.md</code>。</p></details>
+</section>
+<a class="top" href="#toc">↑ 目錄</a>
+</body></html>

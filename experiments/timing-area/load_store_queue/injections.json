@@ -1,0 +1,16 @@
+[
+ {"why": "the oldest store instead of the youngest", "find": "sq_low[l] >> 1;", "replace": "sq_low[l] << 1;"},
+ {"why": "the youngest load instead of the oldest", "find": "lq_high[s] << 1;", "replace": "lq_high[s] >> 1;"},
+ {"why": "the lap of the stores is ignored for the youngest", "find": "(|sq_low[l]) ?", "replace": "1'b0 ?"},
+ {"why": "the lap of the loads is ignored for the oldest", "find": "(|lq_high[s]) ?", "replace": "1'b0 ?"},
+ {"why": "younger stores give data", "find": "sq_hit[l][e] = ld_valid_q[l] && sq_older[l][e] &&", "replace": "sq_hit[l][e] = ld_valid_q[l] &&"},
+ {"why": "older loads have to run again", "find": "lq_hit[s][e] = st_valid_q[s] && lq_younger[s][e] &&", "replace": "lq_hit[s][e] = st_valid_q[s] &&"},
+ {"why": "the top address bit of a store is not compared", "find": "(sq_addr_q[e] == ld_addr_q[l])", "replace": "(sq_addr_q[e][AddrWidth-2:0] == ld_addr_q[l][AddrWidth-2:0])"},
+ {"why": "the bytes of a store are not compared", "find": "(|(sq_mask_q[e] & ld_mask_q[l]))", "replace": "1'b1"},
+ {"why": "the bytes of a load are not compared", "find": "(|(lq_mask_q[e] & st_mask_q[s]))", "replace": "1'b1"},
+ {"why": "a store that has only a part is a hit", "find": "((mask_q[l] & ~sq_mask_q[e]) == 8'd0)", "replace": "1'b1"},
+ {"why": "a store that has left still has an address", "find": "sq_valid_q <= sq_valid_q & ~sq_free_i;", "replace": "sq_valid_q <= sq_valid_q;"},
+ {"why": "a load that has left has still run", "find": "lq_valid_q <= lq_valid_q & ~lq_free_i;", "replace": "lq_valid_q <= lq_valid_q;"},
+ {"why": "store 0 without an address is not reported", "find": "(|(sq_older[l] & ~sq_valid_q))", "replace": "(|(sq_older[l] & ~sq_valid_q & ~SqEntries'(1)))"},
+ {"why": "the top address bit of a load is not compared", "find": "(lq_addr_q[e] == st_addr_q[s])", "replace": "(lq_addr_q[e][AddrWidth-2:0] == st_addr_q[s][AddrWidth-2:0])"}
+]

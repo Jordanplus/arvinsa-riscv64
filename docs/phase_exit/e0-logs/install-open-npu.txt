@@ -1,0 +1,4 @@
+== open-npu: fetch-open-npu (15:14:21)
+== open-npu: submodules-open-npu (15:14:22)
+PASS: open-npu installed in .tools/open-npu
+rc 0

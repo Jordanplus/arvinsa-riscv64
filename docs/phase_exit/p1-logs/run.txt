@@ -1,0 +1,34 @@
+commit ede6f2ae09b5d882ad0d5b625cbc66375364c081
+11:44:36 start
+11:44:43 install-sail rc 0
+11:46:57 install-spike rc 0
+11:47:25 install-qemu rc 0
+11:49:54 install-image rc 0
+11:53:28 install-gcc rc 0
+11:53:29 doc-check rc 0
+11:53:30 env-check rc 0
+11:53:32 spec-check rc 0
+11:53:33 isa-probe rc 0
+11:53:37 instret rc 0
+11:54:01 llm-check rc 0
+11:54:02 neg-status rc 0
+11:55:12 boot-check rc 0
+11:55:23 count rc 0
+12:00:05 neg-instret rc 0
+12:00:18 neg-env rc 0
+12:00:56 neg-doc rc 0
+12:01:13 neg-spec rc 0
+12:03:39 neg-llm rc 0
+12:03:44 neg-replay rc 0
+12:03:48 neg-h4 rc 0
+12:04:54 neg-isa-probe rc 0
+12:17:35 neg-boot rc 0
+12:21:51 neg-count rc 0
+12:21:51 copied .tools/workloads rc 0
+12:22:01 replay-check rc 0
+12:22:12 h4 rc 0
+12:27:28 replay-cancel-async-tasks rc 0
+12:27:39 replay-git-multibranch rc 0
+12:28:39 replay-bn-fit-modify rc 0
+12:28:39 git status:        0 lines
+12:28:39 end

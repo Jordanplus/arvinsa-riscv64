@@ -1,0 +1,53 @@
+# lima VM of this project: cross-builds for riscv64 Linux (OpenSBI, kernel) and, in P1, recording of the agent runs.
+# Create: limactl create --tty=false --name=arvinsa-riscv64 env/lima/arvinsa-riscv64.yaml && limactl start arvinsa-riscv64
+# Check:  make env-check-lima
+# The image and the package snapshot are also in env/versions.mk; env-check compares them with what the VM has.
+
+images:
+# Only this file, no fallback. Dated images are removed from the server after some months; lima keeps its download.
+- location: "https://cloud-images.ubuntu.com/releases/resolute/release-20261212/ubuntu-26.04-server-cloudimg-arm64.img"
+  arch: "aarch64"
+  digest: "sha256:7fd0f52ad740e2ab1b174b3019eded655ed9334a5815098eb0e8c0056b9ee950"
+
+vmType: "vz"
+cpus: 6
+memory: "8GiB"
+disk: "60GiB"  # sparse
+
+# The VM cannot see the repo or the home directory; env/remote.sh copies what a check needs.
+mounts: []
+
+containerd:
+  system: false
+  user: false
+
+# As in the ubuntu-26.04 template of lima 2.3.2: without it the first boot waits 120 s for the network.
+param:
+  internal_netplanOptional: "true"
+
+provision:
+- mode: system
+  script: |
+    #!/bin/bash
+    set -eux
+    [ -e /etc/apt-snapshot ] && exit 0
+    export DEBIAN_FRONTEND=noninteractive
+    # Nothing may change versions later on.
+    systemctl disable --now unattended-upgrades.service apt-daily.timer apt-daily-upgrade.timer
+    # Packages as they were at this time, from snapshot.ubuntu.com.
+    snapshot=20261220T000000Z
+    echo "APT::Snapshot \"$snapshot\";" > /etc/apt/apt.conf.d/50snapshot
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        build-essential bc bison flex libssl-dev libelf-dev cpio file xz-utils rsync \
+        gcc-riscv64-linux-gnu device-tree-compiler python3 git ca-certificates
+    echo "$snapshot" > /etc/apt-snapshot
+
+probes:
+- mode: readiness
+  description: "packages are installed"
+  script: |
+    #!/bin/bash
+    for i in $(seq 1 120); do [ -e /etc/apt-snapshot ] && exit 0; sleep 5; done
+    exit 1
+  hint: "See /var/log/cloud-init-output.log in the VM."

@@ -1,0 +1,114 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "isa-probe",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-25T10:16:42+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "cb23455c339eda281061ba949bd7b59492ab3271",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "coverage",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/isa-probe/coverage.log",
+   "evidence_sha256": "acf8201025a20d31108a579d7239e0f8ceb9c5027980196ccff39d390688bdca"
+  },
+  {
+   "id": "qemu-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/isa-probe/qemu-rva23.log",
+   "evidence_sha256": "b13d59bab10780556bf22cad19cc785cf1e3028163247ce05bd2bef9f17b394d"
+  },
+  {
+   "id": "qemu-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/isa-probe/qemu-server.log",
+   "evidence_sha256": "df04713802d092a7e6c9ff6e9f689a4150780237fd6fe728e2b058227c06bb17"
+  },
+  {
+   "id": "qemu-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/isa-probe/qemu-candidate.log",
+   "evidence_sha256": "aceda2e02fcdd25d74c6275d7bc2871a730f6c2cc2f8aa018355d7f25f636a87"
+  },
+  {
+   "id": "spike-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/isa-probe/spike-rva23.log",
+   "evidence_sha256": "b113e30db9e926cb1d8ab788aff0736316d9bb86c4a8ff231007d3e21804b0af"
+  },
+  {
+   "id": "spike-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/isa-probe/spike-server.log",
+   "evidence_sha256": "64066d397bbf9f3f28e234e52eeab6881d134d7c5c954a11f86ae1c6d95e111d"
+  },
+  {
+   "id": "spike-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/isa-probe/spike-candidate.log",
+   "evidence_sha256": "6c9bfd5fcc971503a97834d4f95f8b6b25f6d5c8992fb5338d76235f2db0bb7a"
+  },
+  {
+   "id": "same-probes",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/isa-probe/same-probes.log",
+   "evidence_sha256": "88cfd9260937ebd1b84164531f866a42ec8eb2329d15dbc1da24213fb492493a"
+  },
+  {
+   "id": "rva23-required",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/isa-probe/rva23-required.log",
+   "evidence_sha256": "11ec0f250d57615842112b49eb9f6c3c786246e0e83098d4cad0bdcfd61c685b"
+  },
+  {
+   "id": "exceptions",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/isa-probe/exceptions.log",
+   "evidence_sha256": "4bb0cf984ae797e1af7807136fe8f1777268c362749ac00d74d81c7443ce74bb"
+  }
+ ]
+}

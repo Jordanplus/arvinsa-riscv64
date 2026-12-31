@@ -1,0 +1,17 @@
+  PASS      structure              
+  PASS      rva23-profile          
+  PASS      document               
+  PASS      qemu-models            
+  PASS      qemu-rva23             
+  PASS      qemu-server            
+  PASS      qemu-candidate         
+  PASS      qemu-exceptions        
+  PASS      spike-rva23            
+  PASS      spike-server           
+  PASS      spike-candidate        
+  PASS      spike-exceptions       
+  PASS      gcc-rva23              
+  PASS      gcc-server             
+  PASS      gcc-candidate          
+  PASS      gcc-exceptions         
+spec-check: PASS (16/16 PASS)

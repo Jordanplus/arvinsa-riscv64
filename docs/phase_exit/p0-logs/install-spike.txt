@@ -1,0 +1,8 @@
+== spike: fetch-src (18:04:04)
+== spike: submodules-src (18:04:07)
+== spike: patch (18:04:10)
+== spike: configure (18:04:10)
+== spike: build (18:04:16)
+== spike: install (18:08:55)
+PASS: spike installed in .tools/spike
+rc 0

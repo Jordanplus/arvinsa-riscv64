@@ -1,0 +1,39 @@
+[colab] Creating session 'arvinsa-env-check'...
+[colab] Session READY (arvinsa-env-check). Executing /var/folders/h1/9jylfrm101bbw8sp3qcdfl_m0000gn/T/tmp.9FeqLbuDKQ/job.py...
+[colab] Stopping session 'arvinsa-env-check'...
+[colab] Session terminated.
+
+[colab] A new version of Colab CLI is available: 0.8.1 (current: 0.1.dev40+g6ee996207)
+[colab] Run 'colab update' to update.
+[colab] To silence this check, set "enable_update_check": false in ~/.config/colab-cli/settings.json
+
+  PASS      make                   4.3
+  PASS      python-colab           3.13.18
+  PASS      glibc-colab            2.39
+  PASS      cpus-colab             2
+  PASS      memory-colab           12
+env-check: PASS (5/5 PASS)
+  PASS  make: pin and document say 99.9
+  PASS  make: only the pin says 99.9
+  PASS  make: only the document says 99.9
+  PASS  make: pin removed
+  PASS  python-colab: pin and document say 99.9
+  PASS  python-colab: only the pin says 99.9
+  PASS  python-colab: only the document says 99.9
+  PASS  python-colab: pin removed
+  PASS  glibc-colab: pin and document say 99.9
+  PASS  glibc-colab: only the pin says 99.9
+  PASS  glibc-colab: only the document says 99.9
+  PASS  glibc-colab: pin removed
+  PASS  cpus-colab: pin and document say 99.9
+  PASS  cpus-colab: only the pin says 99.9
+  PASS  cpus-colab: only the document says 99.9
+  PASS  cpus-colab: pin removed
+  PASS  memory-colab: pin and document say 99.9
+  PASS  memory-colab: only the pin says 99.9
+  PASS  memory-colab: only the document says 99.9
+  PASS  memory-colab: pin removed
+  PASS  a pin nobody checks
+neg-env: 21/21 PASS
+
+rc 0

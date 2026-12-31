@@ -1,0 +1,11 @@
+{
+ "sha256": {
+  "kvm.qcow2": "be7fc0cfd1ef383b1ec524ea195c166c57c3cd0e7704030980a9b7c14592ffe1",
+  "kvm.sh": "15e8b5434effd366ff2ecead4e570f417dc68b13058544da7007d69b24619c82",
+  "agent.qcow2": "5f80ae01018ce382aba2cf3088d6bfe923b6b38bca9d409ea75a9a712b9af608"
+ },
+ "packages": {
+  "qemu-system-riscv": "1:10.2.1+ds-1ubuntu3.4",
+  "busybox-static": "1:1.37.0-7ubuntu1"
+ }
+}

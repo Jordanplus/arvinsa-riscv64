@@ -1,0 +1,46 @@
+target/riscv/tcg: check HENVCFG_(ADUE|PBMTE) for HLV and friends
+
+Backport of QEMU commit 55375bafe16cf0dc8648bb558b9ec0f60bd8cf5a
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-12-15), without its tests.
+
+We're not honoring henvcfg.ADUE and henvcfg.PBMTE when translating hlv,
+hlvx and hsv.  This happens because our check is filtering for V=1 and
+these instructions run with V=0.
+
+Remove the env->virt_enabled flag since, for this case, it will allow
+these insns to be handled accordingly while not adding any unintended
+side effects.
+
+As for the testcase, this is another case where the bug reproducer [1]
+was too harsh to reproduce by hand and I used AI to reduce it.
+
+[1] https://gitlab.com/qemu-project/qemu/-/work_items/4815
+
+AI-used-for: tests
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4815
+Fixes: 7a6613da99cc ("target/riscv: Add *envcfg.PBMTE related check in address translation")
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261216003935.8783-11-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index f18827d..40d6c1f 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -1218,7 +1218,14 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+     bool adue = svadu ? env->menvcfg & MENVCFG_ADUE : !svade;
+     bool svrsw60t59b = riscv_cpu_cfg(env)->ext_svrsw60t59b;
+ 
+-    if (first_stage && two_stage && env->virt_enabled) {
++    /*
++     * We were checking for env->virt_enabled here too but that
++     * would exclude HLV, HLVX and HSV.  These insns run with
++     * V=0 but must go through these checks.  Removing the
++     * virt_enabled check doesn't add any other cases aside from
++     * them so we went for it.
++     */
++    if (first_stage && two_stage) {
+         pbmte = pbmte && (env->henvcfg & HENVCFG_PBMTE);
+         adue = adue && (env->henvcfg & HENVCFG_ADUE);
+     }

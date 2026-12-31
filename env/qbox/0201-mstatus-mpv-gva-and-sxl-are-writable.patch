@@ -1,0 +1,26 @@
+target/riscv: mstatus mpv gva and sxl are writable
+
+Taken on 2026-12-30 from the sources of QEMU 11.2.0, which has it; 11.0.50 does not. GPL-2.0-or-later, as the files that it changes.
+
+write_mstatus() did not write MPV, GVA and SXL, so software could not enter VS-mode
+or VU-mode at all.
+
+diff --git a/target/riscv/csr.c b/target/riscv/csr.c
+index 25efa46..56d3856 100644
+--- a/target/riscv/csr.c
++++ b/target/riscv/csr.c
+@@ -2089,6 +2089,14 @@ static RISCVException write_mstatus(CPURISCVState *env, int csrno,
+     }
+ 
+     if (xl != MXL_RV32 || env->debugger) {
++        if (riscv_has_ext(env, RVH)) {
++            mask |= MSTATUS_MPV | MSTATUS_GVA;
++        }
++        if ((val & MSTATUS64_SXL) != 0) {
++            mask |= MSTATUS64_SXL;
++            val = riscv_write_uxl(env, val, MSTATUS64_SXL);
++        }
++
+         if ((val & MSTATUS64_UXL) != 0) {
+             mask |= MSTATUS64_UXL;
+             val = riscv_write_uxl(env, val, MSTATUS64_UXL);

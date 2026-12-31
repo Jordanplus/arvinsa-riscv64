@@ -1,0 +1,174 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "spec-check",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-25T10:16:40+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "cb23455c339eda281061ba949bd7b59492ab3271",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "structure",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/structure.log",
+   "evidence_sha256": "dc11c91e60212a90404debad4bc5eb5b9dfe20d13c7b266b534f13719262b786"
+  },
+  {
+   "id": "rva23-profile",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/rva23-profile.log",
+   "evidence_sha256": "78e6f938a0d1f1e32c3c8e7d1646eee4329f34dec5ce7377ba5d9677dce67766"
+  },
+  {
+   "id": "document",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/document.log",
+   "evidence_sha256": "80c9d66e6363e4105c50d43ebae78a98bbdd1ca32feb2741ce9c4bb52a0a05b7"
+  },
+  {
+   "id": "qemu-models",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/qemu-models.log",
+   "evidence_sha256": "75f19c7b5292cb494d51a0e3fb159667187392e8dfff387b629d913f6b2e2c61"
+  },
+  {
+   "id": "qemu-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/qemu-rva23.log",
+   "evidence_sha256": "cdff4fdfd631af0e18bcaa96d2fb476e404f8caf4b6863181d1deef24d4eb652"
+  },
+  {
+   "id": "qemu-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/qemu-server.log",
+   "evidence_sha256": "c4c9ced9767032e4d38abeb586183542f0a170582cd233fa61f094ed0ad1ebe4"
+  },
+  {
+   "id": "qemu-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/qemu-candidate.log",
+   "evidence_sha256": "0d5e5495b53f260979f5e344d3c6995ba92ecdfe2a52fcbc6f72fb255ac3b84b"
+  },
+  {
+   "id": "qemu-exceptions",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/qemu-exceptions.log",
+   "evidence_sha256": "fe71e45130dc04c45aa1d2fcfc9109080eadbaa7da66f42f01a4c14349722140"
+  },
+  {
+   "id": "spike-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/spike-rva23.log",
+   "evidence_sha256": "8075ddaf31ee0f72d7414432b524024476760965c348ca8a8f1f0361530607f8"
+  },
+  {
+   "id": "spike-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/spike-server.log",
+   "evidence_sha256": "2a821f1bb1bc3a18453d2ca2df305d3bcf37bd0bfbcc7d079f6dedf5ef328536"
+  },
+  {
+   "id": "spike-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/spike-candidate.log",
+   "evidence_sha256": "9ff922ddf3abaeb9481219c2d5c0f6ba11d9d5a080a26937ed2ec06aff6d6ae4"
+  },
+  {
+   "id": "spike-exceptions",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/spike-exceptions.log",
+   "evidence_sha256": "548bc20e253d22088e19a6479a6e5638186f21d1bb98baf4553e5d706f91e539"
+  },
+  {
+   "id": "gcc-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/gcc-rva23.log",
+   "evidence_sha256": "5d6113275a637c1129a51d29f2a5aff34d3384571f074c12153cffff748f1409"
+  },
+  {
+   "id": "gcc-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/gcc-server.log",
+   "evidence_sha256": "630234df97d25c04442f2995eaf65576659992b5aa22c45d44f81fa8bb40460b"
+  },
+  {
+   "id": "gcc-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/gcc-candidate.log",
+   "evidence_sha256": "c16b304d0ace87371f584591e6630757da00712efd4fee732ef96d1bb72875c9"
+  },
+  {
+   "id": "gcc-exceptions",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/spec-check/gcc-exceptions.log",
+   "evidence_sha256": "901e907276acc6fb6bdd1a003b55106417c9727ac73105a90c008d9b3e242c67"
+  }
+ ]
+}

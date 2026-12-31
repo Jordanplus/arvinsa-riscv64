@@ -1,0 +1,54 @@
+target/riscv: Keep cycle overflow deadlines in virtual nanoseconds
+
+Backport of QEMU commit 7db8e7c34914238c889e117c00d4a6d9b06602a1
+(author: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>, 2026-11-19), without its tests.
+
+The cycle counter uses icount_get(), which already returns virtual
+time in nanoseconds. The PMU overflow helper applies icount_to_ns()
+to both cycle and instruction counters, so cycle overflow timers
+are delayed by the icount shift.
+
+Pass the counter context to the helper and scale only instruction
+counts.
+
+Fixes: b2d7a7c7e4e30 ("target/riscv: Implement privilege mode filtering for cycle/instret")
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Message-ID: <20261119222036.71913-1-philmd@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+Ported on 2026-12-30 from env/qemu/0015-keep-cycle-overflow-deadlines-in-virtual-nanosecon.patch to the QEMU 11.0.50 of qbox; only paths and context differ.
+
+diff --git a/target/riscv/pmu.c b/target/riscv/pmu.c
+index 3444400..02f549c 100644
+--- a/target/riscv/pmu.c
++++ b/target/riscv/pmu.c
+@@ -313,12 +313,15 @@ static gboolean pmu_remove_event_map(gpointer key, gpointer value,
+     return (GPOINTER_TO_UINT(value) == GPOINTER_TO_UINT(udata)) ? true : false;
+ }
+ 
+-static int64_t pmu_icount_ticks_to_ns(int64_t value)
++static int64_t pmu_icount_ticks_to_ns(CPURISCVState *env, uint32_t ctr_idx,
++                                      int64_t value)
+ {
+     int64_t ret = 0;
+ 
+     if (icount_enabled()) {
+-        ret = icount_to_ns(value);
++        /* The cycle counter counts ns of virtual time, see icount_get() */
++        ret = riscv_pmu_ctr_monitor_instructions(env, ctr_idx) ?
++              icount_to_ns(value) : value;
+     } else {
+         ret = (NANOSECONDS_PER_SECOND / RISCV_TIMEBASE_FREQ) * value;
+     }
+@@ -480,8 +483,9 @@ int riscv_pmu_setup_timer(CPURISCVState *env, uint64_t value, uint32_t ctr_idx)
+ 
+     if (riscv_pmu_ctr_monitor_cycles(env, ctr_idx) ||
+         riscv_pmu_ctr_monitor_instructions(env, ctr_idx)) {
+-        overflow_ns = pmu_icount_ticks_to_ns((int64_t)overflow_delta);
+-        overflow_left = pmu_icount_ticks_to_ns(overflow_left) ;
++        overflow_ns = pmu_icount_ticks_to_ns(env, ctr_idx,
++                                             (int64_t)overflow_delta);
++        overflow_left = pmu_icount_ticks_to_ns(env, ctr_idx, overflow_left);
+     } else {
+         return -1;
+     }

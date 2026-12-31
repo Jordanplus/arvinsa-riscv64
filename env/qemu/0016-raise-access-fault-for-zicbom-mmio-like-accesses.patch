@@ -1,0 +1,50 @@
+target/riscv: raise access fault for Zicbom MMIO-like accesses
+
+Backport of QEMU commit dd920d8bf0e17dd9ee7a4faa8a38531ab1e1ecd9
+(author: ZhengXiang Qin <qinzhengxiang@foxmail.com>, 2026-11-11), without its tests, adapted to 11.2.0 by hand.
+
+check_zicbom_access() currently treats any probe_access_flags() result
+other than TLB_INVALID_MASK as a successful access. However, a result
+with TLB_MMIO means that the target is MMIO-like and should not be
+treated as a normal cache block management target.
+
+Raise a store/AMO access fault for Zicbom accesses to MMIO-like regions
+so that cbo.clean, cbo.flush and cbo.inval do not silently succeed on
+non-cacheable/MMIO-like memory.
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/issues/3501
+Fixes: e05da09b7cfd ("target/riscv: implement Zicbom extension")
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Chao Liu <chao.liu.zevorn@gmail.com>
+Reviewed-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Signed-off-by: ZhengXiang Qin <qinzhengxiang@foxmail.com>
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261111065815.167869-3-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
+index dccd42e..7e78e90 100644
+--- a/target/riscv/tcg/op_helper.c
++++ b/target/riscv/tcg/op_helper.c
+@@ -232,6 +232,7 @@ static void check_zicbom_access(CPURISCVState *env,
+     RISCVCPU *cpu = env_archcpu(env);
+     int mmu_idx = riscv_env_mmu_index(env, false);
+     uint16_t cbomlen = cpu->cfg.cbom_blocksize;
++    uint64_t fault_addr = address;
+     void *phost;
+     int ret;
+ 
+@@ -252,7 +253,10 @@ static void check_zicbom_access(CPURISCVState *env,
+      */
+     ret = probe_access_flags(env, address, cbomlen, MMU_DATA_LOAD,
+                              mmu_idx, true, &phost, ra);
+-    if (ret != TLB_INVALID_MASK) {
++    if (ret & TLB_MMIO) {
++        env->badaddr = fault_addr;
++        riscv_raise_exception(env, RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
++    } else if (ret != TLB_INVALID_MASK) {
+         /* Success: readable */
+         return;
+     }

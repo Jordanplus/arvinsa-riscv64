@@ -1,0 +1,10 @@
+== gcc: unpack (15:24:38)
+== gcc: prerequisites (15:24:56)
+== gcc: binutils-configure (15:25:09)
+== gcc: binutils-build (15:25:13)
+== gcc: binutils-install (15:25:56)
+== gcc: gcc-configure (15:25:58)
+== gcc: gcc-build (15:26:02)
+== gcc: gcc-install (15:30:34)
+PASS: gcc installed in .tools/riscv64-elf-gcc
+rc 0

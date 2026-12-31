@@ -1,0 +1,46 @@
+target/riscv/tcg/csr: filter bits when r/w HVIP(H)
+
+Backport of QEMU commit 0e9b8cc75f314e124b65bdb7393624be939bd3da
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-11-25), without its tests.
+
+rmw_hvip64() is not filtering out the bits from mip/sip, hosted in the
+'alias_mask' variable, when dealing with HVIP.  The bug is rather
+straightforward.  Given:
+
+uint64_t alias_mask = (env->hideleg | ~env->hvien) | VS_MODE_INTERRUPTS;
+
+when env->hvien is 0, alias_mask will be a full 1s mask.  This mask is
+then used to retrieve the mip bits (via rmw_mip64) and then later when
+filtering ret_mip.  The end result is that HVIP ends up providing read
+access to bits it can't write.  The spec says:
+
+"Bits of hvip that are not writable are read-only zeros."
+
+So we're in a direct and trivial spec violation.
+
+Fixes: 40336d5b1d4c ("target/riscv: Add HS-mode virtual interrupt and IRQ filtering support.")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/3133
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261125132015.229955-4-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index 34f29a2..7a1e79c 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -5089,6 +5089,14 @@ static RISCVException rmw_hvip64(CPURISCVState *env, int csrno,
+     uint64_t wr_mask_hvip;
+     uint64_t wr_mask_mip;
+ 
++    /*
++     * alias_mask, aka the bits that comes from sip/mip, should be capped
++     * to just VS_MODE_INTERRUPTS when reading/writing HVIP.
++     */
++    if (csrno == CSR_HVIP || csrno == CSR_HVIPH) {
++        alias_mask = VS_MODE_INTERRUPTS;
++    }
++
+     /*
+      * Both alias and non-alias mask remain same for vsip except:
+      *  1- For VS* bits if they are zero in hideleg.

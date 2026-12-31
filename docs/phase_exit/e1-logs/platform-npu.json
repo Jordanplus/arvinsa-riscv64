@@ -1,0 +1,74 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-npu",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-30T10:54:35+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "27cd229e63503b84f9aad8cb64e1e298df61871d",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "one-4",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/one-4.log",
+   "evidence_sha256": "943aeb27821da61e826ed269b953c82fec5b6bef58818a7c6f4e61f87250daba"
+  },
+  {
+   "id": "one-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/one-16.log",
+   "evidence_sha256": "939f42c3b23f886d3aa0d7d2fcd19dabb0399a493a2bcb11427a94b1b14ea8f6"
+  },
+  {
+   "id": "one-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/one-64.log",
+   "evidence_sha256": "b0bff4d49e6aec1bb8d2abe8f776e974bfdd7594982c98902cc9504522936190"
+  },
+  {
+   "id": "two-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/two-64.log",
+   "evidence_sha256": "006fd32397c40e2434b97946a25161d02f4e0ccbbb5eefcb08620cce56c42c02"
+  },
+  {
+   "id": "four-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/four-16.log",
+   "evidence_sha256": "a26da86d6b869b6e8f59ef84f777eaacf8ddbb959a44d1035fe20d2512e12b02"
+  },
+  {
+   "id": "mixed",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/mixed.log",
+   "evidence_sha256": "1335751014a90e640bcf3e74ed3c52d9e3f27bb082039c3e7d016f2bdd767679"
+  }
+ ]
+}

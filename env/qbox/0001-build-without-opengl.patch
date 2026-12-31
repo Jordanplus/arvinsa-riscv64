@@ -1,0 +1,74 @@
+Build without OpenGL
+
+Written for this project on 2026-12-30, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+qemu.cmake demands OpenGL, and QEMU demands epoxy/egl.h for it, which the
+libepoxy of Homebrew on macOS does not have. Nothing in this project draws.
+The wrappers of the SDL display name functions of sdl2-gl.c, which is not
+built without OpenGL: leave out the callbacks, and give empty ones for the
+six that libqemu exports.
+
+diff --git a/libqemu/wrappers/console.c b/libqemu/wrappers/console.c
+index babdd5e2c..a8fa0cacb 100644
+--- a/libqemu/wrappers/console.c
++++ b/libqemu/wrappers/console.c
+@@ -108,10 +108,12 @@ DisplayGLCtxOps *
+ libqemu_display_gl_ctx_ops_new(LibQemuIsCompatibleDclFn is_compatible_dcl_fn)
+ {
+     DisplayGLCtxOps *ops = g_new0(DisplayGLCtxOps, 1);
++#ifdef CONFIG_OPENGL
+     ops->dpy_gl_ctx_is_compatible_dcl = is_compatible_dcl_fn;
+     ops->dpy_gl_ctx_create = sdl2_gl_create_context;
+     ops->dpy_gl_ctx_destroy = sdl2_gl_destroy_context;
+     ops->dpy_gl_ctx_make_current = sdl2_gl_make_context_current;
++#endif
+     return ops;
+ }
+ 
+@@ -129,15 +131,19 @@ DisplayChangeListenerOps *libqemu_dcl_ops_new(void)
+ {
+     DisplayChangeListenerOps *ops = g_new0(DisplayChangeListenerOps, 1);
+     // Trivial functions, no need to run on main thread
++#ifdef CONFIG_OPENGL
+     ops->dpy_gfx_check_format = console_gl_check_format;
++#endif
+     ops->dpy_mouse_set = sdl_mouse_warp;
+     ops->dpy_cursor_define = sdl_mouse_define;
++#ifdef CONFIG_OPENGL
+     ops->dpy_gl_scanout_disable = sdl2_gl_scanout_disable;
+     ops->dpy_gl_scanout_texture = sdl2_gl_scanout_texture;
+     ops->dpy_gl_update = sdl2_gl_scanout_flush;
+     ops->dpy_gfx_switch = sdl2_gl_switch;
+     ops->dpy_gfx_update = sdl2_gl_update;
+     ops->dpy_refresh = sdl2_gl_refresh;
++#endif
+     ops->dpy_poll_events = sdl2_poll_events;
+     return ops;
+ }
+@@ -198,3 +204,13 @@ void libqemu_sdl2_console_set_window_id(struct sdl2_console *sdl2_con,
+     qemu_console_set_window_id(con, (uintptr_t)info.info.cocoa.window);
+ #endif
+ }
++
++#ifndef CONFIG_OPENGL
++/* exports.py names them; sdl2-gl.c is not built */
++void sdl2_gl_update(DisplayChangeListener *dcl, int x, int y, int w, int h) { }
++void sdl2_gl_switch(DisplayChangeListener *dcl, DisplaySurface *new_surface) { }
++void sdl2_gl_refresh(DisplayChangeListener *dcl) { }
++QEMUGLContext sdl2_gl_create_context(DisplayGLCtx *dgc, QEMUGLParams *params) { return NULL; }
++void sdl2_gl_destroy_context(DisplayGLCtx *dgc, QEMUGLContext ctx) { }
++int sdl2_gl_make_context_current(DisplayGLCtx *dgc, QEMUGLContext ctx) { return -1; }
++#endif
+diff --git a/qemu.cmake b/qemu.cmake
+index 8fac6f2f7..8369d261a 100644
+--- a/qemu.cmake
++++ b/qemu.cmake
+@@ -36,7 +36,7 @@ set(QEMU_CONF_ARGS
+     --disable-virglrenderer
+     --disable-virclrenderer
+     --disable-virqnnrenderer
+-    --enable-opengl
++    --disable-opengl
+     --enable-slirp
+     --disable-vde
+     --disable-vte

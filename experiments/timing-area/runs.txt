@@ -1,0 +1,62 @@
+int_regfile_megaboom_128 int_regfile 400 18 NumRead 12 NumWrite 6 Depth 128
+int_regfile_megaboom_128 int_regfile 400 35 NumRead 12 NumWrite 6 Depth 128
+int_regfile_w4_128 int_regfile 350 35 NumRead 8 NumWrite 6 Depth 128
+int_regfile_w4_128 int_regfile 400 12 NumRead 8 NumWrite 6 Depth 128
+int_regfile_w4_128 int_regfile 400 18 NumRead 8 NumWrite 6 Depth 128
+int_regfile_w4_128 int_regfile 400 25 NumRead 8 NumWrite 6 Depth 128
+int_regfile_w4_128 int_regfile 400 35 NumRead 8 NumWrite 6 Depth 128
+int_regfile_w4_128 int_regfile 450 35 NumRead 8 NumWrite 6 Depth 128
+int_regfile_w4_224 int_regfile 450 12 NumRead 8 NumWrite 6 Depth 224
+int_regfile_w4_224 int_regfile 450 18 NumRead 8 NumWrite 6 Depth 224
+int_regfile_w6_128 int_regfile 400 18 NumRead 12 NumWrite 9 Depth 128
+int_regfile_w6_128 int_regfile 400 25 NumRead 12 NumWrite 9 Depth 128
+int_regfile_w6_224 int_regfile 450 12 NumRead 12 NumWrite 9 Depth 224
+int_regfile_w8_128 int_regfile 400 18 NumRead 16 NumWrite 12 Depth 128
+int_regfile_w8_128 int_regfile 400 25 NumRead 16 NumWrite 12 Depth 128
+int_regfile_w8_224 int_regfile 450 12 NumRead 16 NumWrite 12 Depth 224
+issue_queue_flat_w4_24 issue_queue 500 50 Width 4 NumExt 2 Entries 24
+issue_queue_flat_w4_48 issue_queue 550 50 Width 4 NumExt 2 Entries 48
+issue_queue_flat_w4split_24 issue_queue 500 50 Width 2 NumExt 4 Entries 24
+issue_queue_flat_w4split_32 issue_queue 500 50 Width 2 NumExt 4 Entries 32
+issue_queue_flat_w6_24 issue_queue 500 50 Width 6 NumExt 3 Entries 24
+issue_queue_flat_w6_48 issue_queue 550 50 Width 6 NumExt 3 Entries 48
+issue_queue_flat_w6split_24 issue_queue 500 50 Width 2 NumExt 7 Entries 24
+issue_queue_flat_w6split_32 issue_queue 500 50 Width 2 NumExt 7 Entries 32
+issue_queue_flat_w8_24 issue_queue 500 50 Width 8 NumExt 4 Entries 24
+issue_queue_flat_w8_48 issue_queue 550 50 Width 8 NumExt 4 Entries 48
+issue_queue_flat_w8half_48 issue_queue 550 50 Width 4 NumExt 8 Entries 48
+issue_queue_flat_w8split_24 issue_queue 500 50 Width 2 NumExt 10 Entries 24
+issue_queue_flat_w8split_32 issue_queue 500 50 Width 2 NumExt 10 Entries 32
+issue_queue_sync_w4_48 issue_queue_sync 550 50 Width 4 NumExt 2 Entries 48
+issue_queue_w4_24 issue_queue 500 50 Width 4 NumExt 2 Entries 24
+issue_queue_w4_48 issue_queue 500 50 Width 4 NumExt 2 Entries 48
+issue_queue_w4_48 issue_queue 550 50 Width 4 NumExt 2 Entries 48
+issue_queue_w4_48 issue_queue 600 50 Width 4 NumExt 2 Entries 48
+issue_queue_w4_96 issue_queue 650 18 Width 4 NumExt 2 Entries 96
+issue_queue_w4_96 issue_queue 650 35 Width 4 NumExt 2 Entries 96
+issue_queue_w4split_24 issue_queue 500 50 Width 2 NumExt 4 Entries 24
+issue_queue_w4split_32 issue_queue 500 50 Width 2 NumExt 4 Entries 32
+issue_queue_w6_24 issue_queue 500 50 Width 6 NumExt 3 Entries 24
+issue_queue_w6_48 issue_queue 550 50 Width 6 NumExt 3 Entries 48
+issue_queue_w6_96 issue_queue 650 18 Width 6 NumExt 3 Entries 96
+issue_queue_w6_96 issue_queue 650 25 Width 6 NumExt 3 Entries 96
+issue_queue_w6_96 issue_queue 650 35 Width 6 NumExt 3 Entries 96
+issue_queue_w6split_24 issue_queue 500 50 Width 2 NumExt 7 Entries 24
+issue_queue_w6split_32 issue_queue 500 50 Width 2 NumExt 7 Entries 32
+issue_queue_w8_24 issue_queue 500 50 Width 8 NumExt 4 Entries 24
+issue_queue_w8_48 issue_queue 550 50 Width 8 NumExt 4 Entries 48
+issue_queue_w8_96 issue_queue 650 18 Width 8 NumExt 4 Entries 96
+issue_queue_w8_96 issue_queue 650 25 Width 8 NumExt 4 Entries 96
+issue_queue_w8half_48 issue_queue 550 50 Width 4 NumExt 8 Entries 48
+issue_queue_w8split_24 issue_queue 500 50 Width 2 NumExt 10 Entries 24
+issue_queue_w8split_32 issue_queue 500 50 Width 2 NumExt 10 Entries 32
+load_store_queue_sync_w4_32 load_store_queue_sync 500 50 NumLoad 2 NumStore 2 LqEntries 32 SqEntries 32
+load_store_queue_w4_32 load_store_queue 450 50 NumLoad 2 NumStore 2 LqEntries 32 SqEntries 32
+load_store_queue_w4_32 load_store_queue 500 50 NumLoad 2 NumStore 2 LqEntries 32 SqEntries 32
+load_store_queue_w4_32 load_store_queue 550 50 NumLoad 2 NumStore 2 LqEntries 32 SqEntries 32
+load_store_queue_w4_64 load_store_queue 550 50 NumLoad 2 NumStore 2 LqEntries 64 SqEntries 64
+load_store_queue_w4s1_32 load_store_queue 500 50 NumLoad 2 NumStore 1 LqEntries 32 SqEntries 32
+load_store_queue_w6_32 load_store_queue 500 50 NumLoad 3 NumStore 2 LqEntries 32 SqEntries 32
+load_store_queue_w6_64 load_store_queue 550 50 NumLoad 3 NumStore 2 LqEntries 64 SqEntries 64
+load_store_queue_w8_32 load_store_queue 500 50 NumLoad 4 NumStore 3 LqEntries 32 SqEntries 32
+load_store_queue_w8_64 load_store_queue 550 50 NumLoad 4 NumStore 3 LqEntries 64 SqEntries 64

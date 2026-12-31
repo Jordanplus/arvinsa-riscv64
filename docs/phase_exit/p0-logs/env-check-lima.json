@@ -1,0 +1,74 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "env-check",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-25T10:04:04+00:00",
+ "platform": "lima",
+ "machine": "aarch64",
+ "repo_commit": null,
+ "repo_dirty": null,
+ "items": [
+  {
+   "id": "python",
+   "status": "PASS",
+   "expected": "PYTHON_MIN=3.14",
+   "detected": "3.14.4",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/lima/evidence/env-check/python.log",
+   "evidence_sha256": "63990b3ee50c49ab28d70e29c0f967f0c71330e39243ffeb4d3a8d5878c8a978"
+  },
+  {
+   "id": "make",
+   "status": "PASS",
+   "expected": "MAKE_MIN=3.81",
+   "detected": "4.4.1",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/lima/evidence/env-check/make.log",
+   "evidence_sha256": "25c707f4bda1859b5e5c7ea772b3cb5cbae6e56f7a6e9cedc0f2eaba50fea3e4"
+  },
+  {
+   "id": "lima-image",
+   "status": "PASS",
+   "expected": "LIMA_IMAGE=20261212",
+   "detected": "20261212",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/lima/evidence/env-check/lima-image.log",
+   "evidence_sha256": "f1977ab22c3afd46545af6fd85dd750787f1a6e1621b599683704a19ee7f9607"
+  },
+  {
+   "id": "lima-packages",
+   "status": "PASS",
+   "expected": "LIMA_APT_SNAPSHOT=20261220T000000Z",
+   "detected": "20261220T000000Z",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/lima/evidence/env-check/lima-packages.log",
+   "evidence_sha256": "f206de3d5548313b7aefe3982896f068c63efc1d420b34e5259309a1e934d9fb"
+  },
+  {
+   "id": "riscv64-linux-gnu-gcc",
+   "status": "PASS",
+   "expected": "RISCV_LINUX_GCC_VERSION=15.2.0-16ubuntu1",
+   "detected": "15.2.0-16ubuntu1",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/lima/evidence/env-check/riscv64-linux-gnu-gcc.log",
+   "evidence_sha256": "96a650ac9aaabdf09b140dfa2ee196ab5074307c27dd7f6b0aad602cbf4e33e0"
+  },
+  {
+   "id": "dtc-lima",
+   "status": "PASS",
+   "expected": "DTC_LIMA_MIN=1.7.2",
+   "detected": "1.7.2",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/lima/evidence/env-check/dtc-lima.log",
+   "evidence_sha256": "09cb5810e23f0837e17f6c7b727a50324e4a8ea537ef51e3d5145e168460eb5f"
+  }
+ ]
+}

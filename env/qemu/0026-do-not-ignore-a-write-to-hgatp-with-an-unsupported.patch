@@ -1,0 +1,23 @@
+target/riscv: do not ignore a write to hgatp with an unsupported MODE
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+hypervisor extension: "A write to hgatp with an unsupported MODE value is
+not ignored as it is for satp.  Instead, the fields of hgatp are WARL in
+the normal way".  Keep the old MODE and write VMID and PPN.
+
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index b77a696..a8309db 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -5347,6 +5347,10 @@ static RISCVException read_hgatp(CPURISCVState *env, int csrno,
+ static RISCVException write_hgatp(CPURISCVState *env, int csrno,
+                                   target_ulong val, uintptr_t ra)
+ {
++    if (riscv_cpu_mxl(env) != MXL_RV32 &&
++        !validate_vm(env, get_field(val, SATP64_MODE))) {
++        val = set_field(val, SATP64_MODE, get_field(env->hgatp, SATP64_MODE));
++    }
+     env->hgatp = legalize_xatp(env, env->hgatp, val);
+ 
+     /* Clear HGATP zero fields.  */

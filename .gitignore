@@ -1,0 +1,10 @@
+# 建置產物與本機工具
+build/
+.tools/
+
+# checker 產物
+flow/status/
+
+# 系統
+.DS_Store
+__pycache__/

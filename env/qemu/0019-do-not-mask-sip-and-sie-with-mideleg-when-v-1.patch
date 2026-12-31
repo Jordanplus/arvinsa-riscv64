@@ -1,0 +1,76 @@
+target/riscv: do not mask sip and sie with mideleg when V=1
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+With V=1 sip and sie are vsip and vsie, which depend on hideleg and
+hvien.  Masking them with mideleg made SSIP, STIP, SEIP and their
+enables read as zero in VS-mode when M-mode does not delegate the
+HS-level interrupts of the same number.
+
+A write of the reserved bits 2, 6 and 10 of sie, or bit 2 of sip,
+reached the enables and pending bits of VSSI, VSTI and VSEI: the bits
+are moved up by one place, but the ones already there were kept.
+
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index 55c2a90..586407d 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -4291,13 +4291,13 @@ static RISCVException rmw_vsie64(CPURISCVState *env, int csrno,
+     uint64_t wr_mask_mie;
+     RISCVException ret;
+ 
+-    /* Bring VS-level bits to correct position */
++    /* Bring VS-level bits to correct position, over bits that are reserved */
+     vsbits = new_val & (VS_MODE_INTERRUPTS >> 1);
+-    new_val &= ~(VS_MODE_INTERRUPTS >> 1);
++    new_val &= ~(VS_MODE_INTERRUPTS | VS_MODE_INTERRUPTS >> 1);
+     new_val |= vsbits << 1;
+ 
+     vsbits = wr_mask & (VS_MODE_INTERRUPTS >> 1);
+-    wr_mask &= ~(VS_MODE_INTERRUPTS >> 1);
++    wr_mask &= ~(VS_MODE_INTERRUPTS | VS_MODE_INTERRUPTS >> 1);
+     wr_mask |= vsbits << 1;
+ 
+     wr_mask_mie = wr_mask & alias_mask;
+@@ -4375,9 +4375,6 @@ static RISCVException rmw_sie64(CPURISCVState *env, int csrno,
+             return RISCV_EXCP_VIRT_INSTRUCTION_FAULT;
+         }
+         ret = rmw_vsie64(env, CSR_VSIE, ret_val, new_val, wr_mask);
+-        if (ret_val) {
+-            *ret_val &= alias_mask;
+-        }
+     } else {
+         ret = rmw_mie64(env, csrno, ret_val, new_val, wr_mask & alias_mask);
+         if (ret_val) {
+@@ -4547,12 +4544,12 @@ static RISCVException rmw_vsip64(CPURISCVState *env, int csrno,
+     /* Add virtualized bits into vsip mask. */
+     mask |= env->hvien & ~env->hideleg;
+ 
+-    /* Bring VS-level bits to correct position */
++    /* Bring VS-level bits to correct position, over bits that are reserved */
+     vsbits = new_val & (VS_MODE_INTERRUPTS >> 1);
+-    new_val &= ~(VS_MODE_INTERRUPTS >> 1);
++    new_val &= ~(VS_MODE_INTERRUPTS | VS_MODE_INTERRUPTS >> 1);
+     new_val |= vsbits << 1;
+     vsbits = wr_mask & (VS_MODE_INTERRUPTS >> 1);
+-    wr_mask &= ~(VS_MODE_INTERRUPTS >> 1);
++    wr_mask &= ~(VS_MODE_INTERRUPTS | VS_MODE_INTERRUPTS >> 1);
+     wr_mask |= vsbits << 1;
+ 
+     ret = rmw_hvip64(env, csrno, &rval, new_val,
+@@ -4614,11 +4611,10 @@ static RISCVException rmw_sip64(CPURISCVState *env, int csrno,
+         ret = rmw_vsip64(env, CSR_VSIP, ret_val, new_val, wr_mask);
+     } else {
+         ret = rmw_mvip64(env, csrno, ret_val, new_val, wr_mask & mask);
+-    }
+-
+-    if (ret_val) {
+-        *ret_val &= (env->mideleg | env->mvien) &
+-            (S_MODE_INTERRUPTS | std_mask | LOCAL_INTERRUPTS);
++        if (ret_val) {
++            *ret_val &= (env->mideleg | env->mvien) &
++                (S_MODE_INTERRUPTS | std_mask | LOCAL_INTERRUPTS);
++        }
+     }
+ 
+     return ret;

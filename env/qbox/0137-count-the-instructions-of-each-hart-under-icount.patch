@@ -1,0 +1,100 @@
+target/riscv: count the instructions of each hart under -icount
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+minstret, instret and the instructions event of mhpmcounter were read from
+icount_get_raw(), the number of instructions of all harts together.  With
+two or more harts a hart saw the instructions of the others in its own
+counters.  Also reported upstream, not repaired there on 2026-12-25:
+https://gitlab.com/qemu-project/qemu/-/issues/4909
+
+Keep a number for each CPU next to the global one, which stays the clock.
+
+machine.adoc, norm:minstret_op: "The minstret CSR counts the number of
+instructions the hart has retired."
+
+Not done: savevm and migration do not keep the new number, so a counter
+jumps when a snapshot is loaded; the icount trigger (Sdtrig) still uses the
+global number.
+
+Ported on 2026-12-30 from env/qemu/0037-count-the-instructions-of-each-hart-under-icount.patch to the QEMU 11.0.50 of qbox; only paths and context differ.
+
+diff --git a/accel/tcg/icount-common.c b/accel/tcg/icount-common.c
+index b1b6c00..8e16d5f 100644
+--- a/accel/tcg/icount-common.c
++++ b/accel/tcg/icount-common.c
+@@ -85,6 +85,7 @@ static void icount_update_locked(CPUState *cpu)
+ {
+     int64_t executed = icount_get_executed(cpu);
+     cpu->icount_budget -= executed;
++    cpu->icount_executed += executed;
+ 
+     qatomic_set(&timers_state.qemu_icount,
+                 timers_state.qemu_icount + executed);
+@@ -120,6 +121,14 @@ static int64_t icount_get_raw_locked(void)
+     return qatomic_read(&timers_state.qemu_icount);
+ }
+ 
++int64_t icount_get_cpu(CPUState *cpu)
++{
++    if (cpu == current_cpu) {
++        icount_get_raw();
++    }
++    return cpu->icount_executed;
++}
++
+ static int64_t icount_get_locked(void)
+ {
+     int64_t icount = icount_get_raw_locked();
+diff --git a/include/exec/icount.h b/include/exec/icount.h
+index 7a26b40..7dda07b 100644
+--- a/include/exec/icount.h
++++ b/include/exec/icount.h
+@@ -46,6 +46,9 @@ void icount_update(CPUState *cpu);
+ /* get raw icount value */
+ int64_t icount_get_raw(void);
+ 
++/* instructions executed by one vCPU */
++int64_t icount_get_cpu(CPUState *cpu);
++
+ /* return the virtual CPU time in ns, based on the instruction counter. */
+ int64_t icount_get(void);
+ /*
+diff --git a/include/hw/core/cpu.h b/include/hw/core/cpu.h
+index 29ad61e..9038b69 100644
+--- a/include/hw/core/cpu.h
++++ b/include/hw/core/cpu.h
+@@ -533,6 +533,7 @@ struct CPUState {
+     uint32_t interrupt_request;
+     unsigned singlestep_flags;
+     int64_t icount_budget;
++    int64_t icount_executed;
+     int64_t icount_extra;
+     uint64_t random_seed;
+     sigjmp_buf jmp_env;
+diff --git a/target/riscv/csr.c b/target/riscv/csr.c
+index dc51e9a..b06c7d4 100644
+--- a/target/riscv/csr.c
++++ b/target/riscv/csr.c
+@@ -1299,7 +1299,7 @@ static uint64_t riscv_pmu_ctr_get_fixed_counters_val(CPURISCVState *env,
+ 
+     if (!cfg_val) {
+         if (icount_enabled()) {
+-                curr_val = inst ? icount_get_raw() : icount_get();
++                curr_val = inst ? icount_get_cpu(env_cpu(env)) : icount_get();
+         } else {
+             curr_val = cpu_get_host_ticks();
+         }
+diff --git a/target/riscv/pmu.c b/target/riscv/pmu.c
+index 02f549c..3fc8e56 100644
+--- a/target/riscv/pmu.c
++++ b/target/riscv/pmu.c
+@@ -123,7 +123,7 @@ static void riscv_pmu_icount_update_priv(CPURISCVState *env,
+     uint64_t delta;
+ 
+     if (icount_enabled()) {
+-        current_icount = icount_get_raw();
++        current_icount = icount_get_cpu(env_cpu(env));
+     } else {
+         current_icount = cpu_get_host_ticks();
+     }

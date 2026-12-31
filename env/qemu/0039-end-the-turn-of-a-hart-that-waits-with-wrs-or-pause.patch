@@ -1,0 +1,104 @@
+target/riscv: end the turn of a hart that waits with WRS or PAUSE
+
+Written for this project on 2026-12-26, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+When one thread runs all harts in turn, as -icount does, a hart keeps its turn
+until its budget of instructions is used up.  WRS.NTO, WRS.STO and PAUSE only
+ended the translation block, so a hart that waited for another one ran its loop
+for the rest of the turn, while the other could not answer.  Linux waits like
+this for the answer to an IPI: an mprotect() with 8 harts took 129,000
+instructions of the kernel, 121,000 of them in such loops.
+
+Give the turn to the next hart with EXCP_YIELD, as target/arm does for YIELD.
+The specification lets the stall of WRS end for any reason, and PAUSE is a hint.
+With MTTCG nothing changes, nor while a trigger counts or steps instructions.
+
+diff --git a/target/riscv/helper.h b/target/riscv/helper.h
+index 11d8630..38215c3 100644
+--- a/target/riscv/helper.h
++++ b/target/riscv/helper.h
+@@ -137,6 +137,7 @@ DEF_HELPER_1(mnret, tl, env)
+ DEF_HELPER_1(ctr_clear, void, env)
+ DEF_HELPER_1(wfi, void, env)
+ DEF_HELPER_1(wrs_nto, void, env)
++DEF_HELPER_1(yield, noreturn, env)
+ DEF_HELPER_1(tlb_flush, void, env)
+ DEF_HELPER_1(tlb_flush_all, void, env)
+ DEF_HELPER_4(ctr_add_entry, void, env, tl, tl, tl)
+diff --git a/target/riscv/tcg/insn_trans/trans_rvi.c.inc b/target/riscv/tcg/insn_trans/trans_rvi.c.inc
+index 4784ea1..92d57b3 100644
+--- a/target/riscv/tcg/insn_trans/trans_rvi.c.inc
++++ b/target/riscv/tcg/insn_trans/trans_rvi.c.inc
+@@ -959,9 +959,7 @@ static bool trans_pause(DisasContext *ctx, arg_pause *a)
+      * PAUSE is a no-op in QEMU,
+      * end the TB and return to main loop
+      */
+-    gen_update_pc(ctx, ctx->cur_insn_len);
+-    exit_tb(ctx);
+-    ctx->base.is_jmp = DISAS_NORETURN;
++    gen_yield(ctx);
+ 
+     return true;
+ }
+diff --git a/target/riscv/tcg/insn_trans/trans_rvzawrs.c.inc b/target/riscv/tcg/insn_trans/trans_rvzawrs.c.inc
+index ecebec0..3fca6ef 100644
+--- a/target/riscv/tcg/insn_trans/trans_rvzawrs.c.inc
++++ b/target/riscv/tcg/insn_trans/trans_rvzawrs.c.inc
+@@ -33,9 +33,7 @@ static bool trans_wrs_sto(DisasContext *ctx, arg_wrs_sto *a)
+     /* Clear the load reservation  (if any).  */
+     tcg_gen_movi_tl(load_res, -1);
+ 
+-    gen_update_pc(ctx, ctx->cur_insn_len);
+-    tcg_gen_exit_tb(NULL, 0);
+-    ctx->base.is_jmp = DISAS_NORETURN;
++    gen_yield(ctx);
+ 
+     return true;
+ }
+diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
+index ffd212d..9e1fe66 100644
+--- a/target/riscv/tcg/op_helper.c
++++ b/target/riscv/tcg/op_helper.c
+@@ -750,6 +750,18 @@ void HELPER(wfi)(CPURISCVState *env)
+     }
+ }
+ 
++/*
++ * The hart waits for another one. When one thread runs all harts, nothing can
++ * change before the others have had their turn, so this one ends here.
++ */
++G_NORETURN void HELPER(yield)(CPURISCVState *env)
++{
++    CPUState *cs = env_cpu(env);
++
++    cs->exception_index = EXCP_YIELD;
++    cpu_loop_exit(cs);
++}
++
+ void HELPER(wrs_nto)(CPURISCVState *env)
+ {
+     if (env->virt_enabled && (env->priv == PRV_S || env->priv == PRV_U) &&
+diff --git a/target/riscv/tcg/translate.c b/target/riscv/tcg/translate.c
+index 2076076..bd2e8a5 100644
+--- a/target/riscv/tcg/translate.c
++++ b/target/riscv/tcg/translate.c
+@@ -1217,6 +1217,19 @@ static uint32_t opcode_at(DisasContextBase *dcbase, target_ulong pc)
+ 
+ #define SS_MMU_INDEX(ctx) (ctx->mem_idx | MMU_IDX_SS_WRITE)
+ 
++/* End the TB of an instruction that waits; without MTTCG also the hart's turn */
++static void gen_yield(DisasContext *ctx)
++{
++    gen_update_pc(ctx, ctx->cur_insn_len);
++    if (tb_cflags(ctx->base.tb) & CF_PARALLEL || ctx->itrigger ||
++        ctx->sdext_step) {
++        exit_tb(ctx);
++    } else {
++        gen_helper_yield(tcg_env);
++    }
++    ctx->base.is_jmp = DISAS_NORETURN;
++}
++
+ /* Include insn module translation function */
+ #include "insn_trans/trans_rvi.c.inc"
+ #include "insn_trans/trans_rvm.c.inc"

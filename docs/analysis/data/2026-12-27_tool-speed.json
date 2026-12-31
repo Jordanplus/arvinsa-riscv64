@@ -1,0 +1,491 @@
+{
+ "what": "P1-10: speed of the simulators on this computer (Apple M5, 10 cores), 2026-12-27; one run at a time, except fix-ocaml-gc, whose times are those of the five replays of P1-5: they ran together, and for a part of the time one to four other runs beside them",
+ "summary": {
+  "bare metal, MIPS": {
+   "spike, 1 hart": 1029.6205279501091,
+   "spike, 8 harts": 1024.113139782126,
+   "qemu icount, 1 hart": 3969.834776845735,
+   "qemu icount, 8 harts": 3968.357523249581,
+   "qemu mttcg, 1 hart": 4598.284867635125,
+   "qemu mttcg, 8 harts": 23773.94699160129
+  },
+  "replay of cancel-async-tasks, s wall": {
+   "icount plugin": 259.3641393184662,
+   "icount": 152.23268401622772,
+   "mttcg": 151.6229693889618
+  },
+  "replay, s CPU": {
+   "icount plugin": 259.6652435,
+   "icount": 152.78259450000002,
+   "mttcg": 199.0779575
+  },
+  "replay with plugin, MIPS": 260.5866879307164,
+  "replay without plugin, MIPS, if it runs as many instructions": 443.97063922091377,
+  "plugin makes it slower, times": 1.7037349173375833,
+  "fix-ocaml-gc with plugin, five and more at once, MIPS each": 199.94985031588786
+ },
+ "bare metal": [
+  {
+   "who": "spike",
+   "harts": 1,
+   "rounds": 30000,
+   "short": {
+    "insns": 1706122,
+    "result": "5242f76dd5f604bb",
+    "wall": 0.007827997207641602,
+    "cpu": 0.0062109999999999995
+   },
+   "long": {
+    "insns": 5128210615,
+    "result": "22a5150e7c64b84f",
+    "wall": 4.9967780113220215,
+    "cpu": 4.993415
+   },
+   "mips": 1027.5718294423598
+  },
+  {
+   "who": "spike",
+   "harts": 1,
+   "rounds": 30000,
+   "short": {
+    "insns": 1706122,
+    "result": "5242f76dd5f604bb",
+    "wall": 0.007608175277709961,
+    "cpu": 0.006128000000000737
+   },
+   "long": {
+    "insns": 5128210615,
+    "result": "22a5150e7c64b84f",
+    "wall": 4.970362186431885,
+    "cpu": 4.966986
+   },
+   "mips": 1032.995889273936
+  },
+  {
+   "who": "spike",
+   "harts": 1,
+   "rounds": 30000,
+   "short": {
+    "insns": 1706122,
+    "result": "5242f76dd5f604bb",
+    "wall": 0.0076558589935302734,
+    "cpu": 0.006131999999998826
+   },
+   "long": {
+    "insns": 5128210615,
+    "result": "22a5150e7c64b84f",
+    "wall": 4.993102788925171,
+    "cpu": 4.989324000000001
+   },
+   "mips": 1028.2938651340319
+  },
+  {
+   "who": "spike",
+   "harts": 8,
+   "rounds": 4000,
+   "short": {
+    "insns": 13656194,
+    "result": "56cb6c041c62af2b",
+    "wall": 0.02409815788269043,
+    "cpu": 0.022703000000000112
+   },
+   "long": {
+    "insns": 5469872730,
+    "result": "128fb8c17025cfed",
+    "wall": 5.353361129760742,
+    "cpu": 5.349256999999999
+   },
+   "mips": 1023.8219740312813
+  },
+  {
+   "who": "spike",
+   "harts": 8,
+   "rounds": 4000,
+   "short": {
+    "insns": 13656194,
+    "result": "56cb6c041c62af2b",
+    "wall": 0.024641990661621094,
+    "cpu": 0.023147000000002416
+   },
+   "long": {
+    "insns": 5469872730,
+    "result": "128fb8c17025cfed",
+    "wall": 5.362359046936035,
+    "cpu": 5.3583479999999994
+   },
+   "mips": 1022.2004048690238
+  },
+  {
+   "who": "spike",
+   "harts": 8,
+   "rounds": 4000,
+   "short": {
+    "insns": 13656194,
+    "result": "56cb6c041c62af2b",
+    "wall": 0.02450394630432129,
+    "cpu": 0.022897000000000445
+   },
+   "long": {
+    "insns": 5469872730,
+    "result": "128fb8c17025cfed",
+    "wall": 5.340811014175415,
+    "cpu": 5.336593000000001
+   },
+   "mips": 1026.3170404460727
+  },
+  {
+   "who": "qemu icount",
+   "harts": 1,
+   "rounds": 100000,
+   "short": {
+    "insns": 1706122,
+    "result": "5242f76dd5f604bb",
+    "wall": 0.010768890380859375,
+    "cpu": 0.009354999999999863
+   },
+   "long": {
+    "insns": 17093541584,
+    "result": "38f0d04fcdb564d0",
+    "wall": 4.3155739307403564,
+    "cpu": 4.312247999999995
+   },
+   "mips": 3970.4087181083237
+  },
+  {
+   "who": "qemu icount",
+   "harts": 1,
+   "rounds": 100000,
+   "short": {
+    "insns": 1706122,
+    "result": "5242f76dd5f604bb",
+    "wall": 0.010383129119873047,
+    "cpu": 0.009069999999997025
+   },
+   "long": {
+    "insns": 17093541584,
+    "result": "38f0d04fcdb564d0",
+    "wall": 4.314198970794678,
+    "cpu": 4.310605
+   },
+   "mips": 3971.321285752044
+  },
+  {
+   "who": "qemu icount",
+   "harts": 1,
+   "rounds": 100000,
+   "short": {
+    "insns": 1706122,
+    "result": "5242f76dd5f604bb",
+    "wall": 0.010490894317626953,
+    "cpu": 0.009067000000003017
+   },
+   "long": {
+    "insns": 17093541584,
+    "result": "38f0d04fcdb564d0",
+    "wall": 4.3181540966033936,
+    "cpu": 4.314957000000004
+   },
+   "mips": 3967.774326676838
+  },
+  {
+   "who": "qemu icount",
+   "harts": 8,
+   "rounds": 50000,
+   "short": {
+    "insns": 13656194,
+    "result": "56cb6c041c62af2b",
+    "wall": 0.016614198684692383,
+    "cpu": 0.015083000000003288
+   },
+   "long": {
+    "insns": 68375476110,
+    "result": "f6b6065c16b2c794",
+    "wall": 17.23491597175598,
+    "cpu": 17.229221000000006
+   },
+   "mips": 3970.2997901288413
+  },
+  {
+   "who": "qemu icount",
+   "harts": 8,
+   "rounds": 50000,
+   "short": {
+    "insns": 13656194,
+    "result": "56cb6c041c62af2b",
+    "wall": 0.01638484001159668,
+    "cpu": 0.014906000000002972
+   },
+   "long": {
+    "insns": 68375476110,
+    "result": "f6b6065c16b2c794",
+    "wall": 17.231969833374023,
+    "cpu": 17.226523000000004
+   },
+   "mips": 3970.9263404268463
+  },
+  {
+   "who": "qemu icount",
+   "harts": 8,
+   "rounds": 50000,
+   "short": {
+    "insns": 13656194,
+    "result": "56cb6c041c62af2b",
+    "wall": 0.01611495018005371,
+    "cpu": 0.014795999999989817
+   },
+   "long": {
+    "insns": 68375476110,
+    "result": "f6b6065c16b2c794",
+    "wall": 17.262449026107788,
+    "cpu": 17.25704600000001
+   },
+   "mips": 3963.846439193055
+  },
+  {
+   "who": "qemu mttcg",
+   "harts": 1,
+   "rounds": 100000,
+   "short": {
+    "insns": 1706122,
+    "result": "5242f76dd5f604bb",
+    "wall": 0.010718345642089844,
+    "cpu": 0.009253999999997875
+   },
+   "long": {
+    "insns": 17093541584,
+    "result": "38f0d04fcdb564d0",
+    "wall": 3.724726676940918,
+    "cpu": 3.721408999999994
+   },
+   "mips": 4601.991685899855
+  },
+  {
+   "who": "qemu mttcg",
+   "harts": 1,
+   "rounds": 100000,
+   "short": {
+    "insns": 1706122,
+    "result": "5242f76dd5f604bb",
+    "wall": 0.010545015335083008,
+    "cpu": 0.009069999999999356
+   },
+   "long": {
+    "insns": 17093541584,
+    "result": "38f0d04fcdb564d0",
+    "wall": 3.7189571857452393,
+    "cpu": 3.7157470000000017
+   },
+   "mips": 4608.936298499316
+  },
+  {
+   "who": "qemu mttcg",
+   "harts": 1,
+   "rounds": 100000,
+   "short": {
+    "insns": 1706122,
+    "result": "5242f76dd5f604bb",
+    "wall": 0.010385990142822266,
+    "cpu": 0.00913800000001369
+   },
+   "long": {
+    "insns": 17093541584,
+    "result": "38f0d04fcdb564d0",
+    "wall": 3.7390310764312744,
+    "cpu": 3.7358749999999983
+   },
+   "mips": 4583.926618506204
+  },
+  {
+   "who": "qemu mttcg",
+   "harts": 8,
+   "rounds": 50000,
+   "short": {
+    "insns": 13656194,
+    "result": "56cb6c041c62af2b",
+    "wall": 0.014132976531982422,
+    "cpu": 0.01988399999999707
+   },
+   "long": {
+    "insns": 68375476110,
+    "result": "f6b6065c16b2c794",
+    "wall": 2.8805460929870605,
+    "cpu": 22.723749
+   },
+   "mips": 23849.25589530645
+  },
+  {
+   "who": "qemu mttcg",
+   "harts": 8,
+   "rounds": 50000,
+   "short": {
+    "insns": 13656194,
+    "result": "56cb6c041c62af2b",
+    "wall": 0.01699376106262207,
+    "cpu": 0.025313999999992176
+   },
+   "long": {
+    "insns": 68375476110,
+    "result": "f6b6065c16b2c794",
+    "wall": 2.920471668243408,
+    "cpu": 22.89729100000002
+   },
+   "mips": 23544.80457623934
+  },
+  {
+   "who": "qemu mttcg",
+   "harts": 8,
+   "rounds": 50000,
+   "short": {
+    "insns": 13656194,
+    "result": "56cb6c041c62af2b",
+    "wall": 0.014755964279174805,
+    "cpu": 0.02157199999998105
+   },
+   "long": {
+    "insns": 68375476110,
+    "result": "f6b6065c16b2c794",
+    "wall": 2.871762275695801,
+    "cpu": 22.66134899999999
+   },
+   "mips": 23927.780503258073
+  }
+ ],
+ "replays": [
+  {
+   "how": "icount",
+   "k": "1",
+   "valid": true,
+   "wall": 150.71076798439026,
+   "cpu": 151.251982
+  },
+  {
+   "how": "icount",
+   "k": "2",
+   "valid": true,
+   "wall": 153.75460004806519,
+   "cpu": 154.313207
+  },
+  {
+   "how": "icount plugin",
+   "k": "1",
+   "valid": true,
+   "wall": 257.1118757724762,
+   "cpu": 257.411351,
+   "executed": 67254241242
+  },
+  {
+   "how": "icount plugin",
+   "k": "2",
+   "valid": true,
+   "wall": 261.6164028644562,
+   "cpu": 261.919136,
+   "executed": 67919442824
+  },
+  {
+   "how": "mttcg",
+   "k": "1",
+   "valid": true,
+   "wall": 151.75990295410156,
+   "cpu": 203.44020400000002
+  },
+  {
+   "how": "mttcg",
+   "k": "2",
+   "valid": true,
+   "wall": 151.48603582382202,
+   "cpu": 194.71571099999997
+  }
+ ],
+ "fix-ocaml-gc: [executed, s]": [
+  [
+   2732078503532,
+   13661
+  ],
+  [
+   2730748644408,
+   13597
+  ],
+  [
+   2729285779443,
+   13475
+  ],
+  [
+   2726950891823,
+   13802
+  ],
+  [
+   2723396816893,
+   13699
+  ]
+ ],
+ "guide": "重播開著計數 plugin 時每秒約 2–2.6 億道指令；裸機程式不掛 plugin 時是 40 億道，兩者條件不同，不能只看成負載的差別。",
+ "table": [
+  [
+   "裸機混合運算",
+   "Spike，1 個 hart",
+   "每秒 10.3 億道",
+   "3 次"
+  ],
+  [
+   "",
+   "Spike，8 個 hart 合計",
+   "每秒 10.2 億道",
+   "3 次"
+  ],
+  [
+   "",
+   "QEMU icount，1 個 hart",
+   "每秒 39.7 億道",
+   "3 次"
+  ],
+  [
+   "",
+   "QEMU icount，8 個 hart 合計",
+   "每秒 39.7 億道",
+   "3 次"
+  ],
+  [
+   "",
+   "QEMU MTTCG，1 個 hart",
+   "每秒 46.0 億道",
+   "3 次"
+  ],
+  [
+   "",
+   "QEMU MTTCG，8 個 hart 合計",
+   "每秒 237.7 億道",
+   "3 次"
+  ],
+  [
+   "重播 <code>cancel-async-tasks</code>",
+   "QEMU icount 加計數 plugin",
+   "每秒 2.6 億道（全程 259 秒）",
+   "2 次"
+  ],
+  [
+   "",
+   "QEMU icount，沒有 plugin",
+   "約每秒 4.4 億道（全程 152 秒）",
+   "2 次"
+  ],
+  [
+   "",
+   "QEMU MTTCG，沒有 plugin",
+   "全程 152 秒；沒有指令數",
+   "2 次"
+  ],
+  [
+   "重播 <code>fix-ocaml-gc</code>",
+   "QEMU icount 加計數 plugin，5 個同時跑，部分時間另有 1–4 個別的執行",
+   "每個每秒 2.0 億道（全程約 3 小時 47 分）",
+   "5 次"
+  ]
+ ],
+ "note": "<ul><li>Apple M5。除了最後一列，一次只跑一個。裸機的速度＝（長的一次 − 短的一次）的指令數 ÷ 時間差，扣掉了啟動；重播的速度＝全部指令數 ÷ 全程時間，包含開機與關機。</li><li><b><code>cancel-async-tasks</code> 的指令有 73% 是 Ubuntu 開機</b>，所以那幾列主要反映開機；<code>fix-ocaml-gc</code> 的開機不到 2%。</li><li>計數 plugin 讓全程時間變成 1.7 倍，只在 <code>cancel-async-tasks</code> 量過，各 2 次。沒有 plugin 那一列的指令數沒有量，假設和有 plugin 時相同。</li><li>MTTCG 在 <code>cancel-async-tasks</code> 的全程時間和 icount 相同（各 2 次）。錄音帶裡約 41 秒的 LLM 等待在 MTTCG 要真的等，icount 會跳過；其餘原因沒有查，其他題目沒有試。</li><li>裸機程式只有一支，很小、沒有作業系統、沒有向量指令，是有利的情況。QEMU 不開 icount 時讀到的 minstret 不是指令數，所以用同一支程式在 icount 下的數字，並核對運算結果相同。</li></ul>",
+ "programs": {
+  "speed.c": "// Every hart runs the same mix of work (sort, CRC, linked list, matrix, strings) ROUNDS times; hart 0 prints the sum of their minstret.\ntypedef unsigned long ulong; typedef unsigned char u8; typedef unsigned int u32;\n#define UART 0x10000000ul\nextern volatile ulong tohost; __attribute__((section(\".tohost\"), aligned(64))) volatile ulong tohost, fromhost;\nstatic volatile ulong done, total, sink;\nstruct node { struct node *next; ulong v; };\nstatic struct { u32 a[256]; struct node n[512]; u32 m[3][16][16]; u8 s[1024], t[1024]; } w[8];\nstatic ulong work(int h, ulong seed)\n{\n    ulong x = seed * 2654435761u + 1, r = 0;\n    u32 *a = w[h].a;\n    for (int i = 0; i < 256; i++) { x = x * 6364136223846793005ul + 1; a[i] = x >> 33; }\n    for (int gap = 121; gap; gap /= 3) for (int i = gap; i < 256; i++) { u32 v = a[i]; int j = i; for (; j >= gap && a[j - gap] > v; j -= gap) a[j] = a[j - gap]; a[j] = v; }\n    u32 crc = ~0u; for (int i = 0; i < 1024; i++) { crc ^= ((u8 *)a)[i]; for (int k = 0; k < 8; k++) crc = crc >> 1 ^ (crc & 1 ? 0xedb88320u : 0); }\n    r += crc;\n    struct node *n = w[h].n; for (int i = 0; i < 512; i++) { n[i].next = &n[(i * 197 + 71) & 511]; n[i].v = a[i & 255]; }\n    struct node *p = n; for (int i = 0; i < 4096; i++) { r += p->v; p = p->next; }\n    for (int i = 0; i < 256; i++) { w[h].m[0][i >> 4][i & 15] = a[i]; w[h].m[1][i >> 4][i & 15] = a[255 - i]; }\n    for (int i = 0; i < 16; i++) for (int j = 0; j < 16; j++) { u32 s = 0; for (int k = 0; k < 16; k++) s += w[h].m[0][i][k] * w[h].m[1][k][j]; w[h].m[2][i][j] = s; }\n    for (int i = 0; i < 1023; i++) w[h].s[i] = 'a' + ((a[i & 255] >> 3) & 15);\n    w[h].s[1023] = 0; u8 *d = w[h].t; for (u8 *s = w[h].s; (*d++ = *s++);) {} for (u8 *q = w[h].t; *q; q++) r = r * 31 + *q;\n    return r + w[h].m[2][3][5];\n}\nstatic void put(char c) { while (!(*(volatile u8 *)(UART + 5) & 0x20)) {} *(volatile u8 *)UART = c; }\nvoid start(ulong h)\n{\n    ulong a, b, r = 0;\n    asm volatile(\"csrr %0, minstret\" : \"=r\"(a));\n    for (ulong i = 0; i < ROUNDS; i++) r += work(h, i + h);\n    asm volatile(\"csrr %0, minstret\" : \"=r\"(b));\n    __atomic_fetch_add(&sink, r, __ATOMIC_RELAXED); __atomic_fetch_add(&total, b - a, __ATOMIC_RELAXED); __atomic_fetch_add(&done, 1, __ATOMIC_SEQ_CST);\n    if (h) for (;;) asm volatile(\"wfi\");\n    while (__atomic_load_n(&done, __ATOMIC_SEQ_CST) != HARTS) asm volatile(\".word 0x0100000f\");  // pause\n    for (int i = 60; i >= 0; i -= 4) put(\"0123456789abcdef\"[total >> i & 15]);\n    put(' '); for (int i = 60; i >= 0; i -= 4) put(\"0123456789abcdef\"[sink >> i & 15]);\n    put('\\n');\n    asm volatile(\"csrw mtvec, %0\" : : \"r\"(0x80000004ul)); tohost = 1; *(volatile u32 *)0x100000 = 0x5555; for (;;) {}\n}\n",
+  "start.S": "  .section .text.init, \"ax\"\n  .option norvc\n  .globl _start\n_start: j 1f\n2: j 2b                       // 0x80000004: the way out on Spike, which has no device at 0x100000\n1: csrw mie, zero\n  csrr a0, mhartid\n  la sp, stacks\n  addi t0, a0, 1\n  slli t0, t0, 14\n  add sp, sp, t0\n  call start\n  .bss\n  .balign 16\nstacks: .space 8 << 14\n",
+  "bare.py": "import json, pathlib, re, resource, subprocess, sys, time\nR=pathlib.Path(\"REPO\"); D=pathlib.Path(\"OUT\")\nsys.path[:0]=[str(R/\"flow\"),str(R/\"spec\"),str(R/\"vp/boot\")]\nimport isa, check_spec\nT=R/\".tools\"; spec=isa.Spec()\ndef build(h,rounds):\n    e=D/f\"out/speed-{h}-{rounds}\"\n    subprocess.run([T/check_spec.GCC,\"-march=rv64gc\",\"-mabi=lp64d\",\"-mcmodel=medany\",\"-O2\",\"-ffreestanding\",\"-nostdlib\",\"-static\",f\"-DHARTS={h}\",f\"-DROUNDS={rounds}ul\",\"-Wl,--no-warn-rwx-segments\",\"-T\",R/\"vp/isa_probe/link.ld\",D/\"src/start.S\",D/\"src/speed.c\",\"-o\",e],check=True)\n    return e\ndef cmd(who,h,e):\n    if who==\"spike\": return [T/check_spec.SPIKE,*spec.spike(\"server\"),f\"-p{h}\",e]\n    ic=who==\"qemu icount\"\n    c=[T/check_spec.QEMU,\"-M\",\"virt\",\"-cpu\",spec.qemu(\"server\")+\",sdtrig=false,debug=false,num-triggers=0\",\"-smp\",str(h),\"-display\",\"none\",\"-serial\",\"stdio\",\"-monitor\",\"none\",\"-bios\",\"none\",\"-kernel\",e]\n    return c+([\"-icount\",\"shift=0,sleep=off\"] if ic else [\"-accel\",\"tcg,thread=multi\"])\ndef one(who,h,rounds):\n    e=build(h,rounds); a=resource.getrusage(resource.RUSAGE_CHILDREN); t=time.time()\n    r=subprocess.run(cmd(who,h,e),stdin=subprocess.DEVNULL,capture_output=True,text=True,timeout=600); w=time.time()-t; b=resource.getrusage(resource.RUSAGE_CHILDREN)\n    m=re.search(r\"([0-9a-f]{16}) ([0-9a-f]{16})\",r.stdout); assert m,(r.returncode,r.stdout[-300:],r.stderr[-500:])\n    return dict(insns=int(m[1],16),result=m[2],wall=w,cpu=b.ru_utime+b.ru_stime-a.ru_utime-a.ru_stime)\nif __name__==\"__main__\":\n    if sys.argv[1:]==[\"try\"]:\n        for who in(\"spike\",\"qemu icount\",\"qemu mttcg\"):\n            for h in(1,8): print(who,h,one(who,h,200))\n        sys.exit()\n    out,known=[],{}\n    for who,h,n in ((\"spike\",1,30000),(\"spike\",8,4000),(\"qemu icount\",1,100000),(\"qemu icount\",8,50000),(\"qemu mttcg\",1,100000),(\"qemu mttcg\",8,50000)):\n        for k in range(3):\n            s,l=one(who,h,10),one(who,h,n)\n            if who==\"qemu mttcg\":  # its minstret is a clock\n                assert (s[\"result\"],l[\"result\"])==(known[h,10][\"result\"],known[h,n][\"result\"]); s[\"insns\"],l[\"insns\"]=known[h,10][\"insns\"],known[h,n][\"insns\"]\n            else: known[h,10],known[h,n]=s,l\n            mips=(l[\"insns\"]-s[\"insns\"])/(l[\"wall\"]-s[\"wall\"])/1e6\n            out.append(dict(who=who,harts=h,rounds=n,short=s,long=l,mips=mips)); print(who,h,f\"{mips:.0f} MIPS, {l['wall']:.1f} s wall, {l['cpu']:.1f} s cpu, {l['insns']:.3g}\",flush=True)\n    (D/\"out/bare.json\").write_text(json.dumps(out,indent=1))\n",
+  "linux.py": "\"\"\"One replay of cancel-async-tasks with seed 1 in the image of the formal runs, in three ways. Only its time and steps are looked at.\"\"\"\nimport json, pathlib, re, resource, sys, time\nR=pathlib.Path(\"REPO\"); D=pathlib.Path(\"OUT\")\nsys.path[:0]=[str(R/\"workloads\"),str(R/\"vp/count\"),str(R/\"vp/boot\"),str(R/\"spec\"),str(R/\"flow\")]\nimport vm, boot, btf, check\nT=\"cancel-async-tasks\"; how,k=sys.argv[1:]; o=D/f\"out/{how.replace(' ','-')}-{k}\"; o.mkdir()\nimage=json.loads((R/\"workloads/image.json\").read_text())\ncount=check.arguments(check.plugin(o/\"count.lib\"),o/\"count\",btf.offsets((boot.IMAGE/\"Image\").read_bytes(),check.FIELDS),vm.FUNCTIONS)\ncount[count.index(\"-rtc\")+1]=f\"base={image['clock']},clock=vm\"\nargs={\"icount plugin\":count,\"icount\":count[:count.index(\"-plugin\")],\"mttcg\":[\"-rtc\",f\"base={image['clock']}\"]}[how]\na=resource.getrusage(resource.RUSAGE_CHILDREN); t=time.time()\ntext=vm.run(\"server\",[\"-seed\",\"1\",*args,\"-drive\",f\"file={vm.IMAGE},if=virtio,snapshot=on\",*vm.pack(o/\"in.tar\",[(vm.STORE/f\"tapes/{T}.tape\",\"root/tape\")]),\"-netdev\",vm.NOWHERE,*vm.CARD],vm.command(T,None),3000,o/\"console\",cpu=vm.UNTRIGGERED)\nw=time.time()-t; b=resource.getrusage(resource.RUSAGE_CHILDREN); (o/\"in.tar\").unlink()\nx=dict(how=how,k=k,valid=vm.judge(text,None)[0],wall=w,cpu=b.ru_utime+b.ru_stime-a.ru_utime-a.ru_stime)\nif how==\"icount plugin\": x[\"executed\"]=int(re.search(r\"^end executed=(\\d+)\",(o/\"count\").read_text(errors=\"replace\"),re.M)[1])\n(o/\"time.json\").write_text(json.dumps(x)); print(x,flush=True)\n"
+ }
+}

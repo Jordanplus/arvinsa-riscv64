@@ -1,0 +1,193 @@
+{
+ "date": "2026-12-25",
+ "what": "Does vp/count/count.c give the instructions of containers in a full Ubuntu 26.04 to the right cgroup? Compared with known answers and with perf_event_open for the cgroup in the same guest. Not an agent load.",
+ "qemu": "11.2.0 with env/qemu, level server, 8 harts, -m 2G -seed 1, options of check.py; vp/boot.py's command line for Ubuntu",
+ "containers": "unshare with user, pid, mount, net, uts, ipc and cgroup namespaces, in a cgroup below that of the container; not crun. known: 12 processes at once with the work of vp/count/guest.S. real: Python with 4 threads, tar with gzip and sha256sum, find, all at once",
+ "perf": "PERF_COUNT_HW_INSTRUCTIONS with PERF_FLAG_PID_CGROUP on each hart, one event per run, because QEMU has one counter per event. Kernel here includes timer and other interrupts while a process of the container is current. The time that perf says the event ran is nearly 0 although the value is not; the reason was not looked for",
+ "runs": [
+  {
+   "counted by perf": "user and kernel (meant as user only: wrong flag; load of real ten times larger)",
+   "known": {
+    "plugin": 179729587,
+    "perf": 179458261
+   },
+   "real": {
+    "plugin": 19691793964,
+    "perf": 19677522945
+   },
+   "known answers right": "12 of 12",
+   "qemu patches": "0001 to 0038",
+   "plugin": "count.c of an earlier version: without the parents of cgroups, and an sret that is refused counted as one instruction"
+  },
+  {
+   "counted by perf": "kernel",
+   "known": {
+    "plugin": 120847303,
+    "perf": 120482633
+   },
+   "real": {
+    "plugin": 581329625,
+    "perf": 577748172
+   },
+   "known answers right": "12 of 12",
+   "qemu patches": "0001 to 0038",
+   "plugin": "count.c of an earlier version: without the parents of cgroups, and an sret that is refused counted as one instruction"
+  },
+  {
+   "counted by perf": "user",
+   "known": {
+    "plugin": 75254033,
+    "perf": 75256106
+   },
+   "real": {
+    "plugin": 528256669,
+    "perf": 528318624
+   },
+   "known answers right": "12 of 12",
+   "qemu patches": "0001 to 0038",
+   "plugin": "count.c of an earlier version: without the parents of cgroups, and an sret that is refused counted as one instruction"
+  },
+  {
+   "counted by perf": "kernel",
+   "qemu patches": "0001 to 0039 (trial build, same change)",
+   "known": {
+    "plugin": 74663583,
+    "perf": 74358779
+   },
+   "real": {
+    "plugin": 571710822,
+    "perf": 568174095
+   },
+   "known answers right": "12 of 12",
+   "plugin": "count.c of an earlier version: without the parents of cgroups, and an sret that is refused counted as one instruction"
+  },
+  {
+   "counted by perf": "kernel",
+   "qemu patches": "0001 to 0039",
+   "plugin": "count.c with sha256 0b2df15ebfe027bb34bc1aa93cce85376f3e885c11ee59020a079da647112cb2",
+   "date": "2026-12-26",
+   "known": {
+    "plugin": 74262523,
+    "perf": 74006802
+   },
+   "real": {
+    "plugin": 573423478,
+    "perf": 569972106
+   },
+   "known answers right": "12 of 12",
+   "split": {
+    "known": {
+     "user": 75252953,
+     "kernel by kind": {
+      "0": 70509001,
+      "2": 595478,
+      "3": 3158044
+     },
+     "kernel share, with and without the timer": [
+      0.4967,
+      0.4858
+     ]
+    },
+    "real": {
+     "user": 527986462,
+     "kernel by kind": {
+      "0": 566722156,
+      "2": 985197,
+      "3": 5716125
+     },
+     "kernel share, with and without the timer": [
+      0.5206,
+      0.5181
+     ]
+    },
+    "idle": 414909491,
+    "m-mode": 61471153,
+    "whole guest, boot included": 31516859796
+   }
+  },
+  {
+   "counted by perf": "user",
+   "qemu patches": "0001 to 0039",
+   "plugin": "count.c with sha256 0b2df15ebfe027bb34bc1aa93cce85376f3e885c11ee59020a079da647112cb2",
+   "date": "2026-12-26",
+   "known": {
+    "plugin": 75252575,
+    "perf": 75254636
+   },
+   "real": {
+    "plugin": 528274336,
+    "perf": 528336285
+   },
+   "known answers right": "12 of 12",
+   "split": {
+    "known": {
+     "user": 75252575,
+     "kernel by kind": {
+      "0": 71162132,
+      "2": 1337447,
+      "3": 3202316
+     },
+     "kernel share, with and without the timer": [
+      0.5015,
+      0.4907
+     ]
+    },
+    "real": {
+     "user": 528274336,
+     "kernel by kind": {
+      "0": 565944796,
+      "2": 228136,
+      "3": 5924533
+     },
+     "kernel share, with and without the timer": [
+      0.5199,
+      0.5173
+     ]
+    },
+    "idle": 420996243,
+    "m-mode": 61948937,
+    "whole guest, boot included": 31490148315
+   }
+  }
+ ],
+ "scripts": {
+  "note": "as run for the last two runs; arguments of box.py and cmp.py: a folder with job.c and guest.py, and 16 (exclude_user) or 32 (exclude_kernel)",
+  "job.c": "long work(long rounds, long calls, long pages, char *area, const char *name);\nstatic char area[1024 * 4096];\nstatic long num(const char *s) { long v = 0; while (*s) v = v * 10 + *s++ - '0'; return v; }\nvoid start(long *sp) {\n  char **argv = (char **)(sp + 1);\n  work(num(argv[2]), num(argv[3]), num(argv[4]), area, argv[1]);\n  register long a0 asm(\"a0\") = 0, a7 asm(\"a7\") = 93;\n  asm volatile(\"ecall\" :: \"r\"(a0), \"r\"(a7));\n}\nasm(\".globl _start\\n_start: .option push\\n .option norelax\\n la gp, __global_pointer$\\n .option pop\\n mv a0, sp\\n j start\");\nvoid spinner(long k) { (void)k; for (;;) ; }  // guest.S needs it; not used here\n",
+  "guest.py": "# in the guest, as root: two containers (own user, pid, mount, net, uts, ipc and cgroup namespaces); perf counts each cgroup on its own\nimport ctypes, os, struct, subprocess, sys\nlibc = ctypes.CDLL(None, use_errno=True)\nHARTS = os.cpu_count()\nEXCLUDE = int(sys.argv[1])\ndef perf(fd, exclude):\n    out = []\n    for cpu in range(HARTS):\n        attr = bytearray(128); struct.pack_into(\"<IIQ\", attr, 0, 0, 128, 1)\n        struct.pack_into(\"<Q\", attr, 32, 2 | 4)  # read_format: time enabled, running\n        struct.pack_into(\"<Q\", attr, 40, exclude)\n        r = libc.syscall(241, (ctypes.c_char * 128).from_buffer(attr), fd, cpu, -1, 4)\n        if r < 0: raise OSError(ctypes.get_errno(), os.strerror(ctypes.get_errno()))\n        out.append(r)\n    return out\ndef total(fds):\n    v = [struct.unpack(\"<QQQ\", os.read(f, 24)) for f in fds]\n    return sum(x[0] for x in v), sum(x[1] for x in v), sum(x[2] for x in v)\nCMD = {\n \"known\": \"i=0; while [ $i -lt 12 ]; do /root/job k$(printf %02d $i) $((2000000 + 1000 * i)) $((100 + i)) $((500 + i)) & i=$((i+1)); done; wait; echo pid1=$$ $(cat /proc/self/cgroup)\",\n \"real\": \"python3 -c 'import json,threading;\"\n         \"f=lambda:[json.loads(json.dumps(list(range(2000)))) for _ in range(2)];t=[threading.Thread(target=f) for _ in range(4)];[x.start() for x in t];[x.join() for x in t]'\"\n         \" & tar cf - /usr/lib/python3 2>/dev/null | head -c 4000000 | gzip -1 | sha256sum & find /usr/lib -type f | wc -l & wait\",\n}\nprocs, evs = {}, {}\nfor name, cmd in CMD.items():\n    d = f\"/sys/fs/cgroup/{name}\"; os.mkdir(d); os.mkdir(d + \"/inner\")\n    fd = os.open(d, os.O_RDONLY)\n    evs[name] = [], perf(fd, EXCLUDE)\n    print(f\"CGROUP {name} {os.stat(d).st_ino} {os.stat(d + '/inner').st_ino}\", flush=True)\nfor name, cmd in CMD.items():\n    procs[name] = subprocess.Popen([\"sh\", \"-c\", f\"echo $$ > /sys/fs/cgroup/{name}/inner/cgroup.procs; exec unshare -Urpfmnui --cgroup --mount-proc sh -c \\\"$0\\\"\", cmd])\nfor name, p in procs.items(): print(\"EXIT\", name, p.wait(), flush=True)\nfor name, (u, k) in evs.items(): print(\"PERF\", name, *total(u), *total(k), flush=True)\nsys.stdout.write(open(\"/proc/interrupts\").read())\n",
+  "box.py": "import collections, pathlib, re, subprocess, sys, time\nR = pathlib.Path(\"<repository>\"); sys.path[:0] = [str(R / \"vp/count\")]\nimport check; from check import boot, btf, isa\nD = pathlib.Path(sys.argv[1]).resolve()\ncheck.sh(boot.TOOLS / boot.check_spec.GCC, \"-march=rv64ima_zicsr_zicntr\", \"-mabi=lp64\", \"-mcmodel=medany\", \"-O1\", \"-ffreestanding\", \"-fno-builtin\", \"-nostdlib\", \"-static\", D / \"job.c\", R / \"vp/count/guest.S\", \"-o\", D / \"job\")\nsubprocess.run([\"tar\", \"--format\", \"ustar\", \"-cf\", D / \"extra.tar\", \"-C\", D, \"job\", \"guest.py\"], check=True, env={\"COPYFILE_DISABLE\": \"1\", \"PATH\": \"/usr/bin:/bin\"})\noff = btf.offsets((boot.IMAGE / \"Image\").read_bytes(), check.FIELDS)\nimport base64\nargs = [\"-m\", \"2G\", \"-seed\", \"1\", *check.arguments(check.plugin(D / \"count.lib\"), D / \"count\", off), \"-initrd\", boot.IMAGE / \"initrd\",\n  \"-drive\", f\"file={boot.IMAGE / 'disk.img'},if=virtio,snapshot=on\", \"-drive\", f\"file={D / 'extra.tar'},if=virtio,format=raw,readonly=on\",\n  \"-append\", \"console=ttyS0 loglevel=5 root=LABEL=cloudimg-rootfs rw cloud-init=disabled systemd.show_status=0 \"\n  \"systemd.mask=snapd.service systemd.mask=snapd.seeded.service systemd.mask=snapd.socket systemd.mask=apparmor.service \"\n  \"systemd.set_credential=agetty.autologin:root systemd.set_credential=login.noauth:yes \"\n  f\"systemd.set_credential_binary=systemd.unit-dropin.serial-getty@ttyS0.service:{base64.b64encode(boot.LOGIN).decode()}\"]\ncmd = boot.qemu(isa.Spec(), \"server\", args); cmd[cmd.index(\"-cpu\") + 1] += \",sdtrig=false,debug=false,num-triggers=0\"\nsteps = [(rb\"root@ubuntu:~# \", b\"dmesg -n 1; systemctl is-system-running --wait; tar xf /dev/vdb -C /root; python3 /root/guest.py \" + sys.argv[2].encode() + b\"; echo DO''NE; poweroff -ff\\n\"), (rb\"\\nDONE\\r?\\n\", b\"\")]\nt = time.time()\ntry: text = boot.talk(cmd, steps, 1500)\nexcept boot.Broken as e: text = e.args[1]; print(\"BROKEN\", e.args[0])\n(D / \"text\").write_text(text); print(f\"{time.time() - t:.0f} s\")\n",
+  "cmp.py": "import collections, pathlib, re, sys\nsys.path[:0] = [\"<repository>/vp/count\"]\nimport check\nD = pathlib.Path(sys.argv[1]); text = (D / \"text\").read_text(); rows, tree, end = check.read(D / \"count\")\nprint(end, len(rows), \"rows; sum ok:\", sum(r.insns for r in rows) == end[\"executed\"] - end[\"trapped\"], \"U in interrupt:\", sum(r.insns for r in rows if r.priv == 0 and r.kind))\nids = {m[0]: (int(m[1]), int(m[2])) for m in re.findall(r\"^CGROUP (\\w+) (\\d+) (\\d+)$\", text, re.M)}\nbad = 0\nfor i in range(12):\n    n = f\"k{i:02}\"; want = check.fixed(2000000 + 1000 * i, 100 + i, 500 + i), 101 + i\n    got = {c: (sum(r.insns for r in rows if r.comm == n and r.priv == 0 and r.cgroup == c), sum(r.events for r in rows if r.comm == n and r.priv == 0 and r.cgroup == c)) for c in {r.cgroup for r in rows if r.comm == n and r.priv == 0}}\n    bad += got != {ids[\"known\"][1]: want}\n    if got != {ids[\"known\"][1]: want}: print(n, got, want)\nprint(\"known answers wrong:\", bad, \"of 12\")\nmode = {16: \"kernel\", 32: \"user\"}.get(int(sys.argv[2]))\nfor name, *v in re.findall(r\"^PERF (\\w+) \\d+ \\d+ \\d+ (\\d+) (\\d+) (\\d+)$\", text, re.M):\n    p, en, run = map(int, v); rs = [r for r in rows if r.cgroup in ids[name]]\n    u = sum(r.insns for r in rs if r.priv == 0); k = {kd: sum(r.insns for r in rs if r.priv == 1 and r.kind == kd) for kd in (0, 2, 3)}\n    mine = u if mode == \"user\" else sum(k.values())\n    print(f\"{name}: user {u} kernel {k}; {mode}: plugin {mine} perf {p} ({mine / p - 1 if p else float('nan'):+.3%}), perf ran {run}/{en}; share {sum(k.values()) / (u + sum(k.values())):.4f}, without timer {(k[0]+k[2]) / (u + k[0] + k[2]):.4f}\")\nline = re.findall(r\"^ *\\d+:((?: +\\d+)+) .*riscv-timer *$\", text, re.M)\nsaid = [int(x) for x in line[0].split()] if line else None\nprint(\"timer kernel\", said, \"\\nplugin      \", [sum(r.events for r in rows if r.hart == h and r.kind == 3) for h in range(8)])\nprint(\"idle S insns\", sum(r.insns for r in rows if r.pid == 0 and r.priv == 1 and r.kind == 0), \"M\", sum(r.insns for r in rows if r.priv == 3), \"all\", end[\"executed\"])\nprint([x for x in text.splitlines() if x.startswith((\"EXIT\", \"PERF\", \"CGROUP\", \"Trace\", \"OSError\"))])\n"
+ },
+ "waiting": {
+  "what": "Kernel instructions for one mprotect in the small guest of vp/count, 8 harts, by a process with 0, 1 and 7 more threads on other harts; wait: instructions between two of wrs.nto, wrs.sto, pause that are less than 100 instructions apart. 2026-12-26",
+  "0001 to 0038": {
+   "threads 0": {
+    "all": 129471,
+    "wait": 121169
+   },
+   "threads 1": {
+    "all": 131650,
+    "wait": 123104
+   },
+   "threads 7": {
+    "all": 189525,
+    "wait": 180145
+   }
+  },
+  "0001 to 0039": {
+   "threads 0": {
+    "all": 8145,
+    "wait": 0
+   },
+   "threads 1": {
+    "all": 8260,
+    "wait": 0
+   },
+   "threads 7": {
+    "all": 9379,
+    "wait": 0
+   }
+  },
+  "boot of Ubuntu, first 60 s, 0001 to 0038": "kernel share of the cgroup of snapd 33.8 %, without wait 13.6 %; from the review of 2026-12-25"
+ },
+ "kind": "kernel by kind: 0 no interrupt, 2 another interrupt, 3 the timer's"
+}

@@ -1,0 +1,50 @@
+target/riscv: Generate access fault if sc comparison fails
+
+Backport of QEMU commit 3778d9562dba80aaa09f928f9b0a8d83eb8011ef
+(author: Alistair Francis <alistair.francis@wdc.com>, 2026-12-16), without its tests.
+
+This is the second attempt at fixing this. The previous commit tried to
+generate access faults, but didn't correctly handle TLB_MMIO. As pretty
+much the entire empty address space is system memory we didn't generate
+a fault if trying to access that, when we should be.
+
+This second attempt fixes that by using probe_access_flags() and
+checking the return flags.
+
+Cc: qemu-stable@nongnu.org
+Fixes: d107b748072c ("target/riscv: Generate access fault if sc comparison fails")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4100
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261216052759.902340-2-alistair.francis@wdc.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
+index f9c79fe..dccd42e 100644
+--- a/target/riscv/tcg/op_helper.c
++++ b/target/riscv/tcg/op_helper.c
+@@ -289,13 +289,23 @@ void HELPER(sc_probe_write)(CPURISCVState *env, target_ulong addr,
+ {
+     uintptr_t ra = GETPC();
+     int mmu_idx = riscv_env_mmu_index(env, false);
++    void *phost;
++    int ret;
+ 
+     if (addr & (size - 1)) {
+         env->badaddr = addr;
+         riscv_raise_exception(env, RISCV_EXCP_STORE_AMO_ADDR_MIS, ra);
+     }
+ 
+-    probe_write(env, addr, size, mmu_idx, ra);
++    ret = probe_access_flags(env, addr, size, MMU_DATA_STORE,
++                             mmu_idx, false, &phost, ra);
++    if (ret & TLB_MMIO) {
++        env->badaddr = addr;
++        riscv_raise_exception(env, RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
++    } else if (ret != TLB_INVALID_MASK) {
++        /* Success: readable */
++        return;
++    }
+ }
+ 
+ #ifndef CONFIG_USER_ONLY

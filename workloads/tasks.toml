@@ -1,0 +1,27 @@
+# What the agent image is made of (vm.py image). The classes and the order of the tasks: tb21-tasks.md
+[source]
+url = "https://github.com/harbor-framework/terminal-bench-2-1"
+commit = "12b7565679ce5006230b820666353673a133db93"
+
+[harness]
+pi = "1.12.0"  # npm: @earendil-works/pi-coding-agent; Node.js is that of Ubuntu 26.04
+model = "claude-sonnet-5-6"
+
+# base: what stands in place of the FROM of the task's Dockerfile, when that has no riscv64 or lacks a package there
+[task.fix-ocaml-gc]
+base = "docker.io/library/ubuntu:26.04"  # D26
+[task.cancel-async-tasks]
+base = "docker.io/library/python:3.13-slim-trixie"
+[task.bn-fit-modify]
+base = "docker.io/library/ubuntu:26.04"  # D26
+[task.git-multibranch]
+base = "docker.io/library/ubuntu:26.04"
+
+# The symbols of the OpenSSL and Nettle in the containers, for vp/count/functions.py: package = sha256.
+# vm.py image stops if one of these libraries in the image is of a build that is not here.
+[symbols]
+"http://ddebs.ubuntu.com/pool/main/o/openssl/libssl3t64-dbgsym_3.5.5-1ubuntu3.7_riscv64.ddeb" = "6b1c9024ae6e4ff87f75e4ea34eff702bd06cf0d1b39605e9fb0b8368a57d94c"  # in the image ubuntu:26.04
+"https://launchpad.net/~ubuntu-security-proposed/+archive/ubuntu/ppa/+build/34055214/+files/libssl3t64-dbgsym_3.5.5-1ubuntu3.8_riscv64.ddeb" = "187ce4386e3aa24ae803bc67c1a240a84a041733008e0f2719a122830388adaa"
+"http://ddebs.ubuntu.com/pool/main/n/nettle/libnettle8t64-dbgsym_3.10.2-1_riscv64.ddeb" = "be99241ec2d570c3874d32a5189d36530f4db061b30ca0d50d0ef844ea5d9a35"
+"http://debug.mirrors.debian.org/debian-debug/pool/main/o/openssl/libssl3t64-dbgsym_3.5.10-1~deb13u1_riscv64.deb" = "51d3df96db12174768838f98d76cf399d07ba50f497a5418913206aeeaacea9a"
+"http://debug.mirrors.debian.org/debian-debug/pool/main/n/nettle/libnettle8t64-dbgsym_3.10.1-1_riscv64.deb" = "a05d3e80e59656281f7d257bf5fb66259ab5bfb66b3942febe377c8f2bf32a09"

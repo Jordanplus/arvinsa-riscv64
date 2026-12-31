@@ -1,0 +1,20 @@
+  PASS      segments               
+  PASS      qemu-rva23             
+  PASS      spike-rva23            
+  PASS      same-rva23             
+  PASS      total-rva23            
+  PASS      trace-rva23            
+  PASS      qemu-server            
+  PASS      spike-server           
+  PASS      same-server            
+  PASS      total-server           
+  PASS      trace-server           
+  PASS      qemu-candidate         
+  PASS      spike-candidate        
+  PASS      same-candidate         
+  PASS      total-candidate        
+  PASS      trace-candidate        
+  PASS      exceptions             
+  PASS      harts                  
+  PASS      plugin                 
+instret: PASS (19/19 PASS)

@@ -1,0 +1,234 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "env-check",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-27T03:53:30+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "ede6f2ae09b5d882ad0d5b625cbc66375364c081",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "qemu",
+   "status": "PASS",
+   "expected": "QEMU_VERSION=11.2.0",
+   "detected": "11.2.0",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/qemu.log",
+   "evidence_sha256": "de128456e9a0905e1b61799c0d149aca906c2433050fcaae934495153baa551b"
+  },
+  {
+   "id": "qemu-patches",
+   "status": "PASS",
+   "expected": "QEMU_PATCHES=821016376335",
+   "detected": "821016376335",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/qemu-patches.log",
+   "evidence_sha256": "6ddbbaa0a067ad7191091943a385670eda93fe99e421a959287ad7385486cdf3"
+  },
+  {
+   "id": "libslirp",
+   "status": "PASS",
+   "expected": "LIBSLIRP_COMMIT=822342ad49160b59d73de802f2b93cb9d6ed0acc",
+   "detected": "822342ad49160b59d73de802f2b93cb9d6ed0acc",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/libslirp.log",
+   "evidence_sha256": "a2025b858383b27cf9f733aae992a0443285c55b1ad4bd427a246c9a9bde131b"
+  },
+  {
+   "id": "spike",
+   "status": "PASS",
+   "expected": "SPIKE_COMMIT=78cc59e5ef665e37cb397f14d32713a85f56bde3",
+   "detected": "78cc59e5ef665e37cb397f14d32713a85f56bde3",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/spike.log",
+   "evidence_sha256": "8bc862bf309c770d3d56d08c33e861e774a5e13cd830ec277cee7f3a9953ae4f"
+  },
+  {
+   "id": "spike-patches",
+   "status": "PASS",
+   "expected": "SPIKE_PATCHES=51405bb46257",
+   "detected": "51405bb46257",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/spike-patches.log",
+   "evidence_sha256": "114dbf3e9358cd9b1fa0bee932c247226beb88f054b5ad89fc7628750e7db67d"
+  },
+  {
+   "id": "sail",
+   "status": "PASS",
+   "expected": "SAIL_VERSION=0.17.1",
+   "detected": "0.17.1",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/sail.log",
+   "evidence_sha256": "cd81ec19767ffb807bada6d48578a18d77a29adb394e09e9cdfcd5ea9eebb6a2"
+  },
+  {
+   "id": "riscv64-elf-gcc",
+   "status": "PASS",
+   "expected": "RISCV_ELF_GCC_VERSION=16.2.0",
+   "detected": "16.2.0",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/riscv64-elf-gcc.log",
+   "evidence_sha256": "e9f8839c742db21d285464b01dfb2e572f802c366729873cdc4a296c8c3a01ea"
+  },
+  {
+   "id": "riscv64-elf-binutils",
+   "status": "PASS",
+   "expected": "RISCV_ELF_BINUTILS_VERSION=2.47.20260726",
+   "detected": "2.47.20260726",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/riscv64-elf-binutils.log",
+   "evidence_sha256": "a4608fcd79d4f8fb79fdc9192ea418ddab34d6385b6f0dd14343b26e3647233b"
+  },
+  {
+   "id": "riscv-image",
+   "status": "PASS",
+   "expected": "RISCV_IMAGE=20261212",
+   "detected": "20261212",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/riscv-image.log",
+   "evidence_sha256": "2de0bd612582c8d4914b7d85df380a2674c0efe4e5187eacfaa86d2c7026c1d5"
+  },
+  {
+   "id": "python",
+   "status": "PASS",
+   "expected": "PYTHON_MIN=3.14",
+   "detected": "3.14.6",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/python.log",
+   "evidence_sha256": "917601090ffb73a030e3eaa8b7a01c41400cad4b61366b4218d7756a5733b66c"
+  },
+  {
+   "id": "make",
+   "status": "PASS",
+   "expected": "MAKE_MIN=3.81",
+   "detected": "3.81",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/make.log",
+   "evidence_sha256": "a016391a1d6319276db894666203e6f0a008e257a0c58616d779951ed943054d"
+  },
+  {
+   "id": "dtc",
+   "status": "PASS",
+   "expected": "DTC_MIN=1.8.1",
+   "detected": "1.8.1",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/dtc.log",
+   "evidence_sha256": "9a34cd166d24b52e26cb8dddbef1b403c0bf87f24b6a795cf4c46b2a4f6adcef"
+  },
+  {
+   "id": "lima",
+   "status": "PASS",
+   "expected": "LIMA_MIN=2.3.2",
+   "detected": "2.3.2",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/lima.log",
+   "evidence_sha256": "04e830ad858678c7bb41c5881ff690f85ce11ae84df1d440404439e4586ab1b7"
+  },
+  {
+   "id": "clang",
+   "status": "PASS",
+   "expected": "CLANG_MIN=21",
+   "detected": "21.0.0",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/clang.log",
+   "evidence_sha256": "f6420d587cab9c66fc17767d47910d2c1387e140e66cdd4049cae295eb11872c"
+  },
+  {
+   "id": "qemu-file",
+   "status": "PASS",
+   "expected": "QEMU_SHA256=baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5",
+   "detected": "baae6eac4a6dbeffaff194e23f0fe7f72514480071bb2d0f0e9b70c3b4aaded5",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/qemu-file.log",
+   "evidence_sha256": "24505e3eaa4983c26c12b00a3fc752d2e05fd2528228d1ff9a1e341a7c169a73"
+  },
+  {
+   "id": "sail-file",
+   "status": "PASS",
+   "expected": "SAIL_MAC_ARM64_SHA256=d4cb62003cac4e4b6771ea60477dc8d68ba0844e0afacb12ba1466bb9d801f3b",
+   "detected": "d4cb62003cac4e4b6771ea60477dc8d68ba0844e0afacb12ba1466bb9d801f3b",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/sail-file.log",
+   "evidence_sha256": "bea7b909eb8abb84690e849bfb1ad50e3511903b082562728b7b3973e6b2b077"
+  },
+  {
+   "id": "gcc-file",
+   "status": "PASS",
+   "expected": "GCC_SHA256=e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e",
+   "detected": "e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/gcc-file.log",
+   "evidence_sha256": "d11f76a92f6808951a2a92226138a56fab1f038ba896f99bd79908184d494c52"
+  },
+  {
+   "id": "binutils-file",
+   "status": "PASS",
+   "expected": "BINUTILS_SHA256=3068128c75cda9f898ccb4211d360246e8e195ffcc9dfb655b23ae23a54800e8",
+   "detected": "3068128c75cda9f898ccb4211d360246e8e195ffcc9dfb655b23ae23a54800e8",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/binutils-file.log",
+   "evidence_sha256": "f4f7dac1c0e6bed8fd24f1d4576a2ecb4c89857b867548168823d3515238ff1d"
+  },
+  {
+   "id": "riscv-kernel-file",
+   "status": "PASS",
+   "expected": "RISCV_KERNEL_SHA256=565c223014abf9830657ba4caa2f6931ecd306a4e55d3502cfb2210daf90f306",
+   "detected": "565c223014abf9830657ba4caa2f6931ecd306a4e55d3502cfb2210daf90f306",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/riscv-kernel-file.log",
+   "evidence_sha256": "0d8510ab51cf63262df5abdafd4bde8a208e896ea5aa4293f89d6b5b72f5c391"
+  },
+  {
+   "id": "riscv-initrd-file",
+   "status": "PASS",
+   "expected": "RISCV_INITRD_SHA256=bcbebbb4f8e03aacd0e7f955c4784bc68cb1a47ec9d60a3d90b6c56539129efc",
+   "detected": "bcbebbb4f8e03aacd0e7f955c4784bc68cb1a47ec9d60a3d90b6c56539129efc",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/riscv-initrd-file.log",
+   "evidence_sha256": "93f9c704b0f054e5fcf5b22517890f3e42db463c7e08e99aa0e38cd6ac8209cf"
+  },
+  {
+   "id": "riscv-disk-file",
+   "status": "PASS",
+   "expected": "RISCV_DISK_SHA256=70400666a6844defd5d185c01e722d32439974013623fc8f7227a43a4d5a3021",
+   "detected": "70400666a6844defd5d185c01e722d32439974013623fc8f7227a43a4d5a3021",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/riscv-disk-file.log",
+   "evidence_sha256": "bb97bff46437ccfa42c5a99b6a1b1d4fab9877e02c4f4eaa9287b0f477508976"
+  },
+  {
+   "id": "riscv-modules-file",
+   "status": "PASS",
+   "expected": "RISCV_MODULES_SHA256=c64b34439c2d3c78d0d5db4cf2194bdf1919fc46917ebe22184b407318f63547",
+   "detected": "c64b34439c2d3c78d0d5db4cf2194bdf1919fc46917ebe22184b407318f63547",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/env-check/riscv-modules-file.log",
+   "evidence_sha256": "d81896edfd2e22abed9cba5247ec027b7b72c3937d134e4706adf3a8594fc930"
+  }
+ ]
+}

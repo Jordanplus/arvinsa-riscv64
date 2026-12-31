@@ -1,0 +1,212 @@
+{
+ "what": "user instructions of the agent's container in cold replays under the counting plugin (docs/workloads.md section 9); kernel share only as its spread",
+ "run": {
+  "clock": "2026-12-26T09:22:39",
+  "sha256": {
+   "agent.qcow2": "5f80ae01018ce382aba2cf3088d6bfe923b6b38bca9d409ea75a9a712b9af608",
+   "functions": "3be374f19f058184c59ca2ec5ea01d6bb752bbee50f5a6ba8c5d88224b33f648",
+   "agent.sh": "234be361b6b4ff8c38b2af6b0c1f9d61211fae6ef45068b8a4e3643ff978c950",
+   "llm.py": "b50e229739ba91055ba392ad45961865f9269cf56d59af3e540497e6b9c94e96"
+  },
+  "level": "server",
+  "count.c": "d765b46c2be7430132194d77ad202bb1d54fb226d7e3fa4f9f1c4438e041d01b"
+ },
+ "tasks": {
+  "fix-ocaml-gc": {
+   "tape": "47d2aab401264af9ae10c37e284d37444fe97cb965c19a870e232d582679bc26",
+   "runs": {
+    "seed-1": {
+     "harness": 6637916905,
+     "harness, main thread": 4993293820,
+     "others": 2422045786405
+    },
+    "seed-2": {
+     "harness": 6629359944,
+     "harness, main thread": 4994336171,
+     "others": 2422121597852
+    },
+    "seed-3": {
+     "harness": 6618002359,
+     "harness, main thread": 4987758116,
+     "others": 2421982670912
+    },
+    "seed-4": {
+     "harness": 6650423769,
+     "harness, main thread": 4971355358,
+     "others": 2422043715756
+    },
+    "seed-5": {
+     "harness": 6699673594,
+     "harness, main thread": 5017569403,
+     "others": 2421987463505
+    }
+   },
+   "spread": {
+    "harness": 0.012286792482330921,
+    "others": 5.735956271447947e-05,
+    "both": 6.187901223114333e-05,
+    "kernel share, points": 0.008055138637214077
+   }
+  },
+  "cancel-async-tasks": {
+   "tape": "b5d8fef13f8942090a98b9bae4a40ec0d147c6af92bf1d04583dea8fc5cfa0df",
+   "runs": {
+    "seed-1": {
+     "harness": 6370924557,
+     "harness, main thread": 4745290356,
+     "others": 7391892012
+    },
+    "seed-2": {
+     "harness": 6483992869,
+     "harness, main thread": 4765798560,
+     "others": 7395432560
+    },
+    "seed-3": {
+     "harness": 6516278548,
+     "harness, main thread": 4781275422,
+     "others": 7394413383
+    },
+    "seed-4": {
+     "harness": 6547788476,
+     "harness, main thread": 4791928551,
+     "others": 7394195310
+    },
+    "seed-5": {
+     "harness": 6532347679,
+     "harness, main thread": 4786151323,
+     "others": 7395650107
+    }
+   },
+   "spread": {
+    "harness": 0.027250640789865492,
+    "others": 0.0005082410134003281,
+    "both": 0.012904040093030894,
+    "kernel share, points": 0.08126328283993567
+   }
+  },
+  "bn-fit-modify": {
+   "tape": "697af3c2f0653b3f9ef867a2db711599d60cfe6f9dbb3fe493e9268607c34421",
+   "runs": {
+    "seed-1": {
+     "harness": 6339059124,
+     "harness, main thread": 4715860240,
+     "others": 30680698920
+    },
+    "seed-2": {
+     "harness": 6282756064,
+     "harness, main thread": 4652793919,
+     "others": 30679405616
+    },
+    "seed-3": {
+     "harness": 6251165345,
+     "harness, main thread": 4632424510,
+     "others": 30683535829
+    },
+    "seed-4": {
+     "harness": 6313331676,
+     "harness, main thread": 4677018324,
+     "others": 30681167090
+    },
+    "seed-5": {
+     "harness": 6264252270,
+     "harness, main thread": 4664468729,
+     "others": 30683665544
+    }
+   },
+   "spread": {
+    "harness": 0.013973322968286937,
+    "others": 0.000138842657016336,
+    "both": 0.00230058727883733,
+    "kernel share, points": 0.05854497776982895
+   }
+  },
+  "git-multibranch": {
+   "tape": "e9779df4c7bfad4d9816d408d160bffac27988bc8e61e46e5bd265ce1b6fa94f",
+   "runs": {
+    "seed-1": {
+     "harness": 6448262693,
+     "harness, main thread": 4764273849,
+     "others": 3261310809
+    },
+    "seed-2": {
+     "harness": 6075975554,
+     "harness, main thread": 4664634882,
+     "others": 3261374494
+    },
+    "seed-3": {
+     "harness": 6023089945,
+     "harness, main thread": 4665211886,
+     "others": 3261754537
+    },
+    "seed-4": {
+     "harness": 6402534742,
+     "harness, main thread": 4730739444,
+     "others": 3260994234
+    },
+    "seed-5": {
+     "harness": 6458039155,
+     "harness, main thread": 4743013340,
+     "others": 3261596698
+    }
+   },
+   "spread": {
+    "harness": 0.06924200297866001,
+    "others": 0.00023312122563277395,
+    "both": 0.04556135206839812,
+    "kernel share, points": 0.6800433718179733
+   }
+  }
+ },
+ "control, git-multibranch": {
+  "--single-threaded": {
+   "runs": {
+    "seed-1": {
+     "harness": 6327603436,
+     "harness, main thread": 5773855513,
+     "others": 3261720028
+    },
+    "seed-2": {
+     "harness": 6328398213,
+     "harness, main thread": 5774984616,
+     "others": 3261561664
+    },
+    "seed-3": {
+     "harness": 6335950896,
+     "harness, main thread": 5782589751,
+     "others": 3260977006
+    }
+   },
+   "spread": {
+    "harness": 0.0013185784842640045,
+    "others": 0.0002278216540263437,
+    "both": 0.0007927837965656262,
+    "kernel share, points": 0.029720080291592565
+   }
+  },
+  "--single-threaded --hash-seed=1 --random-seed=1": {
+   "runs": {
+    "seed-1": {
+     "harness": 6325011354,
+     "harness, main thread": 5772484775,
+     "others": 3260555020
+    },
+    "seed-2": {
+     "harness": 6325078679,
+     "harness, main thread": 5772035843,
+     "others": 3261504180
+    },
+    "seed-3": {
+     "harness": 6327444755,
+     "harness, main thread": 5774205352,
+     "others": 3262026461
+    }
+   },
+   "spread": {
+    "harness": 0.00038467604362480806,
+    "others": 0.0004511737890435463,
+    "both": 0.0004072971486697752,
+    "kernel share, points": 0.04641178509429411
+   }
+  }
+ }
+}

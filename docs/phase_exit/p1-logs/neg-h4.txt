@@ -1,0 +1,54 @@
+  PASS      decide: all above
+  PASS      decide: all below
+  PASS      decide: exactly 20 %
+  PASS      decide: 19.99 %
+  PASS      decide: one task far above, the mean is not
+  PASS      decide: three tasks below, the mean is not
+  PASS      decide: one seed below
+  PASS      decide: one seed above
+  PASS      decide: a seed below in one task only
+  PASS      decide: the whole system above
+  PASS      decide: the whole system below
+  PASS      decide: the whole system below in the mean, not in seed 1
+  PASS      decide: the control above
+  PASS      decide: the control below
+  PASS      decide: the control below in one task, the mean is not
+  PASS      decide: the control above in one task, the mean is not
+  PASS      decide: no control for task 1
+  PASS      decide: no control for task 2
+  PASS      decide: no control for task 3
+  PASS      decide: no control for task 4
+  PASS      decide: replays too far apart
+  PASS      nothing
+  PASS      a seed is missing
+  PASS      a control is missing
+  PASS      a control is void
+  PASS      a control that is not finished
+  PASS      a control that cannot be had
+  PASS      a normal run in place of a control
+  PASS      a control with the count of seed 1
+  PASS      a control with another tape
+  PASS      a control of another seed
+  PASS      a control of another level
+  PASS      a control of another task
+  PASS      another control
+  PASS      a control with one more setting
+  PASS      a control by the normal command
+  PASS      a control in which the harts have it
+  PASS      a control that is called valid, but the harts have it
+  PASS      a control with other shares than its count
+  PASS      a control with half a count
+  PASS      user of the others 1.1 % apart
+  PASS      kernel share 3 points apart
+  PASS      19 % in the containers, 22 % in the whole system
+  PASS      15 % in all runs
+  PASS      report: nothing, no other runs
+  PASS      report: nothing, one task without its virtual machine
+  PASS      report: nothing, all other runs
+  PASS      report: a seed is missing, no other runs
+  PASS      report: a seed is missing, one task without its virtual machine
+  PASS      report: a seed is missing, all other runs
+  PASS      report: a control is void, no other runs
+  PASS      report: a control is void, one task without its virtual machine
+  PASS      report: a control is void, all other runs
+neg-h4: 53/53 PASS

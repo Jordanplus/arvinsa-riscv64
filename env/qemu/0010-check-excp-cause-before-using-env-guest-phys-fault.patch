@@ -1,0 +1,97 @@
+target/riscv: check excp_cause before using env->guest_phys_fault_addr
+
+Backport of QEMU commit 84ddef323a64bbd9168a27dddf223b5a448e5961
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-12-15), without its tests.
+
+Gitlab 4955 [1] reports that htval/mtinval2 is being wrongly set in two
+cases:
+
+1 - access fault raised during a G-stage page table read that hits a
+physical address with no memory;
+
+2 - after setting htval/mtval2, traps that doesn't go in the tlb_fill
+path ends up retaining the old htval/mtinval2. E.g. an 'ebreak'.
+
+To fix (1) we could tinker with get_physical_address() and
+riscv_cpu_tlb_fill(), i.e. the two places where we're setting
+guest_phys_fault_addr, and try to not set the value when we're not sure
+we're going to use it.  This isn't trivial because at that point we
+don't know the exact fault we're going to throw. (2) can be fixed by
+going after the ebreak path and clearing guest_phys_fault_addr.
+
+We're going for a more easier and robust solution: set htval/mtinval2
+only for eligible exceptions: (INST/LOAD/STORE_AMO)_GUEST_FAULTs.  For
+all other exceptions htval/mtinval2 are cleared, regardless of the
+current value we're storing in env->guest_phys_fault_addr.
+
+This fixes (1) because we're not setting htval for non-eligible faults
+and, as a bonus, we don't have to worry about address translation
+setting guest_addr when it shouldn't.  It also fixes (2) because paths
+that aren't clearing env->guest_phys_fault_addr never triggers a guest
+fault that sets htval.
+
+[1] https://gitlab.com/qemu-project/qemu/-/work_items/4955
+
+AI-used-for: tests
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4955
+Fixes: 36a18664bafc ("target/riscv: Implement second stage MMU")
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: LIU Zhiwei <zhiwei_liu@linux.alibaba.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261216003935.8783-7-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index 40d6c1f..7bb74fe 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -2161,6 +2161,24 @@ static void riscv_do_nmi(CPURISCVState *env, target_ulong cause, bool virt)
+     riscv_cpu_set_mode(env, PRV_M, false);
+ }
+ 
++static uint64_t get_guest_phys_fault_addr(CPURISCVState *env,
++                                          bool async,
++                                          uint32_t excp_cause)
++{
++    if (async) {
++        return 0;
++    }
++
++    switch (excp_cause) {
++    case RISCV_EXCP_LOAD_GUEST_ACCESS_FAULT:
++    case RISCV_EXCP_STORE_GUEST_AMO_ACCESS_FAULT:
++    case RISCV_EXCP_INST_GUEST_PAGE_FAULT:
++        return env->guest_phys_fault_addr;
++    default:
++        return 0;
++    }
++}
++
+ /*
+  * Handle Traps
+  *
+@@ -2367,13 +2385,13 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+                                          env->priv);
+                 env->hstatus = set_field(env->hstatus, HSTATUS_SPV, true);
+ 
+-                htval = env->guest_phys_fault_addr;
++                htval = get_guest_phys_fault_addr(env, async, cause);
+ 
+                 virt = false;
+             } else {
+                 /* Trap into HS mode */
+                 env->hstatus = set_field(env->hstatus, HSTATUS_SPV, false);
+-                htval = env->guest_phys_fault_addr;
++                htval = get_guest_phys_fault_addr(env, async, cause);
+             }
+             env->hstatus = set_field(env->hstatus, HSTATUS_GVA, write_gva);
+         }
+@@ -2427,7 +2445,7 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+                 env->mstatus = set_field(env->mstatus, MSTATUS_GVA, 1);
+             }
+ 
+-            mtval2 = env->guest_phys_fault_addr;
++            mtval2 = get_guest_phys_fault_addr(env, async, cause);
+ 
+             /* Trapping to M mode, virt is disabled */
+             virt = false;

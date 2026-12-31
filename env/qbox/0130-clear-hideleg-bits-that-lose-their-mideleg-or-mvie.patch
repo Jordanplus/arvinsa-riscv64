@@ -1,0 +1,49 @@
+target/riscv: clear hideleg bits that lose their mideleg or mvien bit
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+A bit of hideleg is read-only zero while the bits of mideleg and mvien are
+zero.  rmw_hideleg64() applies that to writes only, so a bit that was set
+before stayed set, could not be cleared any more and kept hvien and hvip
+from injecting the interrupt.
+
+Priv. spec, "Fields and CSRs that are affected by other fields": when a
+write changes the legal values of a field of a second CSR, that field gets
+an unspecified legal value.
+
+Ported on 2026-12-30 from env/qemu/0030-clear-hideleg-bits-that-lose-their-mideleg-or-mvie.patch to the QEMU 11.0.50 of qbox; only paths and context differ.
+
+diff --git a/target/riscv/csr.c b/target/riscv/csr.c
+index 35769c1..dc51e9a 100644
+--- a/target/riscv/csr.c
++++ b/target/riscv/csr.c
+@@ -2250,6 +2250,13 @@ static RISCVException write_medeleg(CPURISCVState *env, int csrno,
+     return RISCV_EXCP_NONE;
+ }
+ 
++/* A bit of hideleg is read-only zero if it is zero in mideleg and mvien. */
++static void update_hideleg(CPURISCVState *env)
++{
++    env->hideleg &= env->mideleg |
++                    (riscv_cpu_cfg(env)->ext_smaia ? env->mvien : 0);
++}
++
+ static RISCVException rmw_mideleg64(CPURISCVState *env, int csrno,
+                                     uint64_t *ret_val,
+                                     uint64_t new_val, uint64_t wr_mask)
+@@ -2265,6 +2272,7 @@ static RISCVException rmw_mideleg64(CPURISCVState *env, int csrno,
+     if (riscv_has_ext(env, RVH)) {
+         env->mideleg |= HS_MODE_INTERRUPTS;
+     }
++    update_hideleg(env);
+ 
+     return RISCV_EXCP_NONE;
+ }
+@@ -2362,6 +2370,7 @@ static RISCVException rmw_mvien64(CPURISCVState *env, int csrno,
+     }
+ 
+     env->mvien = (env->mvien & ~mask) | (new_val & mask);
++    update_hideleg(env);
+ 
+     return RISCV_EXCP_NONE;
+ }

@@ -1,0 +1,31 @@
+target/riscv/csr.c: make htinst writable
+
+Backport of QEMU commit b8a68cc66aa4ddd39be9445c66d27036273728f1
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-12-15), without its tests.
+
+HTINST is a WARL CSR and we can't just ignore writes to it.  We can
+either zero it or accept the written val at face value.
+
+htval and others accept the written val as is, thus we're doing the
+same.
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4953
+Fixes: e2eb5ca8f66c ("target/riscv: Don't allow guest to write to htinst")
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Reviewed-by: Chao Liu <chao.liu@processmission.com>
+Message-ID: <20261216003935.8783-2-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index 436f90e..19f80c7 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -5281,6 +5281,7 @@ static RISCVException read_htinst(CPURISCVState *env, int csrno,
+ static RISCVException write_htinst(CPURISCVState *env, int csrno,
+                                    target_ulong val, uintptr_t ra)
+ {
++    env->htinst = val;
+     return RISCV_EXCP_NONE;
+ }
+ 

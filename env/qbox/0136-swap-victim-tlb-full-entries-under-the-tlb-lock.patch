@@ -1,0 +1,47 @@
+accel/tcg: Swap victim TLB full entries under the TLB lock
+
+Backport of QEMU commit 9304830d56d0b01b903edea17493d292f0e8f834
+(author: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>, 2026-12-11).
+
+Needed before several harts run in threads of their own (MTTCG); no probe shows it.
+
+victim_tlb_hit() swaps the CPUTLBEntry pair under tlb_c.lock,
+but swaps the matching CPUTLBEntryFull pair after dropping it.
+
+tlb_reset_dirty() reads full->slow_flags under that lock,
+so it can see a mismatched or half-copied entry and miss
+TLB_NOTDIRTY, letting writes escape dirty tracking.
+
+Swap both pairs inside the critical section.
+
+Found with ThreadSanitizer.
+
+Cc: qemu-stable@nongnu.org
+AI-used-for: code (race analysis)
+Fixes: f05d251906a3 ("accel/tcg: Rebuild full flags in tlb_reset_dirty_range_locked")
+Signed-off-by: Philippe Mathieu-Daudé <philmd@oss.qualcomm.com>
+Reviewed-by: Richard Henderson <richard.henderson@linaro.org>
+Signed-off-by: Richard Henderson <richard.henderson@linaro.org>
+Message-ID: <20261211182028.80979-1-philmd@oss.qualcomm.com>
+
+Ported on 2026-12-30 from env/qemu/0036-swap-victim-tlb-full-entries-under-the-tlb-lock.patch to the QEMU 11.0.50 of qbox; only paths and context differ.
+
+diff --git a/accel/tcg/cputlb.c b/accel/tcg/cputlb.c
+index cf5396b..72d7456 100644
+--- a/accel/tcg/cputlb.c
++++ b/accel/tcg/cputlb.c
+@@ -1349,12 +1349,13 @@ static bool victim_tlb_hit(CPUState *cpu, size_t mmu_idx, size_t index,
+             copy_tlb_helper_locked(&tmptlb, tlb);
+             copy_tlb_helper_locked(tlb, vtlb);
+             copy_tlb_helper_locked(vtlb, &tmptlb);
+-            qemu_spin_unlock(&cpu->neg.tlb.c.lock);
+ 
+             CPUTLBEntryFull *f1 = &cpu->neg.tlb.d[mmu_idx].fulltlb[index];
+             CPUTLBEntryFull *f2 = &cpu->neg.tlb.d[mmu_idx].vfulltlb[vidx];
+             CPUTLBEntryFull tmpf;
+             tmpf = *f1; *f1 = *f2; *f2 = tmpf;
++            qemu_spin_unlock(&cpu->neg.tlb.c.lock);
++
+             return true;
+         }
+     }

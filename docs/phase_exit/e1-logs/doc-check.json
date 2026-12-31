@@ -1,0 +1,64 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "doc-check",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-30T10:53:55+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "27cd229e63503b84f9aad8cb64e1e298df61871d",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "paths",
+   "status": "PASS",
+   "expected": null,
+   "detected": "751 looked at",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/doc-check/paths.log",
+   "evidence_sha256": "ab8fd63098aa00e4695b7fc8866ae59dcdcbeed4e89c19a050d3c21121458ade"
+  },
+  {
+   "id": "findings",
+   "status": "PASS",
+   "expected": null,
+   "detected": "112 looked at",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/doc-check/findings.log",
+   "evidence_sha256": "7491a3723a820b43b0d88690dfe05c8386fc54245af4e623bb54be093c9d27b5"
+  },
+  {
+   "id": "numbers",
+   "status": "PASS",
+   "expected": null,
+   "detected": "34 looked at",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/doc-check/numbers.log",
+   "evidence_sha256": "f80a4a6b686644932cfa871c65c4bbcdc47ad40d76b1eef5cc3c7be7e0fd044d"
+  },
+  {
+   "id": "targets",
+   "status": "PASS",
+   "expected": null,
+   "detected": "198 looked at",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/doc-check/targets.log",
+   "evidence_sha256": "27d2d9db9f315c7cc2ac342e6e6308f778d77aa547e829792621f825a391228a"
+  },
+  {
+   "id": "provenance",
+   "status": "PASS",
+   "expected": null,
+   "detected": "290 looked at",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/doc-check/provenance.log",
+   "evidence_sha256": "09653d4c046f28c1cc3caba1484a026d96edb2fd4ce395130c9ed640eb738180"
+  }
+ ]
+}

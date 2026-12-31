@@ -1,0 +1,65 @@
+  PASS  qemu: pin and document say 99.9
+  PASS  qemu: only the pin says 99.9
+  PASS  qemu: only the document says 99.9
+  PASS  qemu: pin removed
+  PASS  qemu-patches: pin and document say 99.9
+  PASS  qemu-patches: only the pin says 99.9
+  PASS  qemu-patches: only the document says 99.9
+  PASS  qemu-patches: pin removed
+  PASS  libslirp: pin and document say 99.9
+  PASS  libslirp: only the pin says 99.9
+  PASS  libslirp: only the document says 99.9
+  PASS  libslirp: pin removed
+  PASS  spike: pin and document say 99.9
+  PASS  spike: only the pin says 99.9
+  PASS  spike: only the document says 99.9
+  PASS  spike: pin removed
+  PASS  spike-patches: pin and document say 99.9
+  PASS  spike-patches: only the pin says 99.9
+  PASS  spike-patches: only the document says 99.9
+  PASS  spike-patches: pin removed
+  PASS  sail: pin and document say 99.9
+  PASS  sail: only the pin says 99.9
+  PASS  sail: only the document says 99.9
+  PASS  sail: pin removed
+  PASS  riscv64-elf-gcc: pin and document say 99.9
+  PASS  riscv64-elf-gcc: only the pin says 99.9
+  PASS  riscv64-elf-gcc: only the document says 99.9
+  PASS  riscv64-elf-gcc: pin removed
+  PASS  riscv64-elf-binutils: pin and document say 99.9
+  PASS  riscv64-elf-binutils: only the pin says 99.9
+  PASS  riscv64-elf-binutils: only the document says 99.9
+  PASS  riscv64-elf-binutils: pin removed
+  PASS  python: pin and document say 99.9
+  PASS  python: only the pin says 99.9
+  PASS  python: only the document says 99.9
+  PASS  python: pin removed
+  PASS  make: pin and document say 99.9
+  PASS  make: only the pin says 99.9
+  PASS  make: only the document says 99.9
+  PASS  make: pin removed
+  PASS  dtc: pin and document say 99.9
+  PASS  dtc: only the pin says 99.9
+  PASS  dtc: only the document says 99.9
+  PASS  dtc: pin removed
+  PASS  lima: pin and document say 99.9
+  PASS  lima: only the pin says 99.9
+  PASS  lima: only the document says 99.9
+  PASS  lima: pin removed
+  PASS  clang: pin and document say 99.9
+  PASS  clang: only the pin says 99.9
+  PASS  clang: only the document says 99.9
+  PASS  clang: pin removed
+  PASS  qemu-file: another sha256 in the pin
+  PASS  qemu-file: pin removed
+  PASS  sail-file: another sha256 in the pin
+  PASS  sail-file: pin removed
+  PASS  gcc-file: another sha256 in the pin
+  PASS  gcc-file: pin removed
+  PASS  binutils-file: another sha256 in the pin
+  PASS  binutils-file: pin removed
+  PASS  a pin nobody checks
+  PASS  qemu-patches: other patches than qemu was built with
+  PASS  spike-patches: other patches than spike was built with
+neg-env: 63/63 PASS
+rc 0

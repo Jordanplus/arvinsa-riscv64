@@ -1,0 +1,64 @@
+target/riscv: set GVA for faults that sc and cbo.* raise themselves
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+These helpers wrote the address of the guest to badaddr but did not say
+that it is one, so hstatus.GVA and mstatus.GVA stayed 0 for a misaligned
+sc without a reservation.
+
+Ported on 2026-12-30 from env/qemu/0028-set-gva-for-faults-that-sc-and-cbo-raise-themselve.patch to the QEMU 11.0.50 of qbox, with changes where the sources differ.
+
+diff --git a/target/riscv/op_helper.c b/target/riscv/op_helper.c
+index b8b6884..fe8488a 100644
+--- a/target/riscv/op_helper.c
++++ b/target/riscv/op_helper.c
+@@ -163,6 +163,18 @@ static void check_zicbo_envcfg(CPURISCVState *env, target_ulong envbits,
+ #endif
+ }
+ 
++static G_NORETURN void raise_store_fault(CPURISCVState *env,
++                                         target_ulong address, int mmu_idx,
++                                         RISCVException excp, uintptr_t ra)
++{
++    env->badaddr = address;
++#ifndef CONFIG_USER_ONLY
++    env->two_stage_lookup = mmuidx_2stage(mmu_idx);
++    env->two_stage_indirect_lookup = false;
++#endif
++    riscv_raise_exception(env, excp, ra);
++}
++
+ void helper_cbo_zero(CPURISCVState *env, target_ulong address)
+ {
+     RISCVCPU *cpu = env_archcpu(env);
+@@ -239,8 +251,8 @@ static void check_zicbom_access(CPURISCVState *env,
+     ret = probe_access_flags(env, address, cbomlen, MMU_DATA_LOAD,
+                              mmu_idx, true, &phost, ra);
+     if (ret & TLB_MMIO) {
+-        env->badaddr = fault_addr;
+-        riscv_raise_exception(env, RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
++        raise_store_fault(env, fault_addr, mmu_idx,
++                          RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
+     } else if (ret != TLB_INVALID_MASK) {
+         /* Success: readable */
+         return;
+@@ -282,15 +294,15 @@ void helper_sc_probe_write(CPURISCVState *env, target_ulong addr,
+     int ret;
+ 
+     if (addr & (size - 1)) {
+-        env->badaddr = addr;
+-        riscv_raise_exception(env, RISCV_EXCP_STORE_AMO_ADDR_MIS, ra);
++        raise_store_fault(env, addr, mmu_idx, RISCV_EXCP_STORE_AMO_ADDR_MIS,
++                          ra);
+     }
+ 
+     ret = probe_access_flags(env, addr, size, MMU_DATA_STORE,
+                              mmu_idx, false, &phost, ra);
+     if (ret & TLB_MMIO) {
+-        env->badaddr = addr;
+-        riscv_raise_exception(env, RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
++        raise_store_fault(env, addr, mmu_idx,
++                          RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
+     } else if (ret != TLB_INVALID_MASK) {
+         /* Success: readable */
+         return;

@@ -1,0 +1,31 @@
+{
+ "date": "2026-12-26",
+ "what": "Does vp/count/count.c give the instructions of crun containers to the right cgroup (D18')? One-off trial, not a load of P1",
+ "setup": "QEMU 11.2.0 with env/qemu/*.patch, level server, 8 harts, -m 2G -seed 1, options of vp/count/check.py; Ubuntu 26.04 image 20261212 with its package crun 1.21",
+ "containers": "two at once, crun run with --cgroup-manager=cgroupfs; namespaces user, pid, network, ipc, uts, mount, cgroup; IDs 0-65535 mapped to 100000; memory limit 512 MiB",
+ "load": "in each container 12 processes at once with work() of vp/count/guest.S: 3,000,000 + 1000 i rounds, 100 + i system calls, 500 + i pages",
+ "known answers right": "24 of 24: instructions in user mode, system calls, getppid by number, and cgroup of each process",
+ "errors of the plugin": 0,
+ "defects that share.py finds": 0,
+ "instructions in the cgroup of each container": {
+  "p": {
+   "crun and the start of the container, firmware": 706,
+   "crun and the start of the container, kernel": 18852357,
+   "crun and the start of the container, timer": 227715,
+   "crun and the start of the container, user": 118330,
+   "the 12 processes, kernel": 30852161,
+   "the 12 processes, timer": 2989956,
+   "the 12 processes, user": 108227388
+  },
+  "q": {
+   "crun and the start of the container, firmware": 706,
+   "crun and the start of the container, kernel": 19027957,
+   "crun and the start of the container, timer": 289564,
+   "crun and the start of the container, user": 118330,
+   "the 12 processes, kernel": 30602422,
+   "the 12 processes, timer": 3003759,
+   "the 12 processes, user": 108227388
+  }
+ },
+ "not checked": "the kernel's part has no known answer; network traffic; image layers with overlayfs"
+}

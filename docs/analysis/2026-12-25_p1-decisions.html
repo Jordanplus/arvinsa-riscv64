@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1 開始前的裁決 2026-12-25</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#f6f7f9;--line:#dcdfe4;--ink:#191919;--ink2:#5c6066;--link:#1b64be;--guide:#eef4fb;--ok-bg:#e7f5ec;--ok:#1f6b35;--warn-bg:#fdf1d8;--warn:#7a5200;--bad-bg:#fdeaea;--bad:#9d2424}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--panel:#222427;--line:#3a3d42;--ink:#efefef;--ink2:#a9adb3;--link:#84b9f3;--guide:#1d2a3a;--ok-bg:#17351f;--ok:#8fdca4;--warn-bg:#3b2d0c;--warn:#f2c76a;--bad-bg:#401c1c;--bad:#f5a3a3}}
+*{box-sizing:border-box}
+body{font:16px/1.7 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;max-width:1040px;margin:0 auto;padding:0 24px 80px;background:var(--bg);color:var(--ink)}
+h1{font-size:1.8rem;line-height:1.3;margin:32px 0 8px}h2{font-size:1.35rem;margin:52px 0 12px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:4px 0 8px}h4{font-size:1rem;margin:18px 0 6px}
+a{color:var(--link)}.meta,.note{color:var(--ink2);font-size:.9rem}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--panel);padding:1px 5px;border-radius:4px}
+.toc{background:var(--panel);border-radius:8px;padding:12px 20px;margin:20px 0}.toc ol{columns:2;margin:6px 0;list-style:none;padding:0}
+.banner{border-left:5px solid var(--warn);background:var(--warn-bg);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0}.banner strong{font-size:1.12rem}
+.guide{background:var(--guide);padding:12px 18px;border-radius:8px;margin:12px 0 18px}.guide div{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--panel);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;padding:1px 10px;border-radius:11px;font-size:.82rem;font-weight:600;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}.warn{background:var(--warn-bg);color:var(--warn)}.bad{background:var(--bad-bg);color:var(--bad)}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:22px 0}
+.opt td:first-child{min-width:170px}.opt label{font-weight:600;cursor:pointer}.opt tr:has(input:checked){background:var(--guide)}
+textarea{width:100%;font:inherit;font-size:.93rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
+button{font:inherit;padding:6px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;margin:0 8px 8px 0}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+.fig{overflow-x:auto}.fig svg{min-width:760px;width:100%;height:auto}
+.fig rect{fill:var(--panel);stroke:var(--line)}.fig text{fill:var(--ink);font:14px -apple-system,"PingFang TC","Noto Sans TC",sans-serif}.fig .s{fill:var(--ink2);font-size:12px}.fig path{stroke:var(--ink2);fill:none;stroke-width:1.5}.fig marker path{fill:var(--ink2);stroke:none}
+.top{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:8px;text-decoration:none;font-size:.88rem}
+@media(max-width:700px){.toc ol{columns:1}}
+@media print{.top,button{display:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>P1 開始前，需要你決定的 12 題</h1>
+<div class="meta">產生日期 2026-12-25｜對應 <code>project-plan.md</code> §2 的 O3、O4、O5、O18，加上查證後發現必須先答的前提｜證據原檔：<code>docs/analysis/data/2026-12-25_p1-decisions-evidence.json</code></div>
+</header>
+
+<nav class="toc" id="toc"><b>目錄</b><ol>
+<li><a href="#s1">§1 結論</a></li><li><a href="#s2">§2 怎麼讀這份報告</a></li><li><a href="#s3">§3 計畫裡已經過時的三件事</a></li><li><a href="#s4">§4 前提：和誰比、在哪量（第 1–3 題）</a></li><li><a href="#s5">§5 量什麼負載（第 4–7 題，O4、O5）</a></li><li><a href="#s6">§6 Gate A 怎麼判（第 8–11 題，O3）</a></li><li><a href="#s7">§7 假設門檻與延遲（第 12 題，O18）</a></li><li><a href="#s8">§8 我直接採用的預設值</a></li><li><a href="#s9">§9 答完之後</a></li><li><a href="#s10">§10 你的回覆</a></li><li><a href="#s11">§11 附錄：出處與限制</a></li></ol></nav>
+
+<section id="s1"><h2>§1 結論</h2>
+<div class="banner"><strong>已裁決（2026-12-25），這一頁只留作紀錄。</strong><br>結果是 <code>project-plan.md</code> 的 D11–D17。和本頁建議不同的有：不租機器，也不在現成晶片上量（第 2 題），所以第 3、8、9、10 題不必再答；第 7 題改為 4 題；第 11 題改成 Gate A 的唯一條件；第 12 題只判定 H4，重播誤差試過後另訂（D17）；第 6 題不做 bubblewrap，第 4 題不做 mini-swe-agent 對照。以下是裁決前的原文。</div>
+<div class="banner"><strong>同意全部建議的話，回我「全部照建議」就可以。</strong><br>有六題請你一定要自己看過：第 1 題（和誰比）、第 8 題（R 怎麼算）、第 9 題（除了 R 還看什麼）會直接改變 Gate A 的結果；第 2 題（租機器）、第 5 題（LLM）要花錢；第 11 題會讓你負責在 Gate A 前找到目標客戶。</div>
+<ul>
+<li><b>最大的發現：計畫列出的三個檔位，粗估都比 Graviton 5 慢。</b>以 2–3 GHz 計，6-wide 約是它單核的 0.3–0.7 倍，8-wide 約 0.5–0.8 倍，4-wide 更低（計畫還沒凍結目標）；8-wide 在最樂觀的一端約等於上一代的 Graviton 4。所以對手若是最新的 Arm 伺服器，賣點不能是「任務跑得更快」，只能是每台機器放更多 agent、面積、功耗或可授權的 IP。</li>
+<li><b>因此只看 R 不夠。</b>R 高只表示核心速度重要；我們若比較慢，R 越高反而越吃虧。建議 Gate A 再加一項：CPU 和記憶體哪個先用完（第 9 題）。但即使兩項都過，也只表示核心值得做，不表示我們贏過對手。</li>
+<li><b>建議短期租一台 Graviton 5 雲端 VM 量測，估計約 94 美元。</b>主要好處是 R 不用換算、沒有大小核混用、記憶體夠、不用讓出你的 Mac。H1、H2 也才量得到，但結論只代表這顆 Arm 核心。這需要改判 D7。</li>
+<li><b>門檻數字 30%／50% 建議保留。</b></li>
+</ul>
+<p>全部照建議的已知費用：租機約 94 美元，LLM 約 37–119 美元（含對照 harness 的 4 題，不含重錄），都是估計。我不會在你同意前開帳號、租機器或呼叫付費 API。</p>
+</section>
+
+<section id="s2"><h2>§2 怎麼讀這份報告</h2>
+<div class="tw"><table><tr><th>你想知道</th><th>看哪裡</th></tr>
+<tr><td>為什麼題目比原本的四題多</td><td><a href="#s3">§3</a></td></tr>
+<tr><td>要不要花錢租機器</td><td><a href="#q2">第 2 題</a></td></tr>
+<tr><td>用哪個 agent 程式、哪個 LLM</td><td><a href="#q4">第 4 題</a>、<a href="#q5">第 5 題</a></td></tr>
+<tr><td>什麼結果會讓專案停下來</td><td><a href="#s6">§6</a></td></tr>
+<tr><td>你替我決定了什麼</td><td><a href="#s8">§8</a></td></tr>
+<tr><td>數字從哪來、可不可信</td><td><a href="#s11">§11</a></td></tr></table></div>
+<p>每題的選項 A 都是建議。請照順序答，前面的答案會影響後面。只有一個例外：第 9 題選 A 或 C 時，會用到第 12 題的 H5 定義。</p>
+<div class="fig"><svg viewBox="0 0 900 210" role="img" aria-label="題目相依關係：第 1 題影響第 2 題與第 8 到 11 題；第 2 題選 B 或 C 才要答第 3 題；第 4 到 7 題與第 2 題影響第 8 到 11 題；第 8 題與第 4 題影響第 12 題">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<rect x="10" y="20" width="150" height="54" rx="8"/><text x="85" y="43" text-anchor="middle">1 和哪顆核心比</text><text x="85" y="62" text-anchor="middle" class="s">換算的基準</text>
+<rect x="220" y="20" width="150" height="54" rx="8"/><text x="295" y="43" text-anchor="middle">2 在哪台機器量</text><text x="295" y="62" text-anchor="middle" class="s">租或不租</text>
+<rect x="220" y="130" width="150" height="54" rx="8"/><text x="295" y="153" text-anchor="middle">3 讓出 Mac</text><text x="295" y="172" text-anchor="middle" class="s">第 2 題選 B、C 才要答</text>
+<rect x="430" y="130" width="190" height="54" rx="8"/><text x="525" y="153" text-anchor="middle">4–7 負載與沙箱</text><text x="525" y="172" text-anchor="middle" class="s">agent 程式、LLM、沙箱、題數</text>
+<rect x="430" y="20" width="190" height="54" rx="8"/><text x="525" y="43" text-anchor="middle">8–11 Gate A 怎麼判</text><text x="525" y="62" text-anchor="middle" class="s">R 的算法、判準、門檻、中間</text>
+<rect x="690" y="75" width="190" height="54" rx="8"/><text x="785" y="98" text-anchor="middle">12 假設門檻</text><text x="785" y="117" text-anchor="middle" class="s">H1–H7、重播誤差、延遲</text>
+<g marker-end="url(#a)"><path d="M160 47H216"/></g><g marker-end="url(#a)"><path d="M295 74V126"/></g><g marker-end="url(#a)"><path d="M370 47H426"/></g><g marker-end="url(#a)"><path d="M525 130V78"/></g><g marker-end="url(#a)"><path d="M620 47L688 88"/></g><g marker-end="url(#a)"><path d="M620 157L688 116"/></g>
+</svg></div>
+<p class="note">用詞：<b>harness</b> 是包在 LLM 外面的 agent 程式，負責呼叫工具。<b>R</b> 是任務時間裡（不含等 LLM）CPU 真的在跑的比例，R 越高，核心速度越重要。<b>N</b> 是同時跑幾個 agent。<b>k</b> 是量測機器比參考核心快幾倍，用來換算 R。<b>PMU</b> 是 CPU 內建的效能計數器。<b>frontend</b> 是取指令的部分，<b>backend</b> 是執行與存取記憶體的部分。<b>microVM</b> 是啟動很快的小型虛擬機。<b>重播</b>是把錄好的 agent 過程照原樣再跑一次，LLM 的回應用錄的。<b>P1–P3</b> 是計畫的階段：P1 量負載，P2 做效能模型，P3 凍結規格。<b>Gate A</b> 是 P1 結束時決定要不要繼續的檢查。<b>D7</b> 是「只用 Mac、lima、Colab」的決策編號，<b>O</b> 開頭是待裁決編號。<b>H1–H7</b> 是 P1 要驗證的假設；虛擬化擴充一律寫全名，不簡寫成 H。<b>hart</b> 是 RISC-V 的一個硬體執行緒。<b>TLB</b> 是位址轉換的快取。<b>Zvkng</b> 是向量加解密擴充，加速 AES-GCM（加密連線用）與 SHA-2（雜湊）。<b>crun</b> 是建立容器的程式。<b>95 百分位</b>是有 95% 的時間不超過的值。<b><code>server</code> 級、<code>candidate</code> 級</b>是 <code>spec/isa.toml</code> 的兩種設定：前者是建議的商用設定，後者再打開還要量測才決定的擴充。<b>bubblewrap</b> 是不用容器、直接限制行程權限的 Linux 工具。<code>[workload F04]</code> 這種寫法指 <code>docs/analysis/2026-12-25_research-findings.md</code> 裡的條目。</p>
+</section>
+
+<section id="s3"><h2>§3 計畫裡已經過時的三件事</h2>
+<div class="guide"><div><b>為什麼看這段：</b>這三件事是題目變多、選項改變的原因。</div><div><b>關注什麼：</b>它們都是查證 O3、O4、O5、O18 時才發現的。</div><div><b>結論：</b>計畫原文不能直接照著凍結。</div></div>
+<div class="tw"><table><tr><th>計畫現在的寫法</th><th>查到的事實</th><th>影響</th></tr>
+<tr><td>主要 harness 用 Node.js 系，因為有公開量測可對照（O4）</td><td>那份量測用的是 Claude Code。它從 2.1.113 版起改成原生執行檔，也沒有 riscv64 版 <a href="#r1">[1]</a></td><td>現行 Claude Code 無法在我們的 RISC-V 虛擬平台上跑，要換一個</td></tr>
+<tr><td>唯一直接量 agent 的資料偏 backend 受限（§0、R2）</td><td>2026-12-18 的新論文量了 36 題 coding 工作，在 x86 上 frontend 佔 29.7–32.7%，backend 約 21.6–29% <a href="#r2">[2]</a></td><td>方向相反。瓶頸會隨 harness 和 CPU 改變，H1、H2 更需要自己量</td></tr>
+<tr><td>KVM guest 在模擬器裡能不能跑還沒確認（O5）</td><td>查到一份 2020 年的完整開機紀錄 <a href="#r3">[3]</a></td><td>能跑。還沒確認的只剩「我們修補過的 QEMU 加新式中斷控制器」這個組合</td></tr></table></div>
+</section>
+
+<section id="s4"><h2>§4 前提：和誰比、在哪量</h2>
+<div class="guide"><div><b>為什麼看這段：</b>後面每個門檻都要換算成「對誰而言」。</div><div><b>關注什麼：</b>對手不同，同一個 R 的意思會相反。</div><div><b>結論：</b>建議用 Graviton 5 當參考核心，並直接租一台來量。</div></div>
+
+<article class="q" id="q1"><h3>第 1 題　拿哪顆核心當參考？</h3>
+<p>計畫把這題排在 Gate A（O16，目標客戶）。但門檻的換算現在就要用到它，所以「和哪顆核心比」要先答；「客戶是誰」仍留到 Gate A。</p>
+<h4>同一個 R，對手不同時任務會快多少</h4>
+<div class="tw"><table><tr><th>我們的核心相對對手</th><th class="n">R＝30%</th><th class="n">R＝50%</th><th class="n">R＝70%</th></tr>
+<tr><td>0.5 倍</td><td class="n">0.77 倍（變慢）</td><td class="n">0.67 倍（變慢）</td><td class="n">0.59 倍（變慢）</td></tr>
+<tr><td>0.7 倍</td><td class="n">0.89 倍（變慢）</td><td class="n">0.82 倍（變慢）</td><td class="n">0.77 倍（變慢）</td></tr>
+<tr><td>1.5 倍</td><td class="n">1.11 倍</td><td class="n">1.20 倍</td><td class="n">1.30 倍</td></tr>
+<tr><td>2 倍</td><td class="n">1.18 倍</td><td class="n">1.33 倍</td><td class="n">1.54 倍</td></tr></table></div>
+<p class="note">計算：1 ÷（1 − R ＋ R ÷ 速度比），是理論值，不含等 LLM 的時間。</p>
+<div class="tw"><table class="opt"><tr><th>選項</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q1" value="A" data-t="Graviton 5"> A. Graviton 5</label> <span class="chip ok">建議</span></td><td>有獨立量測的分數；可以直接租來量；是伺服器市場上的實際對手之一</td><td>我們的 6-wide 檔位粗估只有它的 0.3–0.7 倍 <a href="#r4">[4]</a>，所以 R 高不等於有賣點；第 9 題只能補一部分</td></tr>
+<tr><td><label><input type="radio" name="q1" value="B" data-t="RISC-V 中階核心（Ascalon S 等級）"> B. RISC-V 中階核心</label><br>Ascalon S 等級</td><td>同一個市場的直接對手；我們的 6-wide 檔位粗估是它的 0.8–1.5 倍，1.5 倍只在最樂觀的一端</td><td>沒有查到可量的晶片，分數是粗估。門檻 30%／50% 換算成量測值，在 Mac 上約 9%／19%，在 Graviton 5 上約 16%／31%，比較容易放行；在 Mac 上幾乎等於沒有檢查。選 B 時第 10 題的門檻建議重訂，請在備註寫，或讓我另提一版</td></tr></table></div>
+<p><b>為什麼建議 A：</b>參考核心要能量得到。選 A 之後，產品賣點仍要在 Gate A 和目標客戶一起決定。</p>
+</article>
+
+<article class="q" id="q2"><h3>第 2 題　要不要短期租一台 Arm 雲端 VM？（改判 D7）</h3>
+<p>D7 決定只用 Mac、lima、Colab。現在確認 lima 與 Colab 的 VM 都讀不到 PMU；Mac 本機的 Instruments 只能看 macOS 程式，看不到 Linux 容器。原計畫是 P1 第 2 週才問你，但第 1、3、8、10 題都受它影響，所以提前。</p>
+<div class="tw"><table class="opt"><tr><th>選項</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q2" value="A" data-t="租 AWS m9g.12xlarge，上限 250 美元"> A. 租，上限 250 美元</label> <span class="chip ok">建議</span><br>AWS m9g.12xlarge（Graviton 5）</td><td>第 1 題選 A 時 R 不用換算；沒有大小核混用；不用停你的其他 VM；記憶體 192 GB，N＝8 放得下；H1、H2 量得到數字</td><td>每小時約 2.35 美元，40 小時約 94 美元 <a href="#r5">[5]</a>（量測本身估 12–23 小時，其餘留給重跑），不含儲存與流量。需要你的 AWS 帳號。H1、H2 的結論只代表 Graviton 5；同一批工作在 x86 上是 frontend 較高。PMU 可讀是 AWS 文件的說法，會先用合成程式確認；讀不到的話，R 照樣在這台量，H1、H2 記為沒有結論</td></tr>
+<tr><td><label><input type="radio" name="q2" value="B" data-t="不租，只用 Mac"> B. 不租，只用 Mac</label></td><td>不花錢，資料都在本機</td><td>H1、H2 幾乎確定沒有結論，P3 相關參數要標「無實測依據」。R 要用估計的 k≈1.8 換算 <a href="#r4">[4]</a>。需要答第 3 題</td></tr>
+<tr><td><label><input type="radio" name="q2" value="C" data-t="只租幾小時量 PMU 與 k，上限 50 美元"> C. 只租幾小時</label><br>量 H1、H2 和 k，上限 50 美元</td><td>約 10 小時、約 23 美元（推測）；k 有實測值</td><td>R 仍在 Mac 上量，要換算、有大小核混用，也要答第 3 題；兩邊都要架環境</td></tr></table></div>
+<p class="note">會放到雲端 VM 上的東西：公開題庫的映像、錄好的 agent 過程、量測程式。金鑰請不要貼在對話裡，到時由你在自己的終端機登入。</p>
+</article>
+
+<article class="q" id="q3"><h3>第 3 題　（第 2 題選 B 或 C 才要答）量測時能不能讓出這台 Mac？</h3>
+<p>機器上另一台 VM <code>cva6-build</code> 正在執行，設定 16 GB。它不屬於本專案，我不會動它。兩台 VM 各 16 GB 就用滿 32 GB。</p>
+<div class="tw"><table class="opt"><tr><th>選項</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q3" value="A" data-t="量測時段由我停掉 cva6-build，並讓出 Mac"> A. 你在量測時段自己停掉它，並讓出 Mac</label> <span class="chip ok">建議</span></td><td>量測 VM 可開 20 GB，N＝4 時每個 agent 有約 4 GB</td><td>Mac 約 12–23 小時（推測）不能做別的事，可分成幾個晚上。請在備註寫可用時段</td></tr>
+<tr><td><label><input type="radio" name="q3" value="B" data-t="不停 cva6-build"> B. 不停</label></td><td>不影響你現在的工作</td><td>另一台 VM 會干擾時間數據，結論要標明；可用的題目較少</td></tr></table></div>
+<p class="note">選 B 時，後面的設定改成：量測 VM 12 GB（建議值），N 只跑 1 和 4，題目只選宣告記憶體 2 GB 的（題庫共 68 題）。第 8 題若選 C，判定也只能用 N＝4。</p>
+</article>
+</section>
+
+<section id="s5"><h2>§5 量什麼負載（O4、O5）</h2>
+<div class="guide"><div><b>為什麼看這段：</b>R 和 H1–H6 的數字主要由負載決定。</div><div><b>關注什麼：</b>能不能同時在 Arm 與 RISC-V 上跑、能不能重播。</div><div><b>結論：</b>用開源的 Pi、公開題庫 40 題，以容器判定。</div></div>
+
+<article class="q" id="q4"><h3>第 4 題　主要用哪個 harness？</h3>
+<p>現行的 Claude Code 沒有 riscv64 版，做不到 P1「在虛擬平台上重播」的出關條件，所以不列入選項。</p>
+<div class="tw"><table class="opt"><tr><th>選項</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q4" value="A" data-t="Pi（npm 版）"> A. Pi，npm 版</label> <span class="chip ok">建議</span></td><td>MIT 授權；用 Node.js 執行，Arm 與 RISC-V 能跑同一份程式；Ubuntu 26.04 的 riscv64 套件庫有夠新的 Node.js <a href="#r6">[6]</a></td><td>還沒在 riscv64 上親自跑過。送給 LLM 的內容比 Claude Code 少很多，會低估 TLS 與 harness 本身的負擔</td></tr>
+<tr><td><label><input type="radio" name="q4" value="B" data-t="Claude Code 2.1.112"> B. Claude Code 2.1.112</label><br>最後一個 JavaScript 版</td><td>最能對照既有的公開量測</td><td>舊版，已停止演進；非開源授權，用於發表量測前要查條款；riscv64 上也沒有實測紀錄</td></tr>
+<tr><td><label><input type="radio" name="q4" value="C" data-t="Codex CLI"> C. Codex CLI</label></td><td>Apache-2.0；代表 harness 改成編譯執行檔的趨勢</td><td>官方沒有 riscv64 版；內含 V8，要靠很小的社群專案或自己編</td></tr></table></div>
+<p>不論選哪個，都另外用 Python 寫的 mini-swe-agent 跑 4 題當對照，只報告、不判定。這 4 題只在 Arm 上跑，不進 QEMU：它依賴的多個 Python 套件沒有 riscv64 版，要自己編，風險比 Pi 高。Pi 在 RISC-V 上起不來時，會先回來問你，不自行換。</p>
+</article>
+
+<article class="q" id="q5"><h3>第 5 題　錄製用哪個 LLM、費用上限多少？</h3>
+<p>計畫沒有列這題。每題要用真的 LLM 錄一次，之後重播不再花錢。換模型會改變 agent 的行為，所以要先定。</p>
+<div class="tw"><table class="opt"><tr><th>選項</th><th class="n">40 題估計</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q5" value="A" data-t="Claude Sonnet 5.6，上限 200 美元"> A. Claude Sonnet 5.6，上限 200 美元</label> <span class="chip ok">建議</span></td><td class="n">33–108 美元</td><td>便宜，留有重錄的額度</td><td>解題過程可能和更強的模型不同</td></tr>
+<tr><td><label><input type="radio" name="q5" value="B" data-t="Claude Opus 5.6，上限 400 美元"> B. Claude Opus 5.6，上限 400 美元</label></td><td class="n">67–216 美元</td><td>較強的模型，較接近重度使用者</td><td>約貴一倍</td></tr>
+<tr><td><label><input type="radio" name="q5" value="C" data-t="其他，見備註"> C. 其他供應商或自架</label></td><td class="n">未估</td><td>可配合你手上的帳號</td><td>請在備註寫模型與上限</td></tr></table></div>
+<p class="note">假設每題 31–100 步、每步 10 萬個輸入 token（95% 走快取）、500 個輸出 token，單價依官方價目表 <a href="#r7">[7]</a>。表中只算 Pi 的 40 題；對照 harness 的 4 題約再加一成，重錄另計。思考用的 token 按輸出計價，沒有算進去，實際可能更高；到上限就停。會送給供應商的是公開題庫的內容。錄下的過程先不公開，要公開前再查供應商條款。</p>
+</article>
+
+<article class="q" id="q6"><h3>第 6 題　量哪些沙箱？（O5）</h3>
+<div class="tw"><table class="opt"><tr><th>選項</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q6" value="A" data-t="容器判定，加 KVM guest 計數與 bubblewrap 對照"> A. 用容器判定，另加兩組只報告的對照</label> <span class="chip ok">建議</span><br>QEMU 裡的 KVM guest（只數事件）；bubblewrap 12 題</td><td>容器在兩種架構都有官方檔案，最穩。KVM guest 讓虛擬化擴充有實際事件次數可看；P5 本來就要能開 KVM guest。bubblewrap 是本機 coding agent 的實際做法</td><td>沒有 microVM 的時間數據。事件次數也不能直接決定 TLB 要多大，那要等 P2 的模型</td></tr>
+<tr><td><label><input type="radio" name="q6" value="B" data-t="只量容器"> B. 只量容器</label></td><td>最省工</td><td>虛擬化擴充的設計完全沒有自己的負載依據</td></tr>
+<tr><td><label><input type="radio" name="q6" value="C" data-t="A 再加 Firecracker，限時一週"> C. A 再加 Firecracker</label><br>限時一週</td><td>涵蓋雲端平台的做法：查到的 11 個平台中，5 個只用 VM 或 microVM</td><td>租來的 m9g.12xlarge 不支援在 VM 裡再開 VM <a href="#r5">[5]</a>，所以第 2 題選 A 時，這組仍要在你的 Mac 上做；時間會偏慢，只能看量級；Firecracker 官方說這種環境沒有充分測試；riscv64 沒有 Firecracker</td></tr>
+<tr><td><label><input type="radio" name="q6" value="D" data-t="以 microVM 判定"> D. 以 microVM 判定</label></td><td>最凸顯虛擬化擴充的價值</td><td>時間失真，兩種架構用的軟體又不同，不適合拿來做 go／no-go</td></tr></table></div>
+<p>gVisor 沒有 riscv64 版，WebAssembly 跑不了一般的編譯器與 git（推測），都不做 <a href="#r3">[3]</a>。</p>
+</article>
+
+<article class="q" id="q7"><h3>第 7 題　用哪個題庫、幾題？</h3>
+<p>計畫沒有寫題庫和題數，但題數直接決定 Gate A 會不會誤判：</p>
+<div class="tw"><table><tr><th>真實的 R</th><th class="n">12 題：量到 R 低於 30%／兩線之間／50% 以上</th><th class="n">40 題：低於 30%／兩線之間／50% 以上</th></tr>
+<tr><td>20%（應該低於 30%）</td><td class="n">87／12／0 %</td><td class="n">95／5／0 %</td></tr>
+<tr><td>35%（應該在兩線之間）</td><td class="n">31／63／6 %</td><td class="n">19／80／1 %</td></tr>
+<tr><td>45%（應該在兩線之間）</td><td class="n">5／66／29 %</td><td class="n">1／80／20 %</td></tr>
+<tr><td>60%（應該在 50% 以上）</td><td class="n">0／14／86 %</td><td class="n">0／5／95 %</td></tr></table></div>
+<p class="note">只看 R，沒有算第 9 題的第二個條件。自行模擬，不是量測；題目長短的分布取自公開論文，每題 R 的散布是假設。程式：<code>docs/analysis/data/2026-12-25_gate-a-sim.py</code>。四捨五入後相加可能不是 100。</p>
+<div class="tw"><table class="opt"><tr><th>選項</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q7" value="A" data-t="Terminal-Bench 2.1，40 題，其中 4 題進 QEMU"> A. Terminal-Bench 2.1，40 題</label> <span class="chip ok">建議</span><br>其中 4 題也進 QEMU</td><td>Apache-2.0；誤判較少；68／89 題只宣告 2 GB 記憶體</td><td>映像要自己重建成 Arm 與 RISC-V 版；全部題目都允許連網，要挑能離線重播的，40 題能不能湊齊還不知道</td></tr>
+<tr><td><label><input type="radio" name="q7" value="B" data-t="Terminal-Bench 2.1，12 題"> B. 同題庫，12 題</label></td><td>量測與錄製時間約三分之一</td><td>真實 R 是 35% 時，約三成機會量到低於 30%</td></tr>
+<tr><td><label><input type="radio" name="q7" value="C" data-t="SWE-rebench，40 題"> C. SWE-rebench，40 題</label></td><td>和最接近的公開量測同題庫</td><td>映像中位數 3.5 GB，40 題約 140 GB；抽查的映像只有 x86 版，要逐題重建</td></tr></table></div>
+<p>選題規則先寫死：宣告記憶體 4 GB 以內、可離線重播。所有剔除的題目與原因都列出。湊不到 40 題就全部用上，少於 30 題先回來問你（建議值）。</p>
+</article>
+</section>
+
+<section id="s6"><h2>§6 Gate A 怎麼判（O3）</h2>
+<div class="guide"><div><b>為什麼看這段：</b>這是專案唯一一次「要不要停」的正式檢查。</div><div><b>關注什麼：</b>門檻要真的擋得住，也不能靠看完結果才改規則。</div><div><b>結論：</b>門檻數字不變；R 的算法改掉，加看 CPU 和記憶體誰先用完，中間區間的處理先寫死。</div></div>
+<article class="q" id="q8"><h3>第 8 題　R 怎麼算？</h3>
+<p>R 是「換一顆更快的核心，有多少時間會變短」的上限。下面三件事都會改變結果，而且查證時的意見不一致，所以請你決定：</p>
+<div class="tw"><table><tr><th>要不要算</th><th>影響</th><th>建議與另一種意見</th></tr>
+<tr><td>排隊等 CPU 的時間</td><td>算進去，R 變高</td><td>不算，另外報告。排隊加核心就能解決，不需要更快的核心</td></tr>
+<tr><td>建立沙箱的時間</td><td>可能變高也可能變低：公開數據中它佔整個任務 31–48% <a href="#r8">[8]</a>，但沒有說是在用 CPU 還是等磁碟</td><td>不算，另報一個含它的 R。理由是它很受磁碟與容器設定影響。另一種意見是要算，因為計畫本來就把容器程式的 CPU 時間算進任務</td></tr>
+<tr><td>用幾個 agent 同時跑來判定</td><td>N 越大，排隊與記憶體壓力越大</td><td>N＝4。計畫寫 N＝8、換頁就改 N＝4，會讓判定點隨結果改變</td></tr></table></div>
+<div class="tw"><table class="opt"><tr><th>選項</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q8" value="A" data-t="排隊與沙箱建立都不算，N＝4 判定"> A. 排隊、沙箱建立都不算，N＝4</label> <span class="chip ok">建議</span></td><td>最接近「核心速度的影響」；判定點固定</td><td>沙箱建立若真的很吃 CPU，會低估核心的價值；只能從另外報的數字看出來</td></tr>
+<tr><td><label><input type="radio" name="q8" value="B" data-t="排隊不算、沙箱建立要算，N＝4 判定"> B. 同 A，但沙箱建立要算</label></td><td>最接近使用者實際等的時間</td><td>結果會隨磁碟與容器設定大幅變動，換台機器可能就換結論</td></tr>
+<tr><td><label><input type="radio" name="q8" value="C" data-t="計畫原本的算法：排隊要算，N＝8 判定，換頁就改 N＝4"> C. 計畫原本的算法</label><br>排隊要算，N＝8，換頁就改 N＝4</td><td>不用改文件</td><td>vCPU 越少 R 越高，容易誤放行；沙箱建立算不算沒寫清楚；判定用的 N 會隨結果改變</td></tr></table></div>
+<p>選 A 時，R ＝ 在跑的時間 ÷（在跑的時間 ＋ 被擋住的時間）。一邊等 LLM 一邊跑工具的時間要算進去，只扣掉純粹等 LLM 的時間。所有任務先加總再相除，換算到參考核心後，用一個數字對門檻。</p>
+<p class="note">誤差範圍照報，但不改變判定：模擬顯示，若要求整個誤差範圍都低於 30% 才算不通過，Mac 上真實 R 只有 15% 時，判成低於 30% 的機會從 81% 掉到 33%（只看 R）。</p>
+</article>
+
+<article class="q" id="q9"><h3>第 9 題　除了 R，還要看什麼？</h3>
+<p>R 只回答「核心速度重不重要」。如果賣點是「每台機器放更多 agent」，要看的是 CPU 和記憶體哪個先用完（就是 H5，以每顆核心配 4 GB 計）。記憶體先用完的話，再好的核心也放不下更多 agent。CPU 先用完的話，核心愈快，放得下的 agent 愈多。</p>
+<div class="tw"><table><tr><th>選 A 時的判定（選 C 只改左下格）</th><th>CPU 先用完</th><th>記憶體先用完</th></tr>
+<tr><td>R 達到通過線</td><td><span class="chip ok">通過</span></td><td><span class="chip warn">中間</span>，照第 11 題</td></tr>
+<tr><td>R 在兩線之間</td><td><span class="chip warn">中間</span>，照第 11 題</td><td><span class="chip warn">中間</span>，照第 11 題</td></tr>
+<tr><td>R 低於不通過線</td><td><span class="chip warn">中間</span>，照第 11 題<br>（選 C：<span class="chip bad">不通過</span>）</td><td><span class="chip bad">不通過</span></td></tr></table></div>
+<p>兩邊的需求換算成「要幾顆核心的份量」後，相差不到 20%（建議值）就當成分不出來，整格算「中間」。H5 量不出來時不得算通過，先補量測。</p>
+<h4>公開數據比較像哪一欄</h4>
+<p>比較像 <b>CPU 先用完</b>，但沒有定論。每核配 4 GB 時，同一份公開數據 <code>[workload F04]</code> 用平均比平均，CPU 的需求約是記憶體的 2 倍；用尖峰比尖峰，約 1.7 倍（記憶體都取波動最大的那一題）。只有拿尖峰記憶體比平均 CPU 時，才是記憶體先用完；論文作者就是這樣算，結論是記憶體先卡住 <a href="#r8">[8]</a>。如果平台必須替每個 agent 保留尖峰記憶體，作者的算法比較接近實況。第 12 題要用的 95 百分位沒有公開值。</p>
+<div class="tw"><table class="opt"><tr><th>選項</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q9" value="A" data-t="R 和 CPU／記憶體誰先用完一起看"> A. R 和「誰先用完」一起看</label> <span class="chip ok">建議</span></td><td>R 低但 CPU 先用完時，保留「放更多 agent」這條路；H5 本來就要量，不增加工作</td><td><b>CPU 先用完時，R 再低也不會直接不通過</b>，只會落到第 11 題；記憶體先用完時則不可能直接通過。第 1 題選 A 時，「通過」只表示核心速度重要，<b>不表示我們有優勢</b>：我們較慢，每顆核心能放的 agent 也較少（6-wide 粗估約 Graviton 5 的 0.3–0.7 倍），要靠面積或功耗補回來。每核 4 GB 是假設；只選 4 GB 以內的題目，會讓記憶體看起來比較寬鬆</td></tr>
+<tr><td><label><input type="radio" name="q9" value="B" data-t="只看 R"> B. 只看 R</label><br>計畫現在的寫法</td><td>規則單純；R 低就停</td><td>第 1 題選 A 時，通過不代表有賣點；記憶體先用完也照樣通過；R 低時會漏掉「放更多 agent」這條路</td></tr>
+<tr><td><label><input type="radio" name="q9" value="C" data-t="同 A，但 R 低於不通過線就不通過"> C. 同 A，但 R 低就不通過</label></td><td>最嚴格：任一項不好都不會直接通過，R 低一定停</td><td>和 B 一樣會漏掉「放更多 agent」這條路</td></tr></table></div>
+<p><b>A 和 C 怎麼選：</b>如果你認為「每台機器放更多 agent」本身就值得做這顆核心，選 A；如果 R 太低你就想停，選 C。選 A 時，要靠第 11 題選 A 才擋得住 R 很低的情況。</p>
+<p class="note">面積和功耗也是可能的賣點，但 P1 還沒有模型，量不到，要等 P2、P3。</p>
+</article>
+
+<article class="q" id="q10"><h3>第 10 題　R 的門檻設在哪裡？</h3>
+<p>最接近我們情境的公開數據（Claude Code 跑修 bug 題）推得 R 的上限約 21% 與 31%；另一篇論文三個 coding 題庫的平均推得約 56%，其中修 bug 題的上限從圖上讀接近 100%，等於沒有限制 <a href="#r8">[8]</a>。這些都是在別的機器上量的，沒有換算；第一份用桌上型 Intel 處理器，如果它和 M5 一樣比參考核心快 1.8 倍（假設），21% 與 31% 會變成約 32% 與 45%。<b>公開數據分不出 R 在 30% 之上還是之下，低於 30% 是實際可能的結果。</b></p>
+<div class="tw"><table class="opt"><tr><th>選項</th><th>意思（以核心快 1.5 倍計）</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q10" value="A" data-t="30%／50%"> A. 30%／50%</label> <span class="chip ok">建議</span></td><td>低於 30%：任務最多快 11%，不通過。50% 以上：最多可快 20% 以上，通過</td><td>兩條線分別對應約一成和兩成的改善，刻度好懂</td><td>仍是工程判斷，沒有客戶佐證。第 1 題選 A 時我們不會快 1.5 倍，「一成、兩成」只是刻度，不是賣點</td></tr>
+<tr><td><label><input type="radio" name="q10" value="B" data-t="50%／70%"> B. 50%／70%</label></td><td>要能快 20% 才不否決，30% 才通過</td><td>放行後賣點明確</td><td>比較可能不通過，但公開數據互相矛盾，說不準</td></tr>
+<tr><td><label><input type="radio" name="q10" value="C" data-t="20%／40%"> C. 20%／40%</label></td><td>最多只快 7% 也不否決</td><td>誤殺少</td><td>R＝20% 時，核心無限快也只讓任務快 1.25 倍</td></tr></table></div>
+<p class="note">第 9 題選 A 或 C 時，「通過」還要看 CPU 與記憶體誰先用完；選 A 時「不通過」也是。</p>
+</article>
+
+<article class="q" id="q11"><h3>第 11 題　落在中間時怎麼辦？</h3>
+<p>依公開數據，落在中間的機會很大。計畫寫「由使用者看完報告後決定」，但先寫下預設做法，可以避免看到數據後才找理由。</p>
+<p>計畫另有一條規則，選 A 或 C 時不受影響，選 B 要一起改掉：就算直接通過，Gate A 時還沒有目標客戶，也要你明確接受這個風險才進 P2（O16、R14）。</p>
+<div class="tw"><table class="opt"><tr><th>選項</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q11" value="A" data-t="有具名目標客戶才進 P2，否則先修訂定位"> A. 有具名的目標客戶才進 P2，否則先修訂定位</label> <span class="chip ok">建議</span></td><td>數據說不準時，用客戶來決定；和直接通過不同，這裡不能只靠「接受風險」放行</td><td>你得在 Gate A 前找到客戶或取得回饋</td></tr>
+<tr><td><label><input type="radio" name="q11" value="B" data-t="預設進 P2，並修改 R14"> B. 預設進 P2</label></td><td>不會卡住</td><td>第 9 題選 A 時，只有「R 低而且記憶體先用完」才會停，等於 R 幾乎沒有下限；選 B 或 C 時，等於把 R 的門檻降到 30%。也要一起改掉 R14。P2 只檢查模型可不可信，下一次檢查賣點要到 P3 結束前的競品對照（R15），走錯時可能多花約 7–10 個月（推測）</td></tr>
+<tr><td><label><input type="radio" name="q11" value="C" data-t="到時再決定"> C. 到時再決定</label><br>現在的寫法</td><td>彈性最大</td><td>看完數據才定標準，之後不容易說服別人</td></tr></table></div>
+</article>
+</section>
+
+<section id="s7"><h2>§7 假設門檻與延遲（O18）</h2>
+<div class="guide"><div><b>為什麼看這段：</b>現在有幾條假設沒寫清楚怎麼算，換個算法結論就相反；有的指標也對不上它要支持的設計決定。</div><div><b>關注什麼：</b>「改成什麼」和「結果用在哪」兩欄。</div><div><b>結論：</b>四條保留門檻（H1、H2、H4、H5），三條改成只報告（H3、H6a、H6b），一條併入 Gate A（H7）。</div></div>
+<article class="q" id="q12"><h3>第 12 題　採用下面的修訂嗎？</h3>
+<div class="tw"><table><tr><th>項目</th><th>計畫現值</th><th>改成什麼</th><th>為什麼</th><th>結果用在哪</th></tr>
+<tr><td>H1 frontend</td><td>stall ≥ 25%</td><td>門檻不變，寫死用「浪費的指令槽比例」計算；註明機器與 harness；離門檻 2 點內判 INCONCLUSIVE（建議值）</td><td rowspan="2">用槽或用週期計算可差數倍，不寫死等於事後可以挑。公開數據在 Graviton 5 上，兩種 harness 都壓在門檻附近：frontend 約 22–26%，backend 約 36–44% <a href="#r2">[2]</a>。緩衝帶若用 5 點，這些值全部沒有結論；用 2 點大多有結論，但換 harness 可能就翻轉，所以結論只代表 Pi 加這顆核心</td><td>成立：P3 先掃 L1I、分支預測與取指令</td></tr>
+<tr><td>H2 backend</td><td>stall ≥ 40%</td><td>同上，門檻 40%</td><td>成立：P3 先掃 L2、prefetcher 與 ROB</td></tr>
+<tr><td>H3 間接跳躍</td><td>每千條 ≥ 5</td><td>只報告。租到機器時另報每千條指令的分支誤判次數</td><td>次數多不代表猜錯多。新論文顯示，猜錯的分支有 79.6–94.7% 是一般的條件分支 <a href="#r2">[2]</a>，原本問錯重點</td><td>P3 決定間接預測器容量時的參考</td></tr>
+<tr><td>H4 kernel 佔比</td><td>≥ 20%</td><td>不變</td><td>很可能成立：公開數據中 SWE-agent 的 CPU 時間有 47.9% 在 kernel <a href="#r9">[9]</a></td><td>成立：P2、P3 的評估負載必須含 kernel，不能只跑 user mode</td></tr>
+<tr><td>H5 記憶體先滿</td><td>每核 4 GB，沒寫用平均或尖峰</td><td>記憶體與 CPU 用量都取 95 百分位再比，以第 8 題選定的 N 計算，CPU 用同一個 k 換算；記憶體用 cgroup 的匿名記憶體總量，不含檔案快取</td><td>同一組公開數據，兩邊都用平均、或都用尖峰，是 CPU 先滿；尖峰記憶體配平均 CPU，就變成記憶體先滿；各行程的記憶體直接相加又會重複計算共用頁</td><td>Gate A（第 9 題選 A 或 C 時）</td></tr>
+<tr><td>H6a 向量</td><td>&lt; 2%</td><td>只報告</td><td>一條向量指令可處理很多資料，比例低不代表不重要</td><td>P3 決定向量單元時的參考</td></tr>
+<tr><td>H6b 加解密</td><td>≥ 5%</td><td>只報告。只計 AES-GCM 與 SHA-2，在沒有 Zvkng 時量</td><td>粗估遠低於 1%（推測），留著門檻等於事先決定不做；而且只有進 QEMU 的 4 題有數據</td><td>要不要做 Zvkng 改由目標客戶的需求決定（O16）</td></tr>
+<tr><td>H7 時間不在 CPU 上</td><td>R &lt; 50%</td><td>刪除，併入 Gate A</td><td>和 Gate A 用同一個 R，重複</td><td>—</td></tr>
+<tr><td>重播誤差</td><td>重播兩次差 ≤ 1%</td><td>固定亂數種子跑兩次要完全相同；換 5 個種子時，總指令數的散布 ≤ 1%。<b>兩條都還沒實測過做不做得到</b>：凍結前先用非 agent 的小程式試；agent 重播達不到時，記錄原因並回來問你，不自行放寬</td><td>兩次估不出散布；前者抓工具的錯，後者看隨機性會不會改變結論。公開的實機重播，兩次指令數的差中位數就有 0.3% 與 1.2%，1% 可能剛好卡在邊上</td><td>P1 出關條件 3</td></tr>
+<tr><td>工具呼叫延遲</td><td>並行時 p99 ≤ 單獨時的 1.5 倍</td><td>P1 只報 p50、p95、p99，不判定；上限改在 P3 開始前訂</td><td>P1 沒有任何決定用到它；要量到能判定，估計需要數千次呼叫</td><td>P3 比較候選核心</td></tr></table></div>
+<div class="tw"><table class="opt"><tr><th>選項</th><th>優點</th><th>缺點</th></tr>
+<tr><td><label><input type="radio" name="q12" value="A" data-t="採用修訂版"> A. 採用修訂版</label> <span class="chip ok">建議</span></td><td>每條都寫明怎麼算、結果用在哪；少做一大批延遲量測</td><td>有判定的假設變少；延遲上限晚一點才定</td></tr>
+<tr><td><label><input type="radio" name="q12" value="B" data-t="維持計畫現值"> B. 維持計畫現值</label></td><td>不用改文件</td><td>H5 可以事後挑結論；第 9 題選 A 或 C 時這會直接影響 Gate A，所以那時 H5 的定義仍要用修訂版。H1、H2 沒有寫清楚量什麼</td></tr></table></div>
+<p>只想改其中幾條的話，選 A 並在備註寫例外。</p>
+</article>
+</section>
+
+<section id="s8"><h2>§8 我直接採用的預設值</h2>
+<div class="guide"><div><b>為什麼看這段：</b>這些會一起凍結。多數不影響 Gate A 的方向，所以沒有列成題目；但離線重播會把 R 推高，複查規則可能改變判定，請特別看「重播」和「結果靠近門檻時」兩列。</div><div><b>關注什麼：</b>有沒有你不同意的。</div><div><b>結論：</b>不同意的寫在備註，沒寫就照這張表。</div></div>
+<div class="tw"><table><tr><th>項目</th><th>預設值</th><th>理由</th></tr>
+<tr><td>要跑幾種 N</td><td>N＝1、4、8 都報，判定用的 N 見第 8 題；該 N 記憶體不足就判「量不出來」（第 8 題選 C 時照計畫改用 N＝4）</td><td>不能看結果才換 N</td></tr>
+<tr><td>量測 VM</td><td>限制 6 個 vCPU；用 Mac 時記憶體 20 GB（第 3 題選 B 時 12 GB）</td><td>4 個 vCPU 會讓排隊變多、R 變高</td></tr>
+<tr><td>產品目標 N</td><td>先不定，留到 Gate A 和目標客戶一起定；P1 只假設每核 4 GB。這表示 O4 的這一部分仍未裁決</td><td>沒有客戶資料，現在填任何數字都沒有依據</td></tr>
+<tr><td>harness 放哪裡</td><td>整個放進容器</td><td>CPU 與記憶體的歸屬最清楚，兩種架構可用同一套</td></tr>
+<tr><td>容器</td><td>crun、固定的使用者 ID 對映、映像先下載好；第一次建立與之後的建立分開報</td><td>這些設定會大幅改變建立時間</td></tr>
+<tr><td>重播</td><td>照錄到的時間重現等 LLM；走真的 TLS，固定加密方式；離線</td><td>不等 LLM 的話，8 個 agent 會同時搶 CPU，變成另一種負載</td></tr>
+<tr><td>QEMU</td><td>只跑 N＝1，<code>-icount shift=0,sleep=off</code>，6 個 hart（計畫建議 8，改成和量測 VM 一樣；8 hart 只做開機檢查）；H3、H6 用 <code>server</code> 級，另跑一次 <code>candidate</code> 級看待量測的 extension</td><td>所有 hart 共用一個指令時鐘，並行行為不能對照實機</td></tr>
+<tr><td>結果靠近門檻時</td><td>R 離門檻不到 5 點就複查，不論高低：查漏算的 CPU 時間與磁碟等待。查出問題就判「量不出來」，修正後用同一組題目重量一次；沒查出問題就照原值判定</td><td>計畫只在 R 偏低時複查，等於只查不利的結果</td></tr>
+<tr><td>分兩段凍結</td><td>先凍結門檻與定義，再凍結題目清單與版本；中間只准看「能不能跑」，不看時間與記憶體</td><td>題目能不能離線，要跑過才知道</td></tr></table></div>
+<p class="note">5 點、20 GB、6 個 vCPU 都是建議值。</p>
+</section>
+
+<section id="s9"><h2>§9 答完之後</h2>
+<div class="guide"><div><b>為什麼看這段：</b>讓你知道答案會寫到哪裡、P1 怎麼開始。</div><div><b>關注什麼：</b>花錢的步驟在哪裡。</div><div><b>結論：</b>第 2 題選 A 或 C 時，第一步就要短暫開租來的機器（每小時約 2.35 美元）；LLM 費用要等門檻凍結後才發生。</div></div>
+<ol>
+<li>把你的答案寫成 <code>project-plan.md</code> 的新決策列，同步更新 <code>status.md</code> 與 <code>task-list.md</code>。改判的舊文字加刪除線保留。</li>
+<li>開租來的機器（<b>開始計費</b>，要等你登入），只用合成程式確認讀得到 PMU（P1-2），做完就關；同時在 QEMU 上開 RISC-V Linux（P1-3）。</li>
+<li>門檻與定義寫進 <code>docs/workloads.md</code>，凍結。</li>
+<li>確認 Pi、KVM guest 與題目映像能跑，凍結題目清單。</li>
+<li>錄製（開始付 LLM 費用），然後量測。</li></ol>
+<p>機器時間（推測，不含失敗重跑、建映像與錄製）：實機約 12–23 小時；QEMU 約 18–72 小時，另加一輪 <code>candidate</code> 級。</p>
+<h4>這組建議已知的弱點</h4>
+<ul>
+<li>真實 R 是 35% 時，40 題仍有約兩成機會量到低於 30%。</li>
+<li>重播能不能做到「兩次完全相同」還沒實測；做不到的話，P1 的出關條件要回來請你改判。</li>
+<li>依公開數據，用同一種統計量比，比較可能是 CPU 先用完，R 則說不準。照建議組合，Gate A 多半會落在中間，也就是要靠目標客戶決定，不太會直接說「不通過」。</li>
+<li>離線重播沒有下載等待，會把 R 推高；結論不適用於大量下載的工作。</li>
+<li>只選 4 GB 以內的題目，大型編譯不在範圍內；公開資料中有單一工作階段用到 28 GB 的例子。</li>
+<li>Pi 在 RISC-V 上能否啟動、40 題能否湊齊、雲端 VM 的 PMU 是否真的可讀，都還沒實測。</li></ul>
+</section>
+
+<section id="s10"><h2>§10 你的回覆</h2>
+<p>最快的方式：回「全部照建議」，或像「1A 2B 3A，其餘照建議」。也可以在上面點選，再複製下面的文字貼回對話。選擇不會存檔，重新整理就會清掉。</p>
+<p><button type="button" id="fill">全部填入建議</button><button type="button" id="copy">複製回覆</button><span id="msg" class="note" role="status"></span></p>
+<label for="notes">備註（例外、可用時段、費用上限、其他模型）</label>
+<textarea id="notes" rows="3"></textarea>
+<p><label for="out">回覆文字</label></p>
+<textarea id="out" rows="15" readonly></textarea>
+<script>
+const names=["參考核心","量測機器","讓出 Mac","harness","LLM 與費用上限","沙箱","題庫與題數","R 的算法","Gate A 判準","R 的門檻","中間區間","假設門檻"];
+const pick=i=>document.querySelector(`input[name=q${i}]:checked`), out=document.getElementById("out"), notes=document.getElementById("notes"), msg=document.getElementById("msg");
+function show(){
+  msg.textContent="";
+  out.value="P1 裁決（2026-12-25 的裁決頁）\n"+names.map((n,k)=>{
+    const i=k+1, c=pick(i), skip=i===3&&pick(2)?.value==="A";
+    return `${i}. ${n}：`+(skip?"不適用（第 2 題選 A）":c?`${c.value}，${c.dataset.t}`:"未答");
+  }).join("\n")+(notes.value.trim()?"\n備註："+notes.value.trim():"");
+}
+document.addEventListener("input",show);
+document.getElementById("fill").onclick=()=>{document.querySelectorAll("input[value=A]").forEach(e=>e.checked=true);show()};
+document.getElementById("copy").onclick=async()=>{
+  try{await navigator.clipboard.writeText(out.value);msg.textContent="已複製"}
+  catch{out.select();msg.textContent=document.execCommand("copy")?"已複製":"無法自動複製，請手動選取"}
+};
+show();
+</script>
+</section>
+
+<section id="s11"><h2>§11 附錄：出處與限制</h2>
+<p>事實由四組 agent 各查一題，再由另一個 agent 重開出處核對，再由一個 agent 檢查四題之間的矛盾。頁面寫完後又由三個 agent 反向驗證，補上第 8、9 題；改完再由一個 agent 驗證一次，找到 9 個問題，其中最大的是第 9 題把「誰先用完」的預測寫反了，都已改正。最後這輪修改沒有再請 agent 驗證，只由我自己重算和重讀。沒有人工複核。[1]、[2] 的主要數字、[4]、[5]、[7] 我另外重開過。</p>
+<details open><summary>出處</summary><ol>
+<li id="r1">Claude Code：<a href="https://code.claude.com/docs/en/setup.md">安裝文件</a>（支援平台只有 x64 與 arm64）；npm 上 2.1.112 的進入點仍是 JavaScript，2.1.113 起改為原生執行檔。</li>
+<li id="r2"><a href="https://arxiv.org/abs/2612.31724">arXiv 2612.31724</a>（Sisyphus，2026-12-18）：36 題，x86 為 Xeon w5-3425，Arm 為 Graviton 5。Arm 上 SWE-Agent 約為 frontend 26%、backend 36%，OpenCode 約 22–23%、43–44%；這兩組是從圖上讀的近似值。計畫原本引用的是 <code>[workload F21 更正]</code>。</li>
+<li id="r3">沙箱：<a href="https://raw.githubusercontent.com/wiki/kvm-riscv/howto/KVM-RISCV64-on-QEMU.md">KVM RISC-V 在 QEMU 上的開機紀錄</a>；<a href="https://raw.githubusercontent.com/google/gvisor/master/README.md">gVisor 支援的架構</a>；<a href="https://github.com/firecracker-microvm/firecracker/blob/main/docs/prod-host-setup.md">Firecracker 對虛擬機內執行的說明</a>。11 個平台是挑選來查的，不是市占率。</li>
+<li id="r4">核心分數：<a href="https://jia.je/benchmark/spec-cpu-2017-rate/">SPEC CPU 2017</a>（Graviton 5 單核 9.10）；<a href="https://jia.je/benchmark/spec-cpu-2026-rate/">SPEC CPU 2026</a>（Graviton 5 為 4.21）；<a href="https://www.spec.org/cpu2026/results/res2026q2/cpu2026-20260422-00243.html">Apple M5 Pro 單核 7.64</a>。k≈1.8 是 7.64 ÷ 4.21，兩邊編譯器與系統不同，本機又是 M5 而不是 M5 Pro，只能當估計。0.3–0.7 倍的算法：計畫 §3.3 的 15–18 SPECint2006/GHz 除以 9–9.6 <code>[cores F24 備註]</code>，乘 2–3 GHz，得約 3.1–6.0 分，再除以 9.10；8-wide 用 22，得約 0.5–0.8 倍。RISC-V 中階核心以約 4 分粗估。</li>
+<li id="r5">租機器：<a href="https://raw.githubusercontent.com/aws/aws-graviton-getting-started/main/perfrunbook/debug_hw_perf.md">AWS 的 PMU 支援表</a>（第 9 代 12xlarge 以上為完整支援）；<a href="https://instances.vantage.sh/aws/ec2/m9g.12xlarge">m9g.12xlarge 報價</a>（第三方網站，每小時 2.34816 美元起，依地區不同）；<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nested-virtualization.md">AWS 巢狀虛擬化支援的機型</a>（2026-12-25 查，沒有任何 Graviton）。</li>
+<li id="r6"><a href="https://github.com/earendil-works/pi">Pi</a>（MIT，需 Node.js 22.19 以上）；<a href="https://packages.ubuntu.com/resolute/nodejs">Ubuntu 26.04 的 nodejs</a>（22.22.1）；<a href="https://github.com/harbor-framework/terminal-bench-2-1">Terminal-Bench 2.1</a>（89 題，記憶體宣告：2 GB 68 題、4 GB 13 題、8 GB 8 題）。</li>
+<li id="r7"><a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude 價目表</a>，2026-12-25 查：Sonnet 5.6 輸入 2、輸出 10 美元；Opus 5.6 輸入 4、輸出 20 美元（每百萬 token）。</li>
+<li id="r8"><a href="https://arxiv.org/pdf/2602.09345v2">arXiv 2602.09345 v2</a> §3.2–3.3（21% 與 31% 是由平均值推出的上限，不含排隊與初始化；初始化佔 31–48% 也出自這裡；量測機器是 Intel Core Ultra 9 285K）；<a href="https://arxiv.org/pdf/2609.19947">arXiv 2609.19947</a> §IV-B（22% ÷ 39% ＝ 56%，是 SWE-bench、BigCodeBench、APPS 的平均；圖上各題庫的值和內文的 39% 對不上，所以這個值不穩）。沒有找到直接量 R 的論文。</li>
+<li id="r9"><a href="https://arxiv.org/pdf/2610.25231">arXiv 2610.25231</a> §4.2.3（AgentLens）。28 GB 的例子：<a href="https://arxiv.org/pdf/2608.15127">arXiv 2608.15127</a> §4.4。</li></ol></details>
+<details><summary>答完後要一起改的計畫文字</summary><ul>
+<li>R 的定義、判定表、35% 查核線：§6 Gate A、R1、<code>task-list.md</code> 的 P1-7；第 11 題選 B 時還有 R14。</li>
+<li>重播誤差：§6 的 P1 出關條件 3、<code>task-list.md</code> 的 P1-5。</li>
+<li>VP 的 hart 數（8 改 6）：O4。</li>
+<li>判定用的 N 與「換頁」：O4、§6 Gate A、R9。目前 VM 沒有設定 swap，「換頁」可能永遠不會發生，要改成記憶體不足的定義。</li>
+<li>p99 與 SLO：O18、§3.1、§3.3。</li>
+<li>H7：§6 的假設表與 Gate A 判定表。</li>
+<li>租機器：D7、R3、P1-2、P1-7b。</li>
+<li>公開證據更新：§0、R2。§6 引用的「24% 與 47%」只在用中位數時成立，用平均值時不會隨並行數上升。</li>
+<li>VM 規格：<code>env/lima/arvinsa-riscv64.yaml</code>（目前 8 GB）。</li></ul></details>
+</section>
+<a class="top" href="#toc">↑ 目錄</a>
+</body>
+</html>

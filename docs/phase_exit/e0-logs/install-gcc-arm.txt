@@ -1,0 +1,10 @@
+== gcc-arm: unpack (15:14:40)
+== gcc-arm: prerequisites (15:15:00)
+== gcc-arm: binutils-configure (15:15:14)
+== gcc-arm: binutils-build (15:15:18)
+== gcc-arm: binutils-install (15:17:14)
+== gcc-arm: gcc-configure (15:17:17)
+== gcc-arm: gcc-build (15:17:23)
+== gcc-arm: gcc-install (15:24:22)
+PASS: gcc-arm installed in .tools/aarch64-elf-gcc
+rc 0

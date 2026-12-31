@@ -1,0 +1,81 @@
+target/riscv: count right when sspopchk or lpad fails
+
+Written for this project on 2026-12-27, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+sspopchk with a wrong address and lpad with a wrong label (or at a misaligned
+address) raise their exception from the middle of a block.  The helper gave no
+return address, so the state was not restored, and with -icount the
+instructions behind it in the block were counted although they did not run.
+Use a helper that gives the return address.  Restoring also takes out the
+instruction itself, so this one does not call riscv_pmu_decr_instret().
+
+Not repaired in upstream master on 2026-12-27.
+
+Ported on 2026-12-30 from env/qemu/0041-count-right-when-sspopchk-or-lpad-fails.patch to the QEMU 11.0.50 of qbox, with changes where the sources differ.
+
+diff --git a/target/riscv/helper.h b/target/riscv/helper.h
+index 417c7bf..32ddfa1 100644
+--- a/target/riscv/helper.h
++++ b/target/riscv/helper.h
+@@ -1,5 +1,6 @@
+ /* Exceptions */
+ DEF_HELPER_2(raise_exception, noreturn, env, i32)
++DEF_HELPER_2(raise_exception_inside, noreturn, env, i32)
+ 
+ /* Floating Point - rounding mode */
+ DEF_HELPER_FLAGS_2(set_rounding_mode, TCG_CALL_NO_WG, void, env, i32)
+diff --git a/target/riscv/insn_trans/trans_rvi.c.inc b/target/riscv/insn_trans/trans_rvi.c.inc
+index fb28d62..add418b 100644
+--- a/target/riscv/insn_trans/trans_rvi.c.inc
++++ b/target/riscv/insn_trans/trans_rvi.c.inc
+@@ -55,7 +55,7 @@ static bool trans_lpad(DisasContext *ctx, arg_lpad *a)
+          */
+         tcg_gen_st8_i32(tcg_constant_i32(RISCV_EXCP_SW_CHECK_FCFI_TVAL),
+                         tcg_env, offsetof(CPURISCVState, sw_check_code));
+-        gen_helper_raise_exception(tcg_env,
++        gen_helper_raise_exception_inside(tcg_env,
+                       tcg_constant_i32(RISCV_EXCP_SW_CHECK));
+         return true;
+     }
+@@ -68,7 +68,7 @@ static bool trans_lpad(DisasContext *ctx, arg_lpad *a)
+         tcg_gen_brcondi_tl(TCG_COND_EQ, tmp, a->label, skip);
+         tcg_gen_st8_i32(tcg_constant_i32(RISCV_EXCP_SW_CHECK_FCFI_TVAL),
+                         tcg_env, offsetof(CPURISCVState, sw_check_code));
+-        gen_helper_raise_exception(tcg_env,
++        gen_helper_raise_exception_inside(tcg_env,
+                       tcg_constant_i32(RISCV_EXCP_SW_CHECK));
+         gen_set_label(skip);
+     }
+diff --git a/target/riscv/insn_trans/trans_rvzicfiss.c.inc b/target/riscv/insn_trans/trans_rvzicfiss.c.inc
+index 6a1e70c..edfa8f2 100644
+--- a/target/riscv/insn_trans/trans_rvzicfiss.c.inc
++++ b/target/riscv/insn_trans/trans_rvzicfiss.c.inc
+@@ -43,7 +43,7 @@ static bool trans_sspopchk(DisasContext *ctx, arg_sspopchk *a)
+     tcg_gen_st8_i32(tcg_constant_i32(RISCV_EXCP_SW_CHECK_BCFI_TVAL),
+                     tcg_env, offsetof(CPURISCVState, sw_check_code));
+     gen_update_pc(ctx, 0);
+-    gen_helper_raise_exception(tcg_env,
++    gen_helper_raise_exception_inside(tcg_env,
+                   tcg_constant_i32(RISCV_EXCP_SW_CHECK));
+     gen_set_label(skip);
+     tcg_gen_addi_tl(addr, addr, tmp);
+diff --git a/target/riscv/op_helper.c b/target/riscv/op_helper.c
+index 5fdd02b..30f1da6 100644
+--- a/target/riscv/op_helper.c
++++ b/target/riscv/op_helper.c
+@@ -54,6 +54,15 @@ void helper_raise_exception(CPURISCVState *env, uint32_t exception)
+     riscv_raise_exception(env, exception, 0);
+ }
+ 
++/*
++ * For an exception that leaves the block before its end.  Restoring the state
++ * takes this instruction and those behind it out of icount again.
++ */
++void helper_raise_exception_inside(CPURISCVState *env, uint32_t exception)
++{
++    riscv_raise_exception(env, exception, GETPC());
++}
++
+ target_ulong helper_csrr(CPURISCVState *env, int csr)
+ {
+     /*

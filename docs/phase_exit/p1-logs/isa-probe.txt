@@ -1,0 +1,11 @@
+  PASS      coverage               
+  PASS      qemu-rva23             
+  PASS      qemu-server            
+  PASS      qemu-candidate         
+  PASS      spike-rva23            
+  PASS      spike-server           
+  PASS      spike-candidate        
+  PASS      same-probes            
+  PASS      rva23-required         
+  PASS      exceptions             
+isa-probe: PASS (10/10 PASS)

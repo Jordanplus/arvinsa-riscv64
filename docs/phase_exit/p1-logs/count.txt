@@ -1,0 +1,19 @@
+  PASS      offsets                
+  PASS      tree                   
+  PASS      user                   
+  PASS      place                  
+  PASS      counter                
+  PASS      kernel                 
+  PASS      wait                   
+  PASS      switch                 
+  PASS      others                 
+  PASS      timer                  
+  PASS      syscalls               
+  PASS      mix                    
+  PASS      inside                 
+  PASS      faults                 
+  PASS      machine                
+  PASS      total                  
+  PASS      classes                
+  PASS      share                  
+count: PASS (18/18 PASS)

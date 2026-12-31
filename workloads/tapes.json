@@ -1,0 +1,55 @@
+{
+ "what": "the tapes of D30: how each was made and the sha256 of what stays out of git",
+ "solve-prompt.md": "9c6260b785d92c9a750ca07b56421445722c869ba13fafd95c2a4ef2f2304b82",
+ "tapes": {
+  "fix-ocaml-gc": {
+   "tape": "47d2aab401264af9ae10c37e284d37444fe97cb965c19a870e232d582679bc26",
+   "steps": 10,
+   "requests": 9,
+   "model": "claude-sonnet-5-6",
+   "steps.jsonl": "bbac1f8ac2c02b8ee949652d59fa469b84e2cd62f95198499ead31a55b5b051a",
+   "transcript": "3f0d9f842a9f9675d631c5333f642ce3249666e00dbc3217b385f0ed724a537c",
+   "solved": true,
+   "looked at": "40 tests of tests/basic passed in the solver's own run; the solver did not touch the test suite. Not done: the clean build from a new checkout that the task's test makes",
+   "void attempts": [
+    "solved without AppArmor in the guest (D31): `timeout 170` could not stop the tests"
+   ]
+  },
+  "cancel-async-tasks": {
+   "tape": "b5d8fef13f8942090a98b9bae4a40ec0d147c6af92bf1d04583dea8fc5cfa0df",
+   "steps": 6,
+   "requests": 5,
+   "model": "claude-sonnet-5-6",
+   "steps.jsonl": "0845df57fdf12cb7c534add3b27dc2f4351f7c1888e4918f6f595488c84c63c7",
+   "transcript": "9456a4f82efcbff5056701712690be4fcaab2faba214a7d70dc3bf7923fb600a",
+   "solved": true,
+   "looked at": "the five runs of the task's tests, by hand; SIGINT 0.5 s after both tasks had started, not after the start of Python, which is slow in the emulator",
+   "void attempts": [
+    "solved without AppArmor in the guest (D31): signals between processes of the container were refused",
+    "recording with the paid API: the key was refused (401) at the first request; before D30"
+   ]
+  },
+  "bn-fit-modify": {
+   "tape": "697af3c2f0653b3f9ef867a2db711599d60cfe6f9dbb3fe493e9268607c34421",
+   "steps": 5,
+   "requests": 6,
+   "model": "claude-sonnet-5-6",
+   "steps.jsonl": "96fdf8949b4e4f198fdf1a56bac9f02f21316008e9bc75f51398900db9661ba2",
+   "transcript": "b97f3d0f36098bf77cba2da8e14f099aae51606184756e09580114f1c6df5e0d",
+   "solved": true,
+   "looked at": "both graphs, the columns and rows, and the KS test, by hand in R (p = 0.63, at least 0.001 wanted)",
+   "void attempts": []
+  },
+  "git-multibranch": {
+   "tape": "e9779df4c7bfad4d9816d408d160bffac27988bc8e61e46e5bd265ce1b6fa94f",
+   "steps": 7,
+   "requests": 8,
+   "model": "claude-sonnet-5-6",
+   "steps.jsonl": "b41eb2e765c2ceeb9472df05dca25cbeaaa131e967b4ed5d099debbaaac45831",
+   "transcript": "01af761e418a773a0a311635dd23861c0fa87878ccd3ffa6b4123f6a42bbfcc9",
+   "solved": true,
+   "looked at": "the clone, two pushes and two pages of the task's test, by hand; the password through SSH_ASKPASS, not expect",
+   "void attempts": []
+  }
+ }
+}

@@ -1,0 +1,25 @@
+target/riscv: filter out reserved senvcfg.CBIE value
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+As commit 2f322e2364 ("target/riscv: filter out reserved (m|h)envcfg.CBIE
+value") does for the other two.
+
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index 6d2f872..b77a696 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -3518,7 +3518,12 @@ static RISCVException write_senvcfg(CPURISCVState *env, int csrno,
+ 
+     /* CBIE/CBCFE are read-only zero when Zicbom is not implemented. */
+     if (env_archcpu(env)->cfg.ext_zicbom) {
+-        mask |= SENVCFG_CBIE | SENVCFG_CBCFE;
++        mask |= SENVCFG_CBCFE;
++
++        /* CBIE = 0b10 is marked as Reserved.  */
++        if (get_field(val, SENVCFG_CBIE) != 0b10) {
++            mask |= SENVCFG_CBIE;
++        }
+     }
+ 
+     /* CBZE is read-only zero when Zicboz is not implemented. */

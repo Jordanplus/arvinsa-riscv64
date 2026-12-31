@@ -1,0 +1,14 @@
+  PASS  an instruction that traps counts: user: ('t00', 50): (9000061, 11), known answer (9000049, 11); ('t01', 50): (9003066, 12), known answer (9003053, 12)
+  PASS  every instruction counts twice: user: ('t00', 50): (18000110, 11), known answer (9000049, 11); ('t01', 50): (18006119, 12), known answer (9003053, 1
+  PASS  the switch of processes is not seen: tree: 69 is below None, not 31; None is below None, not 0
+  PASS  the return to user mode is not seen: user: ('t00', 50): (0, 1), known answer (9000049, 11); ('t01', 50): (0, 1), known answer (9003053, 12); ('t02', 50):
+  PASS  a device interrupt is taken for the timer: kernel: no phase to compare: without interrupts [1, 3, 5], with timer interrupts only [], 7 or 13 and 9 or 11 have to 
+  PASS  only the first interrupt of a trap counts: timer: hart 0: 283, but the kernel says 284; hart 1: 225, but the kernel says 232; hart 2: 192, but the kernel says 1
+  PASS  the output has no end: tree: output of the plugin is not complete: 'phase hart cgroup tgid pid priv kind insns events bytes mix inside comm
+  PASS  bytes before a trap count twice: mix: 1245016 bytes of vector loads and stores, known answer 1205000
+  PASS  machine: a trap from it is one from the kernel: machine: exceptions of the virtual machine, (privilege, cause): {(4, 8): 2000, (5, 12): 1, (4, 12): 1}, known answer {(
+  PASS  an sfence.vma of the firmware counts for the kernel: mix: 0 sfence.vma for 600 mprotect
+  PASS  the plugin wants a handle for x0: tree: exit code 250, 0 steps left; ; last lines: ['**', 'ERROR:/private/tmp/claude-501/s/633711432764/scratchpad/e1-
+  PASS  the plugin has room for 64 harts only: tree: exit code 1, 0 steps left; ; last lines: ['        ALL RIGHTS RESERVED', '[I] [                0 s ]SystemC   
+  PASS  the harts do not give way with pause: wait: 39683 instructions in user mode for an answer
+neg-platform-count: 13/13 PASS

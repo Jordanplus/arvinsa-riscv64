@@ -1,0 +1,40 @@
+Let qbox read the clock inside a block
+
+Written for this project on 2026-12-30, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+qbox reads the virtual clock before every access that leaves QEMU. With -icount
+QEMU refuses that in the middle of a block and exits with "Bad icount read". A
+load or store ends the block first, but a page table walk to an address outside
+the RAM does not. Take the time of the end of the block for it.
+
+diff --git a/libqemu/wrappers/timer.c b/libqemu/wrappers/timer.c
+index 5d04a37..0ba97a1 100644
+--- a/libqemu/wrappers/timer.c
++++ b/libqemu/wrappers/timer.c
+@@ -19,11 +19,26 @@
+ 
+ #include "qemu/osdep.h"
+ #include "qemu/timer.h"
++#include "exec/icount.h"
++#include "hw/core/cpu.h"
+ 
+ #include "timer.h"
+ 
+ int64_t libqemu_clock_virtual_get_ns(void)
+ {
++    CPUState *cpu = current_cpu;
++    int64_t now;
++
++    /*
++     * A page table walk can leave QEMU from the middle of a block, where
++     * -icount does not know the exact time. Take the time of the end of it.
++     */
++    if (icount_enabled() && cpu && cpu->running && !cpu->neg.can_do_io) {
++        cpu->neg.can_do_io = true;
++        now = qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
++        cpu->neg.can_do_io = false;
++        return now;
++    }
+     return qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL);
+ }
+ 

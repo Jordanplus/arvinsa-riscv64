@@ -1,0 +1,74 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-boot",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-30T10:56:47+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "27cd229e63503b84f9aad8cb64e1e298df61871d",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "isa-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-boot/isa-rva23.log",
+   "evidence_sha256": "76dd3001c01d3e99ccbb9f372415796a6d10455e2c83da903d9f8ffbcad35833"
+  },
+  {
+   "id": "isa-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-boot/isa-server.log",
+   "evidence_sha256": "b0469d87c1064fb7248f6ca6f48c4761470f77ee7583792e3b42fc5e7b800b30"
+  },
+  {
+   "id": "isa-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-boot/isa-candidate.log",
+   "evidence_sha256": "138d98da63944bdb01cc479ad4f0b08e3e4e455faccc8395fb8ea27b4fb744ef"
+  },
+  {
+   "id": "ubuntu-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-boot/ubuntu-rva23.log",
+   "evidence_sha256": "54189525077c0ccbe809c80ac4c968145dc097b80fa9ed767156637d56cbe076"
+  },
+  {
+   "id": "ubuntu-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-boot/ubuntu-server.log",
+   "evidence_sha256": "2690a57792d015ee83fcea38cf401561f3680550ed8e893051a4dbb845a07739"
+  },
+  {
+   "id": "ubuntu-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-boot/ubuntu-candidate.log",
+   "evidence_sha256": "42db386cd9a951aa279d2e12b666dc3b2f3e36d1cd287354bc88a40ce31ca152"
+  }
+ ]
+}

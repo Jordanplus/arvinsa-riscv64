@@ -1,0 +1,24 @@
+target/riscv: write hvip.VSTIP also while vstimecmp has expired
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+A write that changed only this bit was dropped while the timer interrupt
+of vstimecmp was pending.  A hypervisor could not clear what it had set
+before, and the interrupt stayed pending after vstimecmp moved to the
+future.  hvip.VSTIP and that signal are independent, hip.VSTIP is their
+logical OR.  The timer code passes a mask of 0 and does not need this.
+
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index 0be30ad..d02c779 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -676,9 +676,6 @@ uint64_t riscv_cpu_update_mip(CPURISCVState *env, uint64_t mask, uint64_t value)
+ {
+     uint64_t old;
+ 
+-    /* No need to update mip for VSTIP */
+-    mask = ((mask == MIP_VSTIP) && env->vstime_irq) ? 0 : mask;
+-
+     BQL_LOCK_GUARD();
+ 
+     old = riscv_cpu_get_mip(env);

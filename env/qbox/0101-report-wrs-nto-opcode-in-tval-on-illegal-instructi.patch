@@ -1,0 +1,38 @@
+target/riscv: report WRS.NTO opcode in tval on illegal instruction
+
+Backport of QEMU commit 8f2d22add9a3e505a7921dfb8e6e5180cf5e37a3
+(author: Zephyr Li <fritchleybohrer@gmail.com>, 2026-11-06), without its tests.
+
+helper_wrs_nto() may raise an illegal or virtual-instruction exception.
+However, trans_wrs_nto() does not save the decoded opcode before calling
+the helper. As a result, exception unwinding leaves env->bins stale and
+trap handling reports an incorrect value in tval.
+
+Call decode_save_opc() before the helper so the faulting instruction
+encoding is restored for trap handling.
+
+Add a TCG test that delegates the mstatus.TW-triggered illegal-instruction
+exception to S-mode and checks scause, sepc and stval.
+
+Fixes: b62e0ce76098 ("target/riscv: Raise exceptions on wrs.nto")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4080
+Signed-off-by: Zephyr Li <fritchleybohrer@gmail.com>
+Reviewed-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Message-ID: <20261106033457.79020-1-fritchleybohrer@gmail.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+Ported on 2026-12-30 from env/qemu/0001-report-wrs-nto-opcode-in-tval-on-illegal-instructi.patch to the QEMU 11.0.50 of qbox; only paths and context differ.
+
+diff --git a/target/riscv/insn_trans/trans_rvzawrs.c.inc b/target/riscv/insn_trans/trans_rvzawrs.c.inc
+index 0eef033..ecebec0 100644
+--- a/target/riscv/insn_trans/trans_rvzawrs.c.inc
++++ b/target/riscv/insn_trans/trans_rvzawrs.c.inc
+@@ -54,6 +54,8 @@ static bool trans_wrs_nto(DisasContext *ctx, arg_wrs_nto *a)
+      * exception, as handled by the wrs.nto helper.
+      */
+ #ifndef CONFIG_USER_ONLY
++    /* Save the opcode in case the helper raises an exception. */
++    decode_save_opc(ctx, 0);
+     gen_helper_wrs_nto(tcg_env);
+ #endif
+ 

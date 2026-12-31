@@ -1,0 +1,39 @@
+target/riscv: use the live guest state for pointer masking when V=1
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+While V=1 the guest's vsstatus and vsatp are in env->mstatus and
+env->satp, and the HS-level sstatus is in env->mstatus_hs.
+riscv_pm_get_pmm() and riscv_cpu_virt_mem_enabled() read env->vsstatus
+and env->vsatp, which hold the values from when the guest was entered,
+and did not look at the MXR of HS-level.
+
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index 4d613f7..0be30ad 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -257,8 +257,13 @@ RISCVPmPmm riscv_pm_get_pmm(CPURISCVState *env)
+ 
+     riscv_cpu_eff_priv(env, &priv_mode, &virt);
+ 
++    /*
++     * With V=1 mstatus has the guest's MXR and mstatus_hs that of HS-level.
++     * With V=0 (MPRV and MPV) these are vsstatus and mstatus.
++     */
+     if ((priv_mode != PRV_M && get_field(env->mstatus, MSTATUS_MXR)) ||
+-        (virt && get_field(env->vsstatus, MSTATUS_MXR))) {
++        (virt && get_field(env->virt_enabled ? env->mstatus_hs : env->vsstatus,
++                           MSTATUS_MXR))) {
+         return PMM_FIELD_DISABLED;
+     }
+ 
+@@ -342,7 +347,8 @@ bool riscv_cpu_virt_mem_enabled(CPURISCVState *env, bool is_vm_ldst)
+         virt = true;
+     }
+ 
+-    satp = virt ? env->vsatp : env->satp;
++    /* With V=1 the guest's vsatp is in satp. */
++    satp = virt && !env->virt_enabled ? env->vsatp : env->satp;
+ 
+     if (riscv_cpu_mxl(env) == MXL_RV32) {
+         satp_mode = get_field(satp, SATP32_MODE);

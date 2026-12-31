@@ -1,0 +1,95 @@
+target/riscv: ignore MXR when the G-stage translates a page table
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+With MXR set at HS-level the page-table walk could read a VS-stage table
+through a G-stage mapping that is execute-only.
+
+Priv. spec, hypervisor extension: "Setting MXR at HS-level, however,
+overrides both VS-stage and G-stage execute-only permissions for explicit
+loads."  The read of a page table is an implicit one.
+
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index 403faef..b4102e0 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -1099,7 +1099,7 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+                                 hwaddr *fault_pte_addr,
+                                 int access_type, int mmu_idx,
+                                 bool first_stage, bool two_stage,
+-                                bool is_debug, bool is_probe)
++                                bool is_debug, bool is_probe, bool implicit)
+ {
+     /*
+      * NOTE: the env->pc value visible here will not be
+@@ -1264,7 +1264,7 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+             int vbase_ret = get_physical_address(env, &vbase, &vbase_prot,
+                                                  base, NULL, MMU_DATA_LOAD,
+                                                  MMUIdx_U, false, true,
+-                                                 is_debug, false);
++                                                 is_debug, false, true);
+ 
+             if (vbase_ret == TRANSLATE_PMP_FAIL ||
+                 vbase_ret == TRANSLATE_PMA_FAIL) {
+@@ -1485,7 +1485,7 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+             mxr |= get_field(env->mstatus_hs, MSTATUS_MXR);
+         }
+ 
+-        if (mxr) {
++        if (mxr && !implicit) {
+             prot |= PAGE_READ;
+         }
+         prot |= PAGE_EXEC;
+@@ -1555,7 +1555,7 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+             int gpa_ret = get_physical_address(env, &gpa_paddr, &gpa_prot,
+                                                pte_gpa, NULL, MMU_DATA_STORE,
+                                                MMUIdx_U, false, true,
+-                                               is_debug, false);
++                                               is_debug, false, true);
+             if (gpa_ret == TRANSLATE_PMP_FAIL ||
+                 gpa_ret == TRANSLATE_PMA_FAIL) {
+                 return gpa_ret;
+@@ -1706,13 +1706,14 @@ bool riscv_cpu_translate_for_debug(CPUState *cs, vaddr addr,
+     int mmu_idx = riscv_env_mmu_index(&cpu->env, false);
+ 
+     if (get_physical_address(env, &phys_addr, &prot, addr, NULL, 0, mmu_idx,
+-                             true, env->virt_enabled, true, false)) {
++                             true, env->virt_enabled, true, false, false)) {
+         return false;
+     }
+ 
+     if (env->virt_enabled) {
+         if (get_physical_address(env, &phys_addr, &prot, phys_addr, NULL,
+-                                 0, MMUIdx_U, false, true, true, false)) {
++                                 0, MMUIdx_U, false, true, true, false,
++                                 false)) {
+             return false;
+         }
+     }
+@@ -1834,7 +1835,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+         /* Two stage lookup */
+         ret = get_physical_address(env, &pa, &prot, address,
+                                    &env->guest_phys_fault_addr, access_type,
+-                                   mmu_idx, true, true, false, probe);
++                                   mmu_idx, true, true, false, probe, false);
+         /*
+          * A G-stage exception may be triggered during two state lookup.
+          * And the env->guest_phys_fault_addr has already been set in
+@@ -1856,7 +1857,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+ 
+             ret = get_physical_address(env, &pa, &prot2, im_address, NULL,
+                                        access_type, MMUIdx_U, false, true,
+-                                       false, probe);
++                                       false, probe, false);
+ 
+             qemu_log_mask(CPU_LOG_MMU,
+                           "%s 2nd-stage address=%" VADDR_PRIx
+@@ -1900,7 +1901,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+         /* Single stage lookup */
+         ret = get_physical_address(env, &pa, &prot, address, NULL,
+                                    access_type, mmu_idx, true, false, false,
+-                                   probe);
++                                   probe, false);
+ 
+         qemu_log_mask(CPU_LOG_MMU,
+                       "%s address=%" VADDR_PRIx " ret %d physical "

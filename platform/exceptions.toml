@@ -1,0 +1,30 @@
+# Where the hart of the qbox platform differs from what vp/isa_probe/exceptions.toml says about the QEMU 11.2.0 in .tools.
+# what: "lacks" = in the level but the probe fails; "extra" = not in the level but it works;
+#       "repaired" = the other file has it as an exception, here it is none. Every entry has to be true in every level.
+# step: the line of the probe program that a required probe has to fail at; failing anywhere else is another fault, and no exception.
+
+[[exception]]
+what = "lacks"
+probe = ["Zicbom:no_memory", "Zicbom:refused"]
+required = true  # the only ones of RVA23S64
+step = [1061, 707]  # scalar.c, hyper.c: the checks with NO_MEMORY
+why = "cbo.clean, cbo.flush and cbo.inval on an address with nothing behind it do not fault. Everything outside the RAM is one region for the QEMU inside qbox; only an access would show whether SystemC has something there, and that could change a device."
+src = "env/qbox/0135, address_space_access_valid(); riscv-cmobase norm:cbm_access"
+
+[[exception]]
+what = "lacks"
+probe = ["Smaia", "Ssaia", "Ssaia:guest"]
+why = "The CSRs are there, but the platform has no IMSIC yet."
+src = "platform/machine.lua"
+
+[[exception]]
+what = "lacks"
+probe = ["Sdtrig"]
+why = "tinfo has no version field: this QEMU has the triggers of debug spec 0.13."
+src = "qemu target/riscv/debug.c, tinfo_csr_read"
+
+[[exception]]
+what = "repaired"
+probe = ["Sdtrig:action1"]
+why = "Without Sdext nothing enters debug mode."
+src = "vp/isa_probe/exceptions.toml"

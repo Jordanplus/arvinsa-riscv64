@@ -1,0 +1,3324 @@
+{
+ "clock": "2026-12-26T09:22:39",
+ "sha256": {
+  "agent.qcow2": "5f80ae01018ce382aba2cf3088d6bfe923b6b38bca9d409ea75a9a712b9af608",
+  "functions": "3be374f19f058184c59ca2ec5ea01d6bb752bbee50f5a6ba8c5d88224b33f648",
+  "agent.sh": "234be361b6b4ff8c38b2af6b0c1f9d61211fae6ef45068b8a4e3643ff978c950",
+  "llm.py": "b50e229739ba91055ba392ad45961865f9269cf56d59af3e540497e6b9c94e96"
+ },
+ "tasks.toml": {
+  "source": {
+   "url": "https://github.com/harbor-framework/terminal-bench-2-1",
+   "commit": "12b7565679ce5006230b820666353673a133db93"
+  },
+  "harness": {
+   "pi": "1.12.0",
+   "model": "claude-sonnet-5-6"
+  },
+  "task": {
+   "fix-ocaml-gc": {
+    "base": "docker.io/library/ubuntu:26.04"
+   },
+   "cancel-async-tasks": {
+    "base": "docker.io/library/python:3.13-slim-trixie"
+   },
+   "bn-fit-modify": {
+    "base": "docker.io/library/ubuntu:26.04"
+   },
+   "git-multibranch": {
+    "base": "docker.io/library/ubuntu:26.04"
+   }
+  }
+ },
+ "packages": {
+  "nodejs": "22.22.1+dfsg+~cs22.19.15-1ubuntu1",
+  "libssl3t64": "3.5.5-1ubuntu3.8",
+  "podman": "5.7.0+ds2-3build1",
+  "crun": "1.21-1ubuntu3",
+  "buildah": "1.42.1+ds1-2build1",
+  "netavark": "1.16.1-3.1",
+  "libc6": "2.43-2ubuntu2.8"
+ },
+ "images": {
+  "localhost/agent-git-multibranch": [
+   "sha256:8849120433e173a2a7c05b3177d5e97adf288a81f6c8fc904ca36a317c664a81",
+   "594 MB"
+  ],
+  "localhost/git-multibranch": [
+   "sha256:38e71fb1a64480bea1d1d674618cf16dfa1d95a6b875bf13ecf09314654bad8b",
+   "335 MB"
+  ],
+  "localhost/agent-bn-fit-modify": [
+   "sha256:71b4cc4b10d43228b461568328edc3ff2bb245e3642816d497c885b4f03b9dc6",
+   "1.34 GB"
+  ],
+  "localhost/bn-fit-modify": [
+   "sha256:b72695be4fbae962fcdf2130dcb29f94f2013da1768f6cd5834e99c262b7842a",
+   "1.08 GB"
+  ],
+  "localhost/agent-cancel-async-tasks": [
+   "sha256:acc37611463ef96706d302465e16aa8cd1ad5a857c43e98f3f4f70f54366b4be",
+   "367 MB"
+  ],
+  "localhost/cancel-async-tasks": [
+   "sha256:9658be620526fc7e2133139e153a1c570b3d64683081c7970e8f2f067dcdd0d2",
+   "107 MB"
+  ],
+  "localhost/agent-fix-ocaml-gc": [
+   "sha256:3b355b92835a10c1e6befe119938b44c8bbda69971d4eff088c3d13a3aa89b9d",
+   "1.13 GB"
+  ],
+  "localhost/fix-ocaml-gc": [
+   "sha256:29b181ed5e00231c44d88f871b438fba3fbf8264a1b761eca708418a6fd2158c",
+   "873 MB"
+  ],
+  "docker.io/library/python": [
+   "sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f",
+   "107 MB"
+  ],
+  "docker.io/library/ubuntu": [
+   "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd",
+   "102 MB"
+  ]
+ },
+ "ELF files looked at": {
+  "fix-ocaml-gc": 1182,
+  "cancel-async-tasks": 771,
+  "bn-fit-modify": 1180,
+  "git-multibranch": 1164
+ },
+ "files with AES or SHA-2 of their own": [
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/bin/pebble",
+   "sha256": "b9bdc4f3fbb4581bfab681420010d0814808d36b4155e644c0584d51b72a3343",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/bin/git",
+   "sha256": "cd558b42172de8e67d9e53a0b9c9ed3b6745a71a51dc3c104dc559e38087b67d",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/bin/scalar",
+   "sha256": "8376eed62229bfb5b4e857735bfcb598b3dda4abb13a6b8919fd96d083cf84ee",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/bin/dirmngr",
+   "sha256": "b8eb6088f09ee62f8cd33e4834d98ed833639d0dc78cb4e4d90ee21b39cc56e5",
+   "kinds": "AES",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/bin/git-shell",
+   "sha256": "ba1ed0a83e9ca7a60658ba2f26c1af460a299ba0928152890b93b3a0f5be5a7b",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/base32",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/unexpand",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-512sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/wc",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/vdir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/nl",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/whoami",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/mv",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/uniq",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/id",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/dir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/readlink",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/printf",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/b2sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/mknod",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sha384sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/ls",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sort",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/cksum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/tsort",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-384sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/csplit",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/timeout",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/true",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/env",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/tac",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/nproc",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/realpath",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/comm",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/shred",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/base64",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/factor",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/dirname",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/relpath",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/hashsum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/nohup",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-256sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/tr",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/rmdir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/chown",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/od",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/chroot",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/tty",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/tee",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/seq",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/touch",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/uname",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/join",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/date",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/pwd",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/pr",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/dd",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/mkdir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/logname",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/users",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sha224sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/shake256sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sleep",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/install",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/truncate",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sha512sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/pinky",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/rm",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/numfmt",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/printenv",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/split",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/basenc",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sha256sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/basename",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/shake128sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/%5B",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/echo",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/tail",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/expr",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/fmt",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/arch",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/pathchk",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/head",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/test",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/stat",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/unlink",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/expand",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/mkfifo",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/mktemp",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/nice",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/groups",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/cat",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/runcon",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/fold",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/ptx",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/hostid",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sha1sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/who",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-224sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/b3sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/stdbuf",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/chgrp",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/cp",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/df",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/link",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sync",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/yes",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/false",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/shuf",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/dircolors",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/chcon",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/cut",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/md5sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/du",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/ln",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/paste",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/chmod",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/cargo/bin/coreutils/stty",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libgcrypt.so.20.7.0",
+   "sha256": "cbed6fc19cf4221ee7be043116ae67867f7702c63efc036b1e02069923c61d45",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/liblzma.so.5.8.3",
+   "sha256": "026cd3d6bea6ad9a4611f50c13faca7218a4816571fa5023e6201f1004763d04",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libmount.so.1.1.0",
+   "sha256": "2eb9d6da738a57909ca71100bf2eabc4c8a9f8fdd2fd729bc02f1baa920c9b82",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libcrypto.so.3",
+   "sha256": "1d34ecfba7548ccc1d56f8d5dfb783a030b4cc07069971c971a16750ec85893d",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "60ebb7e54bcab83fa93c1e7625d6f6179f2805c0"
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libblkid.so.1.1.0",
+   "sha256": "b634a22d7fbcbfe4589bbb9ccc2d9fe57a5abcf39669331deb4696d131a85ffd",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libsemanage.so.2",
+   "sha256": "36fd1823bc054ce1f278325e45c9ea7eb0a49745679d33bb4a9c2243d9450794",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libdb-5.3.so",
+   "sha256": "e24cb55ea718b858e9c743e10732ac28edf9c18fc5fded5a25bc77be81fb964e",
+   "kinds": "AES",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libcrypt.so.1.1.0",
+   "sha256": "cee978961c892ba1294d4d49791745491aa7fb03c626f257165a9313aba05370",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libext2fs.so.2.4",
+   "sha256": "ebf9b807dd726bef0c276cbae23eace681aee0f3029af9b602e9ead6e6b3a3c5",
+   "kinds": "SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libmd.so.0.1.0",
+   "sha256": "1323128fd9ddc03fad2462d559ef79524803411eb818ae57e378e035f53533b0",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libsystemd.so.0.42.0",
+   "sha256": "f8a4e4509c5b6b6f4080a472be1a27aedc1b26fd79839242139aa51a8c0cea2d",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libudev.so.1.7.12",
+   "sha256": "148d8d0b3b9f3f6e54a11dd23bec5288ca90f2de09ca01775baaa534832e23f0",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libsmartcols.so.1.1.0",
+   "sha256": "846f9cf861422ee91314abc5c4af3086325232ceb623641acd1255b25cff4d9e",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libnettle.so.8.11",
+   "sha256": "f62ff21181eb1d994222c0ac73e769d63073ec3e28f56273fa33f4d90c62f99f",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "fc6f03363d3c24ac3cc35af53bc8f3b22fb7eb90"
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libpython3.14.so.1.0",
+   "sha256": "6c6079804d56387c53d0a7e0f241417d115f177700de3a0ef00b361564989d32",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libk5crypto.so.3.1",
+   "sha256": "e97e9bb2daa4a430d366025f6ff80ed173528ab519553782d89176971f6786e9",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/libglib-2.0.so.0.8800.0",
+   "sha256": "e0d7b1cc48756715ea008843a6ba2a5a5cdf38906053ad7c348f64949f6a11e4",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/riscv64-linux-gnu/perl/5.40.1/auto/Digest/SHA/SHA.so",
+   "sha256": "e61f1adcbf0147cb1b9b9252e5d1cf06b4b2b2b1724e11c4303f9bc6d1f9c09b",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/python3.14/lib-dynload/_hmac.cpython-314-riscv64-linux-gnu.so",
+   "sha256": "228f2f6819c04b8e2190554fd98d84ffd654ec7c1ab3b146eb6c7c44df1b8867",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/git-core/git",
+   "sha256": "cd558b42172de8e67d9e53a0b9c9ed3b6745a71a51dc3c104dc559e38087b67d",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/git-core/git-http-backend",
+   "sha256": "7e3bcdaa3cff20b9d3aa7a1a55d61ba091dd9a51ac940b036fdae8f9e23439e3",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/git-core/git-imap-send",
+   "sha256": "f3552896ee5a022ca92195f825f369c1eb5e27d547445e4117a6063994f670bf",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/git-core/git-http-push",
+   "sha256": "195dca56043dcd6e3a19fc2b730bb8f107e4aebd50967660002d162c7fb290bb",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/git-core/git-http-fetch",
+   "sha256": "024f70cb5e1b4629b21aeb5e6baf2f6e4b2046a78815ef0f28c21c875b30048c",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/git-core/scalar",
+   "sha256": "8376eed62229bfb5b4e857735bfcb598b3dda4abb13a6b8919fd96d083cf84ee",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/git-core/git-remote-http",
+   "sha256": "aa5a337412cc82d01d0f902be20549b5dadbfc0a4746f4484318e653a1e95192",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/git-core/git-sh-i18n--envsubst",
+   "sha256": "a98ab009aae34b18fbcc1945dc5b2e5d98701a992529f3137e6e0128d76df67e",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/git-core/git-shell",
+   "sha256": "ba1ed0a83e9ca7a60658ba2f26c1af460a299ba0928152890b93b3a0f5be5a7b",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/usr/lib/git-core/git-daemon",
+   "sha256": "d922fe9469ff704d69af827dd3bc62cc7e1133db37dd5bc39578473b53bc672f",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/opt/pi/lib/libcrypto.so.3",
+   "sha256": "1cd293ea4ec7d5d73b70327494e20b8ce9b6c2bc3c91a03faec9c4143139af1c",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "56f71d0b896ef95a87c9492c94c33cd361ccf550"
+  },
+  {
+   "task": "fix-ocaml-gc",
+   "path": "/opt/pi/lib/libnode.so.127",
+   "sha256": "69400be561f0b64ccd5037c68b1ec8c1e90c9acfb0b7c83932bea5cc81cb0064",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/local/lib/python3.13/lib-dynload/_sha2.cpython-313-riscv64-linux-gnu.so",
+   "sha256": "826d20eb796a6f7c76585ec97a7854a60f8293d78c96cf1b7bd7f5c3359b8a96",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/libnettle.so.8.10",
+   "sha256": "83de9fe380721b9d1dd34f7ccce92ed49ec751b04c882e98197ca724ceee15a9",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "0f698cdf4f417b8328a0f7a81bc510b3dede5596"
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/liblzma.so.5.8.1",
+   "sha256": "708272a3ae4dbeac4cf290e2f5c8ad826a7feb2d2dd0764455cf93150e119c43",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/libmount.so.1.1.0",
+   "sha256": "cbe8196bf1a5a0043aa308f753e8858b1fdf4810c74cf9e56bec329cd6b6f422",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/libcrypto.so.3",
+   "sha256": "f89a28a858ad36b9291268593f8bebc4354a3e2c98e0c2b802ef1a3c3bdc6716",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "f2b6719815c390a57967360e20c66ab6efc9812c"
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/libblkid.so.1.1.0",
+   "sha256": "41a3f957f2f4cfb95755f4ce515080181af4291b08c749cf9b430dd4644c272a",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/libsemanage.so.2",
+   "sha256": "c9a3adefc0d5cafed6f4817073b7fd76bd17709c8f21d3eaaa980ad67af9df4a",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/libdb-5.3.so",
+   "sha256": "96f1fee00d750757182177d8ec53e506f13ebd7d20946ad5753b3c17abf76f60",
+   "kinds": "AES",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/libcrypt.so.1.1.0",
+   "sha256": "72001ce7f7ec4493f9f8fdd3a27d6bd0449357dd7775969a47a0fc325493b2b8",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/libsystemd.so.0.40.0",
+   "sha256": "bf94fa8622955a7cd2655e024dc1fabb0839a35ceb043b9b59ec8ab5b8bfd8c8",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/libmd.so.0.1.0",
+   "sha256": "9f0777909f40fc3ebe37576ebb55f68845201a8f102713e1676febfa92444f20",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/libudev.so.1.7.10",
+   "sha256": "363420029592433f84931102f9ce7fb81476501331ed3777d2d64cd82823a47d",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/usr/lib/riscv64-linux-gnu/libsmartcols.so.1.1.0",
+   "sha256": "c13ed49e40b5386e71fbe19ad57059f3f6942a7cb9a1db53db353c76bb8ca46a",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/opt/pi/lib/libcrypto.so.3",
+   "sha256": "1cd293ea4ec7d5d73b70327494e20b8ce9b6c2bc3c91a03faec9c4143139af1c",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "56f71d0b896ef95a87c9492c94c33cd361ccf550"
+  },
+  {
+   "task": "cancel-async-tasks",
+   "path": "/opt/pi/lib/libnode.so.127",
+   "sha256": "69400be561f0b64ccd5037c68b1ec8c1e90c9acfb0b7c83932bea5cc81cb0064",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/bin/coreutils",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/bin/pebble",
+   "sha256": "b9bdc4f3fbb4581bfab681420010d0814808d36b4155e644c0584d51b72a3343",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/bin/python3.14",
+   "sha256": "ecf8040ec300961501698c280f7a235db66bd5ac3abb8aac9277331b8096df41",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/base32",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/unexpand",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-512sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/wc",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/vdir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/nl",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/whoami",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/mv",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/uniq",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/id",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/dir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/readlink",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/printf",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/b2sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/mknod",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sha384sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/ls",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sort",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/cksum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/tsort",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-384sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/csplit",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/timeout",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/true",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/env",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/tac",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/nproc",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/realpath",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/comm",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/shred",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/base64",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/factor",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/dirname",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/relpath",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/hashsum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/nohup",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-256sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/tr",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/rmdir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/chown",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/od",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/chroot",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/tty",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/tee",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/seq",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/touch",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/uname",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/join",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/date",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/pwd",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/pr",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/dd",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/mkdir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/logname",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/users",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sha224sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/shake256sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sleep",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/install",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/truncate",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sha512sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/pinky",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/rm",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/numfmt",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/printenv",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/split",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/basenc",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sha256sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/basename",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/shake128sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/%5B",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/echo",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/tail",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/expr",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/fmt",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/arch",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/pathchk",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/head",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/test",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/stat",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/unlink",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/expand",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/mkfifo",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/mktemp",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/nice",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/groups",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/cat",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/runcon",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/fold",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/ptx",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/hostid",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sha1sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/who",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-224sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/b3sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/stdbuf",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/chgrp",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/cp",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/df",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/link",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sync",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/yes",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/false",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/shuf",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/dircolors",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/chcon",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/cut",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/md5sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/du",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/ln",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/paste",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/chmod",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/cargo/bin/coreutils/stty",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libgcrypt.so.20.7.0",
+   "sha256": "cbed6fc19cf4221ee7be043116ae67867f7702c63efc036b1e02069923c61d45",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/liblzma.so.5.8.3",
+   "sha256": "026cd3d6bea6ad9a4611f50c13faca7218a4816571fa5023e6201f1004763d04",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libmount.so.1.1.0",
+   "sha256": "2eb9d6da738a57909ca71100bf2eabc4c8a9f8fdd2fd729bc02f1baa920c9b82",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libcrypto.so.3",
+   "sha256": "1cd293ea4ec7d5d73b70327494e20b8ce9b6c2bc3c91a03faec9c4143139af1c",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "56f71d0b896ef95a87c9492c94c33cd361ccf550"
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libblkid.so.1.1.0",
+   "sha256": "b634a22d7fbcbfe4589bbb9ccc2d9fe57a5abcf39669331deb4696d131a85ffd",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libsemanage.so.2",
+   "sha256": "36fd1823bc054ce1f278325e45c9ea7eb0a49745679d33bb4a9c2243d9450794",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libdb-5.3.so",
+   "sha256": "e24cb55ea718b858e9c743e10732ac28edf9c18fc5fded5a25bc77be81fb964e",
+   "kinds": "AES",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libcrypt.so.1.1.0",
+   "sha256": "cee978961c892ba1294d4d49791745491aa7fb03c626f257165a9313aba05370",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libext2fs.so.2.4",
+   "sha256": "ebf9b807dd726bef0c276cbae23eace681aee0f3029af9b602e9ead6e6b3a3c5",
+   "kinds": "SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libmd.so.0.1.0",
+   "sha256": "1323128fd9ddc03fad2462d559ef79524803411eb818ae57e378e035f53533b0",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libsystemd.so.0.42.0",
+   "sha256": "f8a4e4509c5b6b6f4080a472be1a27aedc1b26fd79839242139aa51a8c0cea2d",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libudev.so.1.7.12",
+   "sha256": "148d8d0b3b9f3f6e54a11dd23bec5288ca90f2de09ca01775baaa534832e23f0",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libsmartcols.so.1.1.0",
+   "sha256": "846f9cf861422ee91314abc5c4af3086325232ceb623641acd1255b25cff4d9e",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libnettle.so.8.11",
+   "sha256": "f62ff21181eb1d994222c0ac73e769d63073ec3e28f56273fa33f4d90c62f99f",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "fc6f03363d3c24ac3cc35af53bc8f3b22fb7eb90"
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libk5crypto.so.3.1",
+   "sha256": "e97e9bb2daa4a430d366025f6ff80ed173528ab519553782d89176971f6786e9",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/libglib-2.0.so.0.8800.0",
+   "sha256": "e0d7b1cc48756715ea008843a6ba2a5a5cdf38906053ad7c348f64949f6a11e4",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/riscv64-linux-gnu/perl/5.40.1/auto/Digest/SHA/SHA.so",
+   "sha256": "e61f1adcbf0147cb1b9b9252e5d1cf06b4b2b2b1724e11c4303f9bc6d1f9c09b",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/python3.14/lib-dynload/_hmac.cpython-314-riscv64-linux-gnu.so",
+   "sha256": "228f2f6819c04b8e2190554fd98d84ffd654ec7c1ab3b146eb6c7c44df1b8867",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/usr/lib/R/library/tools/libs/tools.so",
+   "sha256": "121dc6d7d0ef4dacc90b1526c2e8782c9f1157fb19655f3679e9e0d21012f272",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/opt/pi/lib/libcrypto.so.3",
+   "sha256": "1cd293ea4ec7d5d73b70327494e20b8ce9b6c2bc3c91a03faec9c4143139af1c",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "56f71d0b896ef95a87c9492c94c33cd361ccf550"
+  },
+  {
+   "task": "bn-fit-modify",
+   "path": "/opt/pi/lib/libnode.so.127",
+   "sha256": "69400be561f0b64ccd5037c68b1ec8c1e90c9acfb0b7c83932bea5cc81cb0064",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/bin/coreutils",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/bin/pebble",
+   "sha256": "b9bdc4f3fbb4581bfab681420010d0814808d36b4155e644c0584d51b72a3343",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/bin/git",
+   "sha256": "cd558b42172de8e67d9e53a0b9c9ed3b6745a71a51dc3c104dc559e38087b67d",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/bin/python3.14",
+   "sha256": "ecf8040ec300961501698c280f7a235db66bd5ac3abb8aac9277331b8096df41",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/bin/scalar",
+   "sha256": "8376eed62229bfb5b4e857735bfcb598b3dda4abb13a6b8919fd96d083cf84ee",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/bin/wget",
+   "sha256": "59042b72aad90923e4b4183b39148b1155faf5367b9ec2f6f6229017d9bcffce",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/bin/git-shell",
+   "sha256": "ba1ed0a83e9ca7a60658ba2f26c1af460a299ba0928152890b93b3a0f5be5a7b",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/base32",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/unexpand",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-512sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/wc",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/vdir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/nl",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/whoami",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/mv",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/uniq",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/id",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/dir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/readlink",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/printf",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/b2sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/mknod",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sha384sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/ls",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sort",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/cksum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/tsort",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-384sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/csplit",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/timeout",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/true",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/env",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/tac",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/nproc",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/realpath",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/comm",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/shred",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/base64",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/factor",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/dirname",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/relpath",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/hashsum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/nohup",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-256sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/tr",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/rmdir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/chown",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/od",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/chroot",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/tty",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/tee",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/seq",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/touch",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/uname",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/join",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/date",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/pwd",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/pr",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/dd",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/mkdir",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/logname",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/users",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sha224sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/shake256sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sleep",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/install",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/truncate",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sha512sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/pinky",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/rm",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/numfmt",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/printenv",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/split",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/basenc",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sha256sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/basename",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/shake128sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/%5B",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/echo",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/tail",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/expr",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/fmt",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/arch",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/pathchk",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/head",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/test",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/stat",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/unlink",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/expand",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/mkfifo",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/mktemp",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/nice",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/groups",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/cat",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/runcon",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/fold",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/ptx",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/hostid",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sha1sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/who",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sha3-224sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/b3sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/stdbuf",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/chgrp",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/cp",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/df",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/link",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sync",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/yes",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/false",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/shuf",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/dircolors",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/chcon",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/cut",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/md5sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/sum",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/du",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/ln",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/paste",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/chmod",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/cargo/bin/coreutils/stty",
+   "sha256": "efbe0493ca428e7896eefc6cb4c4298c3450c08889b77268b6bb8b32535bd412",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libgcrypt.so.20.7.0",
+   "sha256": "cbed6fc19cf4221ee7be043116ae67867f7702c63efc036b1e02069923c61d45",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/liblzma.so.5.8.3",
+   "sha256": "026cd3d6bea6ad9a4611f50c13faca7218a4816571fa5023e6201f1004763d04",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libmount.so.1.1.0",
+   "sha256": "2eb9d6da738a57909ca71100bf2eabc4c8a9f8fdd2fd729bc02f1baa920c9b82",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libcrypto.so.3",
+   "sha256": "1cd293ea4ec7d5d73b70327494e20b8ce9b6c2bc3c91a03faec9c4143139af1c",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "56f71d0b896ef95a87c9492c94c33cd361ccf550"
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libblkid.so.1.1.0",
+   "sha256": "b634a22d7fbcbfe4589bbb9ccc2d9fe57a5abcf39669331deb4696d131a85ffd",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libsemanage.so.2",
+   "sha256": "36fd1823bc054ce1f278325e45c9ea7eb0a49745679d33bb4a9c2243d9450794",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libdb-5.3.so",
+   "sha256": "e24cb55ea718b858e9c743e10732ac28edf9c18fc5fded5a25bc77be81fb964e",
+   "kinds": "AES",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libcrypt.so.1.1.0",
+   "sha256": "cee978961c892ba1294d4d49791745491aa7fb03c626f257165a9313aba05370",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libext2fs.so.2.4",
+   "sha256": "ebf9b807dd726bef0c276cbae23eace681aee0f3029af9b602e9ead6e6b3a3c5",
+   "kinds": "SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libmd.so.0.1.0",
+   "sha256": "1323128fd9ddc03fad2462d559ef79524803411eb818ae57e378e035f53533b0",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libsystemd.so.0.42.0",
+   "sha256": "f8a4e4509c5b6b6f4080a472be1a27aedc1b26fd79839242139aa51a8c0cea2d",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libudev.so.1.7.12",
+   "sha256": "148d8d0b3b9f3f6e54a11dd23bec5288ca90f2de09ca01775baaa534832e23f0",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libsmartcols.so.1.1.0",
+   "sha256": "846f9cf861422ee91314abc5c4af3086325232ceb623641acd1255b25cff4d9e",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libnettle.so.8.11",
+   "sha256": "f62ff21181eb1d994222c0ac73e769d63073ec3e28f56273fa33f4d90c62f99f",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "fc6f03363d3c24ac3cc35af53bc8f3b22fb7eb90"
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libnss_systemd.so.2",
+   "sha256": "b9a8e1369690fd2a078ea4e177bf64fb913674ad9049bc39c6bda3af1cdf5ebb",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/libk5crypto.so.3.1",
+   "sha256": "e97e9bb2daa4a430d366025f6ff80ed173528ab519553782d89176971f6786e9",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/security/pam_systemd.so",
+   "sha256": "fba2743510135425066441be9b3a50383b9db490e1a8d7ecce84d18d0a6c7715",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/perl/5.40.1/auto/Digest/SHA/SHA.so",
+   "sha256": "e61f1adcbf0147cb1b9b9252e5d1cf06b4b2b2b1724e11c4303f9bc6d1f9c09b",
+   "kinds": "SHA-256+SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/riscv64-linux-gnu/systemd/libsystemd-shared-259.so",
+   "sha256": "ea0d4f01324c92b75a57d8b189397fa7b00210a9de4af16ea063f73cad84aa29",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/python3.14/lib-dynload/_hmac.cpython-314-riscv64-linux-gnu.so",
+   "sha256": "228f2f6819c04b8e2190554fd98d84ffd654ec7c1ab3b146eb6c7c44df1b8867",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/python3/dist-packages/bcrypt/_bcrypt.cpython-314-riscv64-linux-gnu.so",
+   "sha256": "50f727a08d6b9ee82698dc62263c46a776cd307febdecfc710b38a77f968d10a",
+   "kinds": "SHA-512",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/git-core/git",
+   "sha256": "cd558b42172de8e67d9e53a0b9c9ed3b6745a71a51dc3c104dc559e38087b67d",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/git-core/git-http-backend",
+   "sha256": "7e3bcdaa3cff20b9d3aa7a1a55d61ba091dd9a51ac940b036fdae8f9e23439e3",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/git-core/git-imap-send",
+   "sha256": "f3552896ee5a022ca92195f825f369c1eb5e27d547445e4117a6063994f670bf",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/git-core/git-http-push",
+   "sha256": "195dca56043dcd6e3a19fc2b730bb8f107e4aebd50967660002d162c7fb290bb",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/git-core/git-http-fetch",
+   "sha256": "024f70cb5e1b4629b21aeb5e6baf2f6e4b2046a78815ef0f28c21c875b30048c",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/git-core/scalar",
+   "sha256": "8376eed62229bfb5b4e857735bfcb598b3dda4abb13a6b8919fd96d083cf84ee",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/git-core/git-remote-http",
+   "sha256": "aa5a337412cc82d01d0f902be20549b5dadbfc0a4746f4484318e653a1e95192",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/git-core/git-sh-i18n--envsubst",
+   "sha256": "a98ab009aae34b18fbcc1945dc5b2e5d98701a992529f3137e6e0128d76df67e",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/git-core/git-shell",
+   "sha256": "ba1ed0a83e9ca7a60658ba2f26c1af460a299ba0928152890b93b3a0f5be5a7b",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/usr/lib/git-core/git-daemon",
+   "sha256": "d922fe9469ff704d69af827dd3bc62cc7e1133db37dd5bc39578473b53bc672f",
+   "kinds": "SHA-256",
+   "in the list": false
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/opt/pi/lib/libcrypto.so.3",
+   "sha256": "1cd293ea4ec7d5d73b70327494e20b8ce9b6c2bc3c91a03faec9c4143139af1c",
+   "kinds": "AES+SHA-256+SHA-512",
+   "in the list": true,
+   "build id": "56f71d0b896ef95a87c9492c94c33cd361ccf550"
+  },
+  {
+   "task": "git-multibranch",
+   "path": "/opt/pi/lib/libnode.so.127",
+   "sha256": "69400be561f0b64ccd5037c68b1ec8c1e90c9acfb0b7c83932bea5cc81cb0064",
+   "kinds": "SHA-256",
+   "in the list": false
+  }
+ ]
+}

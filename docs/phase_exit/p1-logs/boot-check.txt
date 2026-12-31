@@ -1,0 +1,7 @@
+  PASS      ubuntu-rva23           
+  PASS      ubuntu-server          
+  PASS      ubuntu-candidate       
+  PASS      isa-rva23              
+  PASS      isa-server             
+  PASS      isa-candidate          
+boot-check: PASS (6/6 PASS)

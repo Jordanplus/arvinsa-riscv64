@@ -1,0 +1,8 @@
+[
+ {"why": "the top address bit of a read is ignored", "find": ".en_i(1'b1), .addr_i(raddr_q[r])", "replace": ".en_i(1'b1), .addr_i({1'b0, raddr_q[r][ADDR_WIDTH-2:0]})"},
+ {"why": "a write goes to the next register", "find": ".addr_i(waddr_q[w])", "replace": ".addr_i(waddr_q[w] ^ ADDR_WIDTH'(1))"},
+ {"why": "a write port writes when it is off", "find": ".en_i(wen_q[w])", "replace": ".en_i(1'b1)"},
+ {"why": "the last write port does nothing", "find": "we |= wsel[w];", "replace": "we |= wsel[w] & {Depth{w != NumWrite - 1}};"},
+ {"why": "a read sees the write of its cycle", "find": "rsel_i[r*Depth+e] & regs_q[e]", "replace": "rsel_i[r*Depth+e] & (we_i[e] ? wval[e] : regs_q[e])"},
+ {"why": "the decoder selects two registers", "find": "(addr_i == ADDR_WIDTH'(e))", "replace": "(addr_i[ADDR_WIDTH-1:1] == (ADDR_WIDTH-1)'(e >> 1))"}
+]

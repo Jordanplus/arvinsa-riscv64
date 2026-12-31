@@ -1,0 +1,97 @@
+{
+ "date": "2026-12-26",
+ "what": "A Linux in a KVM guest inside Ubuntu 26.04 on QEMU, counted with vp/count/count.c (one-off trial, not a load of P1)",
+ "setup": {
+  "outer": "QEMU 11.2.0 with env/qemu/*.patch, level server, 4 harts, -icount shift=0, Ubuntu 26.04 image 20261212",
+  "inner": "qemu-system-riscv64 1:10.2.1+ds-1ubuntu3.4 of Ubuntu, -accel kvm -cpu host -M virt -smp 2 -m 256M, the same kernel 7.0.0-43, an init that runs work() of vp/count/guest.S in 4 processes",
+  "loads": {
+   "one": "4 times 1,000,000 rounds, 1,000 system calls, 100 pages",
+   "two": "4 times 6,000,000 rounds, 3,000 system calls, 500 pages"
+  }
+ },
+ "known answer": {
+  "growth of the instructions in VU-mode from one to two": 60038401,
+  "why the 1": "the compiler needs one instruction more to load 3000 than 1000 (objdump)"
+ },
+ "measured": {
+  "growth of the instructions in VU-mode": 60038401,
+  "errors of the plugin": 0,
+  "runs": {
+   "one": {
+    "parts": {
+     "VU-mode": 12017838,
+     "VS-mode": 724494548,
+     "S-mode": 204121873,
+     "U-mode": 88869615,
+     "M-mode": 6151,
+     "timer": 2798312,
+     "stops": 12618
+    },
+    "exceptions": {
+     "10 VS": 399,
+     "12 VS": 2,
+     "12 VU": 5,
+     "15 VU": 401,
+     "20 VS": 9,
+     "21 VS": 364,
+     "22 VS": 11021,
+     "23 VS": 521,
+     "8 VU": 4022
+    }
+   },
+   "two": {
+    "parts": {
+     "VU-mode": 72056239,
+     "VS-mode": 750398476,
+     "S-mode": 152844585,
+     "U-mode": 88871112,
+     "M-mode": 6151,
+     "timer": 2844856,
+     "stops": 2399
+    },
+    "exceptions": {
+     "10 VS": 383,
+     "12 VS": 2,
+     "12 VU": 5,
+     "15 VU": 2001,
+     "20 VS": 9,
+     "21 VS": 364,
+     "22 VS": 779,
+     "23 VS": 522,
+     "8 VU": 12022
+    }
+   },
+   "one again": {
+    "parts": {
+     "VU-mode": 12017838,
+     "VS-mode": 734032679,
+     "S-mode": 152195681,
+     "U-mode": 88884063,
+     "M-mode": 6151,
+     "timer": 2724561,
+     "stops": 2456
+    },
+    "exceptions": {
+     "10 VS": 404,
+     "12 VS": 2,
+     "12 VU": 5,
+     "15 VS": 1,
+     "15 VU": 401,
+     "20 VS": 9,
+     "21 VS": 368,
+     "22 VS": 847,
+     "23 VS": 522,
+     "8 VU": 4022
+    }
+   }
+  }
+ },
+ "also seen": [
+  "qemu-system-riscv64: warning: KVM cannot disable extension zawrs (with -cpu host,zawrs=false)",
+  "the parts in S-mode of the two runs of the load 'one' are 204.1 and 152.2 million instructions: the first run in the guest has 34 % more; VU-mode is the same in both"
+ ],
+ "the plugin before this change, same loads": {
+  "growth of the instructions in VU-mode": 1301909,
+  "errors of the plugin": 44238
+ }
+}

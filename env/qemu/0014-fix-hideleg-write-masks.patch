@@ -1,0 +1,65 @@
+target/riscv: fix hideleg write masks
+
+Backport of QEMU commit 842fc91cd2a7093775b81126dfa03e7f8f10b6f8
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-11-21), without its tests.
+
+We need to check hideleg writable bits with mideleg and mvien. Priv spec
+says:
+
+"For bits of mideleg that are zero, the corresponding bits in hideleg,
+hip, and hie are read-only zeros."
+
+For mvien, the AIA spec says:
+
+"When the H extension is implemented, if a bit is zero in the same
+position in both mideleg and mvien, then that bit is read-only zero in
+hideleg".
+
+Filter hideleg writable bits by using mideleg and, if the proper conditions
+are met, mvien.
+
+Fixes: d028ac7512f1 ("target/riscv: Implement AIA CSRs for 64 local interrupts on RV32")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4814
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261121124215.1294032-1-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index b8389ec..47f8a3d 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -5030,6 +5030,33 @@ static RISCVException rmw_hideleg64(CPURISCVState *env, int csrno,
+ {
+     uint64_t mask = wr_mask & vs_delegable_ints;
+ 
++    /*
++     * The spec mentions only "when H is implemented", but since we're
++     * reading a CSR that exists only with ext_smaia is enabled (mvien),
++     * we're also checking for smaia.
++     */
++    if (riscv_has_ext(env, RVH)
++        && riscv_cpu_cfg(env)->ext_smaia) {
++        /*
++         * The AIA spec states in section "Interrupt filtering and virtual
++         * interrupts for supervisor level":
++         *
++         * "When the H extension is implemented, if a bit is zero in the
++         * same position in both mideleg and mvien, then that bit is
++         * read-only zero in hideleg (...). But if a bit for one of
++         * interrupts 13-63 is a one in either mideleg or mvien, then the
++         * same bit in hideleg may be writable or may be read-only zero,
++         * depending on the implementation."
++         *
++         * We're making the simpler choice of making all bits read-only
++         * zero if the bit is zero on both mideleg and mvien, and writable
++         * otherwise.  We're not going to special case bits 63:13.
++         */
++        mask &= (env->mideleg | env->mvien);
++    } else {
++        mask &= env->mideleg;
++    }
++
+     if (ret_val) {
+         *ret_val = env->hideleg & vs_delegable_ints;
+     }

@@ -1,0 +1,62 @@
+target/riscv: do not write hstatus WPRI bits
+
+Backport of QEMU commit 2ca3e12a36a4e8c98a9d7f3e32b8d19ba9a63128
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-12-15), without its tests.
+
+write_hstatus() is using a write mask that is initialized with 1s, i.e.
+all bits are supposed writable, and we're supposed to clear the
+non-writable bits.
+
+This means that WPRI bits need to be cleared from it explicitly.
+
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4954
+Fixes: 33ca99a111b4 ("target/riscv: Add new CSR fields for S{sn, mn, m}pm extensions as part of Zjpm v1.0")
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Reviewed-by: Chao Liu <chao.liu@processmission.com>
+Message-ID: <20261216003935.8783-3-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+diff --git a/target/riscv/cpu_bits.h b/target/riscv/cpu_bits.h
+index dcd3f23..cdb6ebe 100644
+--- a/target/riscv/cpu_bits.h
++++ b/target/riscv/cpu_bits.h
+@@ -717,8 +717,13 @@ typedef enum {
+ #define HSTATUS_VSXL         0x300000000
+ #define HSTATUS_HUPMM        0x3000000000000
+ 
+-#define HSTATUS32_WPRI       0xFF8FF87E
+-#define HSTATUS64_WPRI       0xFFFFFFFFFF8FF87EULL
++#define HSTATUS32_WPRI       (MAKE_64BIT_MASK(0, 5) \
++                              | MAKE_64BIT_MASK(10, 2) \
++                              | MAKE_64BIT_MASK(18, 2) \
++                              | MAKE_64BIT_MASK(23, 9))
++#define HSTATUS64_WPRI       (HSTATUS32_WPRI \
++                              | MAKE_64BIT_MASK(34, 14) \
++                              | MAKE_64BIT_MASK(50, 14))
+ 
+ #define COUNTEREN_CY         (1 << 0)
+ #define COUNTEREN_TM         (1 << 1)
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index 19f80c7..b8389ec 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -4892,6 +4892,18 @@ static RISCVException write_hstatus(CPURISCVState *env, int csrno,
+                                     target_ulong val, uintptr_t ra)
+ {
+     uint64_t mask = (target_ulong)-1;
++
++    /*
++     * 'mask' is being initialized with 1s instead of 0 like
++     * other places.  This is fine, as long as we exclude the
++     * WPRI bits.
++     */
++    if (riscv_cpu_mxl(env) == MXL_RV32) {
++        mask &= ~HSTATUS32_WPRI;
++    } else {
++        mask &= ~HSTATUS64_WPRI;
++    }
++
+     if (!env_archcpu(env)->cfg.ext_svukte) {
+         mask &= ~HSTATUS_HUKTE;
+     }

@@ -1,0 +1,19 @@
+commit cb23455c339eda281061ba949bd7b59492ab3271
+18:04:04 start
+18:04:04 lima-pmu rc 0
+18:04:05 env-check-lima rc 0
+18:04:10 install-sail rc 0
+18:04:18 env-check-colab rc 0
+18:06:36 install-qemu rc 0
+18:08:57 install-spike rc 0
+18:16:39 install-gcc rc 0
+18:16:39 doc-check rc 0
+18:16:40 env-check rc 0
+18:16:40 spec-check rc 0
+18:16:42 isa-probe rc 0
+18:16:44 neg-status rc 0
+18:17:04 neg-env rc 0
+18:17:07 neg-doc rc 0
+18:17:13 neg-spec rc 0
+18:18:40 neg-isa-probe rc 0
+18:18:40 end

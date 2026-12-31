@@ -1,0 +1,67 @@
+Let cbo.clean, cbo.flush and cbo.inval work on devices
+
+Written for this project on 2026-12-25, not from riscv-isa-sim. BSD-3-Clause, as the files that it changes.
+
+They raised an access fault for everything that is not RAM. A device takes
+loads, so they are permitted there.
+
+CMO spec: "A cache-block management instruction is permitted to access the
+specified cache block whenever a load instruction or store instruction is
+permitted to access the corresponding physical addresses". Sail 0.17.1 does
+the same.
+
+diff --git a/riscv/mmu.h b/riscv/mmu.h
+index d472fe5..34530ed 100644
+--- a/riscv/mmu.h
++++ b/riscv/mmu.h
+@@ -273,7 +273,7 @@ public:
+       if (sim->reservable(paddr)) {
+         if (tracer.interested_in_range(paddr, paddr + blocksz, LOAD))
+           tracer.clean_invalidate(paddr, blocksz, clean, inval);
+-      } else {
++      } else if (!sim->mmio_present(paddr, blocksz)) {
+         throw trap_store_access_fault(access_info.effective_virt, transformed_addr, 0, 0);
+       }
+     })
+diff --git a/riscv/sim.cc b/riscv/sim.cc
+index 64d5add..2880c54 100644
+--- a/riscv/sim.cc
++++ b/riscv/sim.cc
+@@ -471,6 +471,12 @@ bool sim_t::mmio_store(reg_t paddr, size_t len, const uint8_t* bytes)
+   return bus.store(paddr, len, bytes);
+ }
+ 
++bool sim_t::mmio_present(reg_t paddr, size_t len)
++{
++  auto dev = bus.find_device(paddr, len).second;
++  return dev && dev->size(); // the fallback device is empty
++}
++
+ void sim_t::set_rom()
+ {
+   const int reset_vec_size = 8;
+diff --git a/riscv/sim.h b/riscv/sim.h
+index c804612..be6e0e9 100644
+--- a/riscv/sim.h
++++ b/riscv/sim.h
+@@ -125,6 +125,7 @@ private:
+   // memory-mapped I/O routines
+   bool mmio_load(reg_t paddr, size_t len, uint8_t* bytes) override;
+   bool mmio_store(reg_t paddr, size_t len, const uint8_t* bytes) override;
++  bool mmio_present(reg_t paddr, size_t len) override;
+   void set_rom();
+   void set_pc_to_entry_point();
+ 
+diff --git a/riscv/simif.h b/riscv/simif.h
+index 4dcd34b..8d706e6 100644
+--- a/riscv/simif.h
++++ b/riscv/simif.h
+@@ -21,6 +21,8 @@ public:
+   virtual bool mmio_fetch(reg_t paddr, size_t len, uint8_t* bytes) { return mmio_load(paddr, len, bytes); }
+   virtual bool mmio_load(reg_t paddr, size_t len, uint8_t* bytes) = 0;
+   virtual bool mmio_store(reg_t paddr, size_t len, const uint8_t* bytes) = 0;
++  // is there one device that has all of these addresses?
++  virtual bool mmio_present(reg_t /* paddr */, size_t /* len */) { return false; }
+   virtual bool is_debug_module_access(reg_t, size_t) { return false; }
+   // Callback for processors to let the simulation know they were reset.
+   virtual void proc_reset(unsigned id) = 0;

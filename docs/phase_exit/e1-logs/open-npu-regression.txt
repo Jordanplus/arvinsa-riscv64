@@ -1,0 +1,27 @@
+start 19:15:20
+[build] NPU 韌體、模型、影像與 golden reference（第一次要下載約 1 GB，展開後約 4 GB，數分鐘）
+[build] coral_npu TLM 模組：cmake 設定
+[build] coral_npu TLM 模組
+[build] A53 主機韌體
+[build] 完成
+log 目錄：<clone>/.tools/open-npu/.work/logs/regression_20261230_191659
+PASS pack            PACK: PASS，結束碼 0
+PASS neg_pack        label.bin：第 20 張的正確類別是 8，CIFAR-10 test set 第 20 張是 7;pixel.bin：第 3 張的像素與 CIFAR-10 test set 第 0 張不同
+PASS reg_test        檢查 52 項（應為 52），結束碼 0
+PASS tcm_range       與 TFLite Micro reference 逐 byte 相同：10/10，結束碼 0
+PASS neg_weight      dtcm.bin 位移 0x13bbc：0x8a -> 0x0a；checker 結束碼 1，FAIL 原因：輸出與 golden 不同：4/10 張 [0, 1, 2, 4]
+PASS neg_no_irq      結束碼 1，NPU_SUMMARY total=1 correct=0 wrong=0 failed=1 irqs=0
+PASS no_irq_control  正常完成 1/1 張；10 個輸出 byte 與 golden 全部相同 1/1 張；分類正確 0/1 張
+PASS neg_fault       結束碼 1，FAIL: 第 0 張沒有有效結果（FAULT） mcause=0x00000019 mepc=0x0000FAB0 mtval=0x00000000
+PASS neg_stub        checker 結束碼 1，FAIL 原因：使用 STUB 後端，結果是假資料
+PASS neg_silent      run.sh 結束碼 1，checker 結束碼 1
+PASS backend         合計：PASS 9，FAIL 0
+PASS module          REGRESSION: PASS（19/19）
+PASS images_100      正常完成 100/100 張；10 個輸出 byte 與 golden 全部相同 100/100 張；分類正確 88/100 張；整個模擬 90 秒
+                     參考資訊：與桌面版 TFLite 逐 byte 相同 98/100 張（取整方式不同造成的差異，見 README）
+                     模擬器執行每張影像的主機時間：平均 0.77 秒，最長 0.99 秒
+PASS neg_checker     改 1 LSB、少一張、空檔、類別名稱、score、正確類別，共 6 種
+共 90 秒，log 目錄：<clone>/.tools/open-npu/.work/logs/regression_20261230_191659
+REGRESSION: PASS（14/14）
+rc 0
+end 19:18:29

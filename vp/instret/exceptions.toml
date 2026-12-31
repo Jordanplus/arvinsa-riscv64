@@ -1,0 +1,82 @@
+# Where a simulator does not do what known() and causes() in check.py say. `make instret` FAILs for a difference that is not
+# here, and for an entry that is no longer exactly true.
+#   tool, counter   whose number is wrong: minstret as the program reads it (mcycle in the segments mcycle_*); log, the lines of
+#                   Spike's commit log and of QEMU's -d exec log with one instruction per block (a plugin that counts executed
+#                   instructions sees these too); or cause, the causes of the traps in these logs
+#   segment, extra  how much more than the known answer each of these segments gets; for cause, {mcause: number} in place of the
+#                   known one. Names from instret.h and constants() in check.py, and events, the second number that the program
+#                   prints for the segment
+#   events          only when extra uses events: the most that they can be; count is the first number of the segment
+
+[[exception]]
+tool = "spike"
+counter = "minstret"
+segment = ["lrsc_retry"]
+extra = "5 * events"
+events = "count // 5000 + 1"
+why = "Not a counting error: Spike drops the reservation after every 5000 instructions, also with one hart, so some SC fail and the loop runs once more. QEMU keeps the reservation. The manual allows both. Code that retries LR/SC cannot be compared instruction by instruction."
+src = "spike riscv/sim.cc, sim_t::step (yield_load_reservation) and sim.h, INTERLEAVE; qemu target/riscv/tcg/insn_trans/trans_rva.c.inc, gen_sc"
+
+[[exception]]
+tool = "qemu"
+counter = "minstret"
+segment = ["mcycle_trap"]
+extra = "2 * N"
+why = "mcycle counts an ecall or an illegal instruction that traps, minstret does not. Not an error, a cycle is what the simulator says it is, but the two counters differ. An ebreak and a load that faults are in neither."
+src = "qemu target/riscv/tcg/pmu.c, riscv_pmu_decr_instret (only counter 2); an ebreak goes through target/riscv/tcg/op_helper.c, HELPER(sdext_ebreak), which gives a return address, so cpu_restore_state_from_tb takes it out of icount"
+
+[[exception]]
+tool = "spike"
+counter = "cause"
+segment = ["trap_lr_misaligned"]
+extra = "{5: N}"
+why = "An lr at a misaligned address: load access fault on Spike, load address misaligned (4) on QEMU. The manual allows both."
+src = "spike riscv/mmu.cc, mmu_t::load_slow_path (require_alignment); qemu target/riscv/tcg/insn_trans/trans_rva.c.inc, gen_lr (MO_ALIGN); manual zalrsc.adoc norm:lr_sc_alignment"
+
+[[exception]]
+tool = "qemu"
+counter = "log"
+segment = ["trap_ecall", "trap_ebreak", "trap_illegal", "trap_csr_missing", "trap_csr_readonly", "trap_load", "trap_store", "trap_amo", "trap_lr_misaligned", "trap_vill"]
+extra = "N"
+why = "An instruction that traps is started and logged, but does not retire. minstret of QEMU takes these out again."
+src = "qemu accel/tcg/cpu-exec.c, log_cpu_exec; target/riscv/tcg/pmu.c, riscv_pmu_decr_instret (exceptions known at translation), accel/tcg/translate-all.c, cpu_restore_state_from_tb (those raised while it runs); manual machine.adoc norm:ecall_ebreak_no_minstret_inc, smcntrpmf.adoc norm:instret_exception"
+
+[[exception]]
+tool = "qemu"
+counter = "log"
+segment = ["vector_restart", "page_fault"]
+extra = "FAULTS + 1"
+why = "As above: the accesses that fault, and the ecall at the end."
+src = "as above"
+
+[[exception]]
+tool = "qemu"
+counter = "log"
+segment = ["shadow_stack", "landing_pad"]
+extra = "CFI * N + 1"
+why = "As above: each sspopchk or lpad, and the ecall at the end."
+src = "as above"
+
+[[exception]]
+tool = "qemu"
+counter = "log"
+segment = ["syscall"]
+extra = "N + 1"
+why = "As above: the ecalls, and the load at the end that faults."
+src = "as above"
+
+[[exception]]
+tool = "qemu"
+counter = "log"
+segment = ["smode", "umode", "guest", "page_fault_fetch", "page_fault_straddle"]
+extra = "1"
+why = "As above: the ecall at the end. An instruction that cannot be fetched is not logged."
+src = "as above"
+
+[[exception]]
+tool = "spike"
+counter = "log"
+segment = ["vector_restart"]
+extra = "FAULTS"
+why = "A vector load or store that faults after its first element gets a line in the commit log, and another one when it is finished after the trap. minstret of Spike is right."
+src = "spike riscv/execute.cc, execute_insn_logged, catch(mem_trap_t&)"

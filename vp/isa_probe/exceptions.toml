@@ -1,0 +1,454 @@
+# Where the measured behaviour differs from spec/isa.toml, or cannot be measured. `make isa-probe` FAILs for a difference
+# that is not here, and for an entry that is no longer true. (spec/isa.toml has the exceptions of what tools announce.)
+#   lacks       the extension is in the level, the probe fails on this tool
+#   extra       the extension is not in the level, the probe works on this tool
+#   always-on   the tool has the behaviour whatever the setting, so removing the extension cannot make the probe fail
+#               (checked by `make neg-isa-probe`)
+#   untestable  no program on one hart can see whether the extension is there; no probe
+# tool: qemu, spike, or any (untestable only). probe: names as printed by the probe program.
+# There is no entry for what RVA23S64 requires: the faults that QEMU 11.2.0 and
+# Spike have there are repaired in env/qemu (D10) and env/spike (D11).
+
+# ---- scalar.c ----
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Zkt"]
+why = "Latency is not modelled: with -icount every instruction takes one cycle, whatever the data. The probe is for the RTL."
+src = "qemu target/riscv/tcg/csr.c, riscv_pmu_ctr_get_fixed_counters_val; target/riscv/cpu.c, zkt is only a name"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Zkt"]
+why = "Latency is not modelled: mcycle counts instructions, whatever the data. The name is accepted and ignored. The probe is for the RTL."
+src = "spike disasm/isa_parser.cc, zkt has no flag; riscv/execute.cc, processor_t::step"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Zama16b:amocas", "Zama16b:zabha"]
+why = "Misaligned AMOCAS and halfword AMOs trap also within 16 aligned bytes. Only the word and doubleword AMOs of Zaamo know Zama16b."
+src = "qemu target/riscv/tcg: translate.c, gen_amo; insn_trans/trans_rvzacas.c.inc and trans_rvzabha.c.inc, MO_ALIGN; manual machine.adoc norm:pma_mag_insts"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Zama16b:across"]
+why = "With Zama16b a misaligned AMO that leaves the 16 bytes is executed, even across a page; the manual requires an exception."
+src = "qemu target/riscv/tcg/translate.c, gen_amo: MO_ATOM_WITHIN16 in place of MO_ALIGN; manual machine.adoc norm:pma_mag_op_amo"
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["C"]
+why = "C is nothing but Zca and Zcd, and QEMU sets misa.C when it has both."
+src = "qemu target/riscv/tcg/tcg-cpu.c, set_misa_c"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["A", "B"]
+why = "Nothing but their parts: Spike turns the letter on when Zaamo and Zalrsc, or Zba, Zbb and Zbs, are there."
+src = "spike disasm/isa_parser.cc, table of combinations"
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Zihintpause", "Zihintntl", "Zicbop"]
+why = "Hints in the encodings of FENCE, ADD and ORI. Without the extension they are these instructions, which do nothing either."
+src = "manual zihintpause.adoc, zihintntl.adoc, cmo.adoc norm:cbp_*; qemu target/riscv/insn32.decode"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Zihintpause", "Zihintntl", "Zicbop"]
+why = "Hints in the encodings of FENCE, ADD and ORI. Without the extension they are these instructions, which do nothing either."
+src = "manual zihintpause.adoc, zihintntl.adoc, cmo.adoc norm:cbp_*; spike riscv/insns/fence.h, add.h, ori.h"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Zifencei"]
+why = "The name is accepted and ignored, FENCE.I always works."
+src = "spike disasm/isa_parser.cc, zifencei has no flag; riscv/insns/fence_i.h"
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Ziccif", "Ziccrse", "Ziccamoa", "Ziccamoc", "Zic64b"]
+why = "Properties of main memory, not switches: RAM takes fetches, LR/SC and every AMO that the hart has. The block size comes from the cbo*_blocksize options, which are always set from hart.cache_block."
+src = "qemu target/riscv/cpu.c, isa_edata_arr (has_priv_1_11); tcg/tcg-cpu.c, ext_zic64b and ext_ziccrse; spec/isa.py, qemu"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Ziccif", "Ziccrse", "Ziccamoa", "Ziccamoc", "Zic64b"]
+why = "Properties of main memory, not switches: the names are accepted and ignored. The block size comes from --blocksz, which is 64 by default."
+src = "spike disasm/isa_parser.cc, entries without a flag; spike_main/spike.cc, blocksz"
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Za64rs", "Za128rs"]
+why = "No option: an SC succeeds only at exactly the address of the LR, which is stricter than both."
+src = "qemu target/riscv/tcg/insn_trans/trans_rva.c.inc, gen_sc"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Za128rs"]
+why = "Without any Za*rs extension the reservation set is a single address, which is stricter. (With Za128rs and without Za64rs it is 128 bytes, and the probe of Za64rs fails as it should.)"
+src = "spike riscv/mmu.cc, compute_reservation_set_mask"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Zacas:x0"]
+why = "With -icount only: after an AMOCAS with rd = x0, x0 reads as the old memory value for the rest of the translation block. Any program that does this computes wrong results under -icount."
+src = "qemu target/riscv/tcg/translate.c, gen_cmpxchg: get_gpr(rd), which is the constant ctx->zero, as the destination; trans_rvzacas.c.inc, trans_amocas_q"
+
+# ---- vector.c ----
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Zvkt"]
+why = "Latency is not modelled, as for Zkt. The probe is for the RTL."
+src = "qemu target/riscv/cpu.c, zvkt is only a name"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Zvkt"]
+why = "Latency is not modelled, as for Zkt. The probe is for the RTL."
+src = "spike disasm/isa_parser.cc, zvkt has no flag"
+
+# ---- supervisor.c ----
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Ssqosid"]
+why = "QEMU has no srmcfg CSR."
+src = "qemu target/riscv/tcg/csr.c, csr_ops: no entry 0x181; no srmcfg anywhere in target/riscv"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Zicfiss:ordinary_page", "Zicfiss:bare"]
+why = "Shadow stack instructions may write to ordinary read-write pages and to memory without translation; both have to be a store access fault."
+src = "qemu target/riscv/tcg/cpu_helper.c, get_physical_address: is_sstack_idx is only checked for W-only and R-only PTEs, and the VM_1_10_MBARE case returns success before that"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Zicfiss:load_with_sse_off"]
+why = "QEMU takes senvcfg.SSE instead of menvcfg.SSE to decide whether the shadow stack page type exists, so a U-mode load from such a page is a page fault when U-mode itself has no shadow stack."
+src = "qemu target/riscv/tcg/cpu_helper.c, get_physical_address (case PTE_W) with cpu_get_bcfien"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Zicfiss:sse_rdonly0"]
+why = "senvcfg.SSE stays 1 when menvcfg.SSE goes to 0, and cannot be cleared until menvcfg.SSE is 1 again. It has to be read-only zero then."
+src = "qemu target/riscv/tcg/csr.c, write_senvcfg (SSE is left out of the write mask), read_senvcfg (no mask), write_menvcfg (updates henvcfg only)"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Zicfiss:ssp_low_bits"]
+why = "ssp keeps bits 1:0, which are read-only zero in the manual."
+src = "qemu target/riscv/tcg/csr.c, write_ssp"
+
+[[exception]]
+tool = "spike"
+what = "extra"
+probe = ["Sv48"]
+why = "Spike has Sv39, Sv48 and Sv57 with every ISA string. Only an own device tree (--dtb) with another mmu-type limits it, which our settings do not use."
+src = "spike riscv/dts.cc, make_dts: mmu-type is always riscv,sv57 for RV64; riscv/sim.cc reads it"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Sv39", "Sv48"]
+why = "Spike has Sv39, Sv48 and Sv57 with every ISA string. Only an own device tree (--dtb) with another mmu-type limits it, which our settings do not use."
+src = "spike riscv/dts.cc, make_dts: mmu-type is always riscv,sv57 for RV64; riscv/sim.cc reads it"
+
+[[exception]]
+tool = "qemu"
+what = "extra"
+probe = ["Ssstrict"]
+why = "The sample of reserved encodings traps in every setting; the extension only promises it."
+src = "qemu target/riscv/cpu.c: ssstrict is an internal name that follows the privileged version"
+
+[[exception]]
+tool = "spike"
+what = "extra"
+probe = ["Ssstrict"]
+why = "The sample of reserved encodings traps in every setting; the extension only promises it."
+src = "spike disasm/isa_parser.cc: ssstrict is accepted and enables nothing"
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Ssccptr", "Sscounterenw", "Sstvala", "Sstvecd", "Ssstrict"]
+why = "Names for behaviour that QEMU always has."
+src = "qemu target/riscv/cpu.c, isa_edata_arr: internal names that follow the privileged version; tcg/csr.c write_scounteren, write_stvec; tcg/cpu_helper.c riscv_cpu_do_interrupt (tval)"
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Ssu64xl", "Svbare"]
+why = "Every RV64 hart with S-mode in QEMU has UXL = 64 and satp mode Bare."
+src = "qemu target/riscv/tcg/csr.c, riscv_write_uxl; tcg/cpu_helper.c, get_physical_address (VM_1_10_MBARE)"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Ssccptr", "Sscounterenw", "Sstvala", "Sstvecd", "Ssu64xl", "Ssstrict", "Svbare"]
+why = "Names for behaviour that Spike always has."
+src = "spike disasm/isa_parser.cc: these names are accepted and enable nothing; riscv/csr_init.cc (scounteren), riscv/csrs.cc tvec_csr_t"
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Svade"]
+why = "Without Svade the hart still has Svadu, and with menvcfg.ADUE = 0 that is the same behaviour."
+src = "qemu target/riscv/tcg/cpu_helper.c, get_physical_address: adue = svadu ? menvcfg.ADUE : !svade"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Svade"]
+why = "Without Svade the hart still has Svadu, and with menvcfg.ADUE = 0 that is the same behaviour."
+src = "spike riscv/mmu.cc, mmu_t::walk: hade comes from menvcfg.ADUE only"
+
+[[exception]]
+tool = "qemu"
+what = "extra"
+probe = ["Svvptc"]
+why = "Invalid PTEs are never kept, so a new valid one is always seen."
+src = "qemu target/riscv/tcg/cpu_helper.c, riscv_cpu_tlb_fill: tlb_set_page only after a successful walk"
+
+[[exception]]
+tool = "spike"
+what = "extra"
+probe = ["Svvptc"]
+why = "Invalid PTEs are never kept, so a new valid one is always seen."
+src = "spike riscv/mmu.cc, mmu_t::walk throws before refill_tlb; disasm/isa_parser.cc: svvptc enables nothing"
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Svvptc"]
+why = "Invalid PTEs are never kept, so a new valid one is always seen."
+src = "qemu target/riscv/tcg/cpu_helper.c, riscv_cpu_tlb_fill: tlb_set_page only after a successful walk"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Svvptc"]
+why = "Invalid PTEs are never kept, so a new valid one is always seen."
+src = "spike riscv/mmu.cc, mmu_t::walk throws before refill_tlb; disasm/isa_parser.cc: svvptc enables nothing"
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Supm"]
+why = "Supm is what U-mode sees of Ssnpm, which stays when only Supm is removed."
+src = "qemu target/riscv/cpu.c, SUPM_IMPLIED: supm only turns on ssnpm and smnpm; tcg/cpu_helper.c riscv_pm_get_pmm looks at ext_ssnpm"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Supm"]
+why = "Supm is what U-mode sees of Ssnpm, which stays when only Supm is removed."
+src = "spike disasm/isa_parser.cc: supm enables nothing; riscv/csr_init.cc senvcfg.PMM needs EXT_SSNPM"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Zicfilp:guest"]
+why = "A trap from VS-mode to HS-mode saves ELP in the SPELP of the guest, and sret to VS-mode takes it from there: the guest loses its own. Do not test landing pads of a KVM guest with it."
+src = "qemu target/riscv/tcg: cpu_helper.c, riscv_cpu_do_interrupt; op_helper.c, helper_sret; manual cfi.adoc norm:Zicfilp_pelp_trap"
+
+# ---- hyper.c ----
+
+[[exception]]
+tool = "any"
+what = "untestable"
+probe = ["Sdext"]
+why = "Its CSRs are only accessible in Debug Mode, which takes an external debugger to enter; a program in M-mode gets an illegal-instruction exception with and without Sdext."
+src = "Sdext.adoc; QEMU target/riscv/tcg/csr.c sdext; Spike riscv/csrs.cc debug_mode_csr_t::verify_permissions"
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Sha", "Shcounterenw", "Shvstvala", "Shtvala", "Shvstvecd", "Shvsatpa", "Shgatpa"]
+why = "Names for behaviour that comes with H (Sha also needs Ssstateen); there is no switch."
+src = "qemu target/riscv/cpu.c ISA_INTERNAL_EXT_DATA_ENTRY; target/riscv/tcg/tcg-cpu.c ext_sha"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Sha", "Shcounterenw", "Shvstvala", "Shtvala", "Shvstvecd", "Shvsatpa", "Shgatpa"]
+why = "Names for behaviour that comes with H; the ISA string accepts them and does nothing."
+src = "spike disasm/isa_parser.cc, entries sha to shgatpa with an empty extension list"
+
+[[exception]]
+tool = "qemu"
+what = "always-on"
+probe = ["Smcsrind"]
+why = "Smaia gives the same miselect and mstateen0 bit 60, and Sscsrind the same sireg2-6."
+src = "qemu target/riscv/tcg/csr.c csrind_or_aia_any, csrind_extensions_present, write_mstateen0"
+
+[[exception]]
+tool = "spike"
+what = "always-on"
+probe = ["Sscsrind", "Smcsrind", "Smcsrind:vu"]
+why = "ssaia switches Sscsrind on, smaia both."
+src = "spike disasm/isa_parser.cc, entries smaia and ssaia"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Smstateen:zero_bits"]
+why = "mstateen0.P1P13 is writable on RV64, where hedelegh does not exist."
+src = "qemu target/riscv/tcg/csr.c write_mstateen0"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Smcsrind:vu"]
+why = "With mstateen0 bit 60 = 0, VU-mode gets a virtual-instruction exception for sireg2 instead of an illegal-instruction exception: the privilege check comes before the state-enable check."
+src = "qemu target/riscv/tcg/csr.c riscv_csrrw_check, rmw_xiregi"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Ssaia:hvictl", "Ssaia:hvictl_ssi"]
+why = "An interrupt injected with hvictl.VTI is seen in vstopi but never taken, and hvictl.DPR is read-only 0."
+src = "qemu target/riscv/tcg/cpu_helper.c riscv_cpu_local_irq_pending has no hvictl; target/riscv/cpu_bits.h HVICTL_VALID_MASK"
+
+[[exception]]
+tool = "spike"
+what = "lacks"
+probe = ["Ssaia:hvictl_ssi"]
+why = "Interrupts 1, 5 and 9 from vstopi are masked out before the trap, so hvictl.VTI cannot inject a software or timer interrupt."
+src = "spike riscv/processor.cc processor_t::take_interrupt, vs_pending_interrupt &= ~MIP_S_MASK"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Ssccfg:guest"]
+why = "The two exceptions for a guest are swapped: sireg2 and sireg3 give an illegal-instruction exception with CDE = 1 (only vsireg counts as virtual), sireg gives a virtual-instruction exception with CDE = 0."
+src = "qemu target/riscv/tcg/csr.c rmw_xireg_csrind, rmw_xireg_cd"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Smcdeleg:masked"]
+why = "A write to scountinhibit clears the bits of mcountinhibit that are not delegated."
+src = "qemu target/riscv/tcg/csr.c write_scountinhibit"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Smctr:entry_access"]
+why = "mstateen0.CTR is not checked for the entry registers behind sireg*."
+src = "qemu target/riscv/tcg/csr.c rmw_xireg_ctr"
+
+[[exception]]
+tool = "spike"
+what = "lacks"
+probe = ["Ssccfg:lcofi"]
+why = "hvien is read-only zero and hvip has no bit 13."
+src = "spike riscv/csr_init.cc CSR_HVIEN; riscv/csrs.cc hvip_csr_t::unlogged_write"
+
+[[exception]]
+tool = "spike"
+what = "lacks"
+probe = ["Ssctr", "Smctr", "Smctr:entry_access"]
+why = "Not implemented."
+src = "spike disasm/isa_parser.cc has no ssctr and no smctr"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Sdtrig:write0"]
+why = "A write of 0 to tdata1 is ignored, the trigger stays armed."
+src = "qemu target/riscv/tcg/debug.c tdata_csr_write"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Sdtrig:action1"]
+why = "tdata1 keeps action = 1 with dmode = 0, so M-mode can arm a trigger that enters Debug Mode."
+src = "qemu target/riscv/tcg/debug.c type6_mcontrol6_validate"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Sdtrig:icount"]
+why = "The mret that enters U-mode is counted, so it fires one instruction early, and tval is an old address instead of 0."
+src = "qemu target/riscv/tcg/debug.c helper_itrigger_match; target/riscv/tcg/cpu_helper.c riscv_cpu_do_interrupt"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Sdtrig:icount_down"]
+why = "The count is written back before it is decremented, so it never goes down."
+src = "qemu target/riscv/tcg/debug.c helper_itrigger_match"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Sdtrig:itrigger", "Sdtrig:etrigger"]
+why = "Trigger types 4 and 5 are not implemented."
+src = "qemu target/riscv/tcg/debug.c tdata_csr_write"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Sdtrig:sselect", "Sdtrig:mhselect"]
+why = "No filter on ASID or VMID: sselect is read-only 0, mhselect holds only 0 and 4."
+src = "qemu target/riscv/tcg/debug.c textra_validate"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Smaia:iprio0"]
+why = "When software writes 0 to the priority numbers, the interrupt with the highest number comes first. The order after reset is right."
+src = "qemu target/riscv/cpu.c, riscv_cpu_pending_to_irq: prio <= best_prio; AIA MSLevel.adoc, sections on the iprio arrays and on default priorities"
+
+# ---- Sm: only M-mode can reach these, so they are not part of what RVA23S64 promises ----
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Sm:tsr_tw"]
+why = "mstatus.TSR also stops SRET in VS-mode, and WFI in VU-mode with TW = 1 gives a virtual-instruction exception."
+src = "qemu target/riscv/tcg/op_helper.c, helper_sret, HELPER(wfi); manual hypervisor.adoc norm:mstatus_modes, norm:H_virtinst_vu_wfi_tw0"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Sm:vs_pending"]
+why = "M-mode can write VSEIP and VSTIP in mip, and cannot set hvip.VSTIP while Sstc is on."
+src = "qemu target/riscv/tcg/csr.c, rmw_mip64; manual hypervisor.adoc norm:mip_mie_alias, norm:hvip_acc"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Sm:event_switch"]
+why = "A counter is computed from the current event when it is read, so its value changes when mhpmevent is written. Stop the counter with mcountinhibit first. (Without -icount an overflow interrupt can also come from modes that are filtered out; that depends on the time of the host and has no probe.)"
+src = "qemu target/riscv/tcg/csr.c, write_mhpmevent; pmu.c pmu_timer_trigger_irq; manual machine.adoc norm:mhpmevent_enc"
+
+[[exception]]
+tool = "qemu"
+what = "lacks"
+probe = ["Sm:pmp_inside"]
+why = "PMP is checked for the first and the last byte of an access only, so an entry in the middle of a misaligned one is not seen."
+src = "qemu target/riscv/tcg/pmp.c, pmp_hart_has_privs; manual machine.adoc norm:pmp_full_match_required"

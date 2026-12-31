@@ -1,0 +1,60 @@
+target/riscv: do not count the instruction that reads minstret
+
+Written for this project on 2026-12-27, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+A read of minstret gives the number of instructions that retired before it.
+QEMU takes minstret from icount, which already has the reading instruction in
+it.  In the difference of two reads this cancels out, but after a write of x
+the next instruction read x + 1.  Take the reading instruction out again,
+unless the counter is stopped or does not count in this mode.
+
+The write itself is right: its baseline has the writing instruction in it,
+which the manual wants (an explicit write takes the place of the implicit
+one).  Moving the baseline at the write instead would make a counter that is
+stopped before it is read one too low.
+
+Only for minstret.  The other counters can be programmed to count
+instructions too and still have this error.  Not repaired in upstream master
+on 2026-12-27.
+
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index b6d861b05..05c7077c6 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -1440,6 +1440,11 @@ RISCVException riscv_pmu_read_ctr(CPURISCVState *env, target_ulong *val,
+         uint64_t cntr = riscv_pmu_ctr_get_fixed_counters_val(env, ctr_idx) -
+                         counter->mhpmcounter_prev +
+                         counter->mhpmcounter_val;
++        /* icount has the reading instruction in it, which has not retired. */
++        if (ctr_idx == 2 && icount_enabled() &&
++            !riscv_pmu_counter_filtered(env, env->minstretcfg)) {
++            cntr--;
++        }
+         *val = extract64(cntr, start, length);
+     } else {
+         *val = ctr_val;
+diff --git a/target/riscv/tcg/pmu.c b/target/riscv/tcg/pmu.c
+index ebc61cdf7..33e643764 100644
+--- a/target/riscv/tcg/pmu.c
++++ b/target/riscv/tcg/pmu.c
+@@ -49,7 +49,7 @@ static bool riscv_pmu_counter_enabled(RISCVCPU *cpu, uint32_t ctr_idx)
+     }
+ }
+ 
+-static bool riscv_pmu_counter_filtered(CPURISCVState *env, uint64_t cfg)
++bool riscv_pmu_counter_filtered(CPURISCVState *env, uint64_t cfg)
+ {
+     bool virt_on = env->virt_enabled;
+ 
+diff --git a/target/riscv/tcg/pmu.h b/target/riscv/tcg/pmu.h
+index 2429c01b7..ae0fe46a2 100644
+--- a/target/riscv/tcg/pmu.h
++++ b/target/riscv/tcg/pmu.h
+@@ -37,6 +37,7 @@ int riscv_pmu_setup_timer(CPURISCVState *env, uint64_t value,
+ void riscv_pmu_update_fixed_ctrs(CPURISCVState *env, privilege_mode_t newpriv,
+                                  bool new_virt);
+ void riscv_pmu_decr_instret(CPURISCVState *env);
++bool riscv_pmu_counter_filtered(CPURISCVState *env, uint64_t cfg);
+ RISCVException riscv_pmu_read_ctr(CPURISCVState *env, target_ulong *val,
+                                   bool upper_half, uint32_t ctr_idx);
+ 

@@ -1,0 +1,64 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-isa",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-30T11:12:30+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "27cd229e63503b84f9aad8cb64e1e298df61871d",
+ "repo_dirty": true,
+ "items": [
+  {
+   "id": "rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-isa/rva23.log",
+   "evidence_sha256": "51e371f1aad1f72663958368b063887903969a2bed73f3d159763c4f2f7be445"
+  },
+  {
+   "id": "server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-isa/server.log",
+   "evidence_sha256": "455f0cd16e3f7ba07e5e135d55816ccd4f8c606bf2c3c02dae3b20071bcf4f17"
+  },
+  {
+   "id": "candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-isa/candidate.log",
+   "evidence_sha256": "68f4eec478d16fe101d0c5cb359d963f019c89b4bd50005807745441ad721097"
+  },
+  {
+   "id": "rva23-required",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-isa/rva23-required.log",
+   "evidence_sha256": "adb78492e12f6f6e06e58f91f339770f6d686385a743c9e7dae71cf5c4d0c553"
+  },
+  {
+   "id": "exceptions",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-isa/exceptions.log",
+   "evidence_sha256": "0fd5efc61eff07b34d02b59ffcd9ebe46a0505aab155c5139f6b84c52baadbc6"
+  }
+ ]
+}

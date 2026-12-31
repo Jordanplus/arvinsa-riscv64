@@ -1,0 +1,204 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "instret",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-30T10:54:00+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "27cd229e63503b84f9aad8cb64e1e298df61871d",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "segments",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/segments.log",
+   "evidence_sha256": "f865e9282875c667261b6d35d9b8d37f679670b946d5c4d65ae36d1e7b67748e"
+  },
+  {
+   "id": "qemu-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/qemu-rva23.log",
+   "evidence_sha256": "52ece288c0248c436acceb0668e1f95b86c9157532cb43bed4062d1cb678d046"
+  },
+  {
+   "id": "spike-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/spike-rva23.log",
+   "evidence_sha256": "0ef3ea2926b8f2dd748a5471352b0e372c043dd7b04a05c087c9359b305dc12a"
+  },
+  {
+   "id": "same-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/same-rva23.log",
+   "evidence_sha256": "41001b8c446906b271d68156d056ae3e028e418f5c51653d1fcf607443d37337"
+  },
+  {
+   "id": "total-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/total-rva23.log",
+   "evidence_sha256": "ddc63797bfccc82a96d865f12e5830b9c7c1721aedba16386340dbf8782575a1"
+  },
+  {
+   "id": "trace-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/trace-rva23.log",
+   "evidence_sha256": "67357c7a88ddbd93e2836773ac101d8dd0e2ae048a4dfe63e64e12c169ac06ea"
+  },
+  {
+   "id": "qemu-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/qemu-server.log",
+   "evidence_sha256": "52ece288c0248c436acceb0668e1f95b86c9157532cb43bed4062d1cb678d046"
+  },
+  {
+   "id": "spike-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/spike-server.log",
+   "evidence_sha256": "0ef3ea2926b8f2dd748a5471352b0e372c043dd7b04a05c087c9359b305dc12a"
+  },
+  {
+   "id": "same-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/same-server.log",
+   "evidence_sha256": "41001b8c446906b271d68156d056ae3e028e418f5c51653d1fcf607443d37337"
+  },
+  {
+   "id": "total-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/total-server.log",
+   "evidence_sha256": "ddc63797bfccc82a96d865f12e5830b9c7c1721aedba16386340dbf8782575a1"
+  },
+  {
+   "id": "trace-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/trace-server.log",
+   "evidence_sha256": "67357c7a88ddbd93e2836773ac101d8dd0e2ae048a4dfe63e64e12c169ac06ea"
+  },
+  {
+   "id": "qemu-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/qemu-candidate.log",
+   "evidence_sha256": "bbbe9fe1b8a8533c344e3294fcbcbf7f71b81cc17ebf264e5b08e2d4cdefd6b4"
+  },
+  {
+   "id": "spike-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/spike-candidate.log",
+   "evidence_sha256": "0a4223ecc0872293858537d061152edbf0a08354315270179935ef5b6d2403f3"
+  },
+  {
+   "id": "same-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/same-candidate.log",
+   "evidence_sha256": "41001b8c446906b271d68156d056ae3e028e418f5c51653d1fcf607443d37337"
+  },
+  {
+   "id": "total-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/total-candidate.log",
+   "evidence_sha256": "b5ddcb06069db354041d05809f50700d8c7c491f9baa9c62e26a86b7314b19b9"
+  },
+  {
+   "id": "trace-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/trace-candidate.log",
+   "evidence_sha256": "da3603c2bc378120eab41fa92055bc533bd36fd6ada048b9b17898c500400ae9"
+  },
+  {
+   "id": "exceptions",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/exceptions.log",
+   "evidence_sha256": "b3c0d3ca85c4200747bb83e52556be3c9a3ad4277b951136a470134f473106b0"
+  },
+  {
+   "id": "harts",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/harts.log",
+   "evidence_sha256": "b430cd0626e2401033ca0c5f5e579c4364257cb116f10dd37a40c1df93f61caa"
+  },
+  {
+   "id": "plugin",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/instret/plugin.log",
+   "evidence_sha256": "553a932ff612a8355ae4852859a1361839596b548b990661fe6f7808669f3e42"
+  }
+ ]
+}

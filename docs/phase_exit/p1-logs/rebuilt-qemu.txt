@@ -1,0 +1,17 @@
+== cancel-async-tasks bad: []
+  harness user         again vs mean -7.800%  spread five 2.725% six 8.801%
+  task programs user   again vs mean +0.016%  spread five 0.051% six 0.051%
+  kernel, container    again 8.534% mean 8.324%  spread five 0.081 six 0.252 points
+  kernel, whole        again 17.617% mean 16.708%  spread five 0.712 six 1.077 points
+== bn-fit-modify bad: []
+  harness user         again vs mean -0.037%  spread five 1.397% six 1.397%
+  task programs user   again vs mean +0.011%  spread five 0.014% six 0.019%
+  kernel, container    again 5.333% mean 5.306%  spread five 0.059 six 0.059 points
+  kernel, whole        again 9.068% mean 9.246%  spread five 0.467 six 0.467 points
+== git-multibranch bad: []
+  harness user         again vs mean -3.286%  spread five 6.924% six 6.962%
+  task programs user   again vs mean +0.026%  spread five 0.023% six 0.039%
+  kernel, container    again 18.527% mean 18.378%  spread five 0.680 six 0.680 points
+  kernel, whole        again 27.060% mean 26.910%  spread five 1.012 six 1.012 points
+container mean of 4 tasks with the three new runs 9.967
+whole system mean of 4 tasks with the three new runs 15.382

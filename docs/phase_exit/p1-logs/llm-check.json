@@ -1,0 +1,74 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "llm-check",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-27T03:54:01+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "ede6f2ae09b5d882ad0d5b625cbc66375364c081",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "tape",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/tape.log",
+   "evidence_sha256": "5f896a337eb470045df457b186679faa892e182b76f934aa5e8439303820d553"
+  },
+  {
+   "id": "same",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/same.log",
+   "evidence_sha256": "1f0ba17a44accc23c914c74cbdd25f509eccb6efa12b1a2c154bbba17e1a3a31"
+  },
+  {
+   "id": "secrets",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/secrets.log",
+   "evidence_sha256": "e936c4d33fea593f7e5ea65bff3f1333eaa2b8fa08255cf59abd0b2bd94ec9d2"
+  },
+  {
+   "id": "cap",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/cap.log",
+   "evidence_sha256": "9437d5f56424898d5642297b3351e547f7d5340c46726edfdf3ee95799e8d79f"
+  },
+  {
+   "id": "broken",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/broken.log",
+   "evidence_sha256": "0242632395adeebd621e7e20578b8bec86dde314ba87e27f9464126d07da5d14"
+  },
+  {
+   "id": "differs",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/differs.log",
+   "evidence_sha256": "439da3b92c781e3206e59995adaeb89190aaf00a1bcdb7359c068beaa926e40a"
+  }
+ ]
+}

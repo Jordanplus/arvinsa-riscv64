@@ -1,0 +1,74 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "boot-check",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-27T03:55:12+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "ede6f2ae09b5d882ad0d5b625cbc66375364c081",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "ubuntu-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/boot-check/ubuntu-rva23.log",
+   "evidence_sha256": "b77b775313137b16b85ffbcad7ecc0dc6cd72b2c8e48c1b5441649a61c176867"
+  },
+  {
+   "id": "ubuntu-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/boot-check/ubuntu-server.log",
+   "evidence_sha256": "a1074e68e4b247bc8d2ad4df9c81d6d002484f8752aedb8ee17edc9ad1ff9d07"
+  },
+  {
+   "id": "ubuntu-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/boot-check/ubuntu-candidate.log",
+   "evidence_sha256": "64b034a5c0c0dc4544935020776e18d8f14b90ec6da4cd8d82600d865800406d"
+  },
+  {
+   "id": "isa-rva23",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/boot-check/isa-rva23.log",
+   "evidence_sha256": "e777b4057ed6c46a6433d28e1c9dc4519905e390f020c0ccb3f788d08afa6270"
+  },
+  {
+   "id": "isa-server",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/boot-check/isa-server.log",
+   "evidence_sha256": "640b2cbf24c62caf3405b7a003c90eba81c2150c18b797545b9e6bc4b2f3cc4c"
+  },
+  {
+   "id": "isa-candidate",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/boot-check/isa-candidate.log",
+   "evidence_sha256": "7ce9eeccc095cbc256b83bf1067eb981df74d95741823b417f4798233da3f841"
+  }
+ ]
+}

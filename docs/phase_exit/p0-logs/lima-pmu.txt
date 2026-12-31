@@ -1,0 +1,8 @@
+Linux lima-arvinsa-riscv64 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:43:35 UTC 2026 aarch64 GNU/Linux
+total 0
+lrwxrwxrwx 1 root root 0 Dec 25 17:50 breakpoint -> ../../../devices/breakpoint
+lrwxrwxrwx 1 root root 0 Dec 25 17:50 kprobe -> ../../../devices/kprobe
+lrwxrwxrwx 1 root root 0 Dec 25 17:50 software -> ../../../devices/software
+lrwxrwxrwx 1 root root 0 Dec 25 17:50 tracepoint -> ../../../devices/tracepoint
+lrwxrwxrwx 1 root root 0 Dec 25 17:50 uprobe -> ../../../devices/uprobe
+rc 0

@@ -1,0 +1,14 @@
+[
+ {"why": "all that are ready are taken at once", "find": "&& !blocked[e][p];", "replace": ";"},
+ {"why": "an entry that is used again stays older", "find": "older_q[e*(e-1)/2+j] <= 1'b0;", "replace": "older_q[e*(e-1)/2+j] <= older_q[e*(e-1)/2+j];"},
+ {"why": "the order of the lanes is reversed", "find": "(alloc[j] && (j % Width < e % Width))", "replace": "(alloc[j] && (j % Width > e % Width))"},
+ {"why": "what is in the queue is not older", "find": "older_q[e*(e-1)/2+j] <= valid_q[j] ||", "replace": "older_q[e*(e-1)/2+j] <="},
+ {"why": "a wakeup is lost for what enters in that cycle", "find": "rdy_q[e]   <= in_rdy[e%Width];", "replace": "rdy_q[e]   <= in_rdy_q[e%Width];"},
+ {"why": "a wakeup is forgotten", "find": "rdy_q[e] <= rdy[e];", "replace": "rdy_q[e] <= rdy_q[e];"},
+ {"why": "the top tag bit is not compared", "find": "(wake_i[w*TagWidth+:TagWidth] == tag_i)", "replace": "(wake_i[w*TagWidth+:TagWidth-1] == tag_i[TagWidth-2:0])"},
+ {"why": "no wakeups from outside", "find": "wake_valid_q <= {ext_valid_i, out_valid_d};", "replace": "wake_valid_q <= {NumExt'(0), out_valid_d};"},
+ {"why": "wakeup takes one cycle more", "find": "&& (&rdy[e]);", "replace": "&& (&rdy_q[e]);"},
+ {"why": "entry 0 issues for ever", "find": "valid_d    = taken & ~issued;", "replace": "valid_d    = taken & ~(issued & ~Entries'(1));"},
+ {"why": "what enters now is not counted for ready", "find": "(in_valid_q[l] ? 3 : 2)", "replace": "2"},
+ {"why": "an instruction enters a full bank", "find": "in_valid_q   <= in_valid_i & in_ready_q;", "replace": "in_valid_q   <= in_valid_i;"}
+]

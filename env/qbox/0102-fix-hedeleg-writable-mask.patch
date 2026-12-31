@@ -1,0 +1,50 @@
+target/riscv: fix hedeleg writable mask
+
+Backport of QEMU commit 1cff8417c31c634a1cd631f02cee2ea6e7cb6c7c
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-11-25), without its tests.
+
+Bit 19 (hardware error) must be writable in hedeleg, i.e. it must be
+delegable.  Add it DELEGABLE_EXCPS.
+
+While we're at it, hedeleg bit 0 is only writable if IALIGN = 16, i.e.
+RVC is enabled.  Remove bit 0 from the delegation/writable mask if RVC
+is enabled.
+
+Fixes: bc083a51caff ("target/riscv: hardwire bits in hideleg and hedeleg")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4592
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261125132015.229955-5-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+Ported on 2026-12-30 from env/qemu/0002-fix-hedeleg-writable-mask.patch to the QEMU 11.0.50 of qbox; only paths and context differ.
+
+diff --git a/target/riscv/csr.c b/target/riscv/csr.c
+index f094ac9..95f7b5f 100644
+--- a/target/riscv/csr.c
++++ b/target/riscv/csr.c
+@@ -1833,6 +1833,7 @@ static const uint64_t all_ints = M_MODE_INTERRUPTS | S_MODE_INTERRUPTS |
+                          (1ULL << (RISCV_EXCP_LOAD_PAGE_FAULT)) | \
+                          (1ULL << (RISCV_EXCP_STORE_PAGE_FAULT)) | \
+                          (1ULL << (RISCV_EXCP_SW_CHECK)) | \
++                         (1ULL << (RISCV_EXCP_HW_ERR)) | \
+                          (1ULL << (RISCV_EXCP_INST_GUEST_PAGE_FAULT)) | \
+                          (1ULL << (RISCV_EXCP_LOAD_GUEST_ACCESS_FAULT)) | \
+                          (1ULL << (RISCV_EXCP_VIRT_INSTRUCTION_FAULT)) | \
+@@ -4696,6 +4697,16 @@ static RISCVException write_hedeleg(CPURISCVState *env, int csrno,
+                                     target_ulong val, uintptr_t ra)
+ {
+     env->hedeleg = val & vs_delegable_excps;
++
++    /*
++     * delegable_excps includes bit 0, which is writable only if
++     * IALIGN = 32 (no RVC present).  Ergo clear bit 0 if we have
++     * RVC.
++     */
++    if (riscv_has_ext(env, RVC)) {
++        env->hedeleg &= ~1ULL;
++    }
++
+     return RISCV_EXCP_NONE;
+ }
+ 

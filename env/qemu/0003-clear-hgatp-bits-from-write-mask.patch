@@ -1,0 +1,62 @@
+target/riscv: clear hgatp bits from write mask
+
+Backport of QEMU commit d23a32f9093dfafd82214dafa6ad8b3c55d8b531
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-11-25), without its tests.
+
+We're allowing writes on bits that the ISA demands to be zeroed.
+
+In theory we could let PPN[1:0] be writable for Bare modes.  In the
+'hgatp' section the spec says:
+
+"An implementation that supports only the defined paged virtual-memory
+schemes and/or Bare may make PPN[1:0] read-only zero."
+
+This is our case since we only support sv32, sv39, sv48 and sv57 and
+Bare, thus let's make our lives easier and zero these bits all the time.
+
+Fixes: 1349f9695208 ("target/riscv: UPDATE xATP write CSR")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4591
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261125132015.229955-6-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+diff --git a/target/riscv/cpu_bits.h b/target/riscv/cpu_bits.h
+index 3579789..dcd3f23 100644
+--- a/target/riscv/cpu_bits.h
++++ b/target/riscv/cpu_bits.h
+@@ -744,6 +744,15 @@ typedef enum {
+ #define SATP64_ASID         0x0FFFF00000000000ULL
+ #define SATP64_PPN          0x00000FFFFFFFFFFFULL
+ 
++/*
++ * Priv spec, hgatp section: "An implementation that supports only the
++ * defined paged virtual-memory schemes and/or Bare may make PPN[1:0]
++ * read-only zero.".  This is our case so we're choosing to clear
++ * PPN[1:0] all the time.
++ */
++#define HGATP32_ZERO        (MAKE_64BIT_MASK(29, 2) | 0b11)
++#define HGATP64_ZERO        (MAKE_64BIT_MASK(58, 2) | 0b11)
++
+ /* RNMI mnstatus CSR mask */
+ #define MNSTATUS_NMIE       0x00000008
+ #define MNSTATUS_MNPV       0x00000080
+diff --git a/target/riscv/tcg/csr.c b/target/riscv/tcg/csr.c
+index 9bea911..34f29a2 100644
+--- a/target/riscv/tcg/csr.c
++++ b/target/riscv/tcg/csr.c
+@@ -5286,6 +5286,14 @@ static RISCVException write_hgatp(CPURISCVState *env, int csrno,
+                                   target_ulong val, uintptr_t ra)
+ {
+     env->hgatp = legalize_xatp(env, env->hgatp, val);
++
++    /* Clear HGATP zero fields.  */
++    if (riscv_cpu_mxl(env) == MXL_RV32) {
++        env->hgatp &= ~HGATP32_ZERO;
++    } else {
++        env->hgatp &= ~HGATP64_ZERO;
++    }
++
+     return RISCV_EXCP_NONE;
+ }
+ 

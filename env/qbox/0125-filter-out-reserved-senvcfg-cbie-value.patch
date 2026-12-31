@@ -1,0 +1,25 @@
+target/riscv: filter out reserved senvcfg.CBIE value
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+As commit 2f322e2364 ("target/riscv: filter out reserved (m|h)envcfg.CBIE
+value") does for the other two.
+
+Ported on 2026-12-30 from env/qemu/0025-filter-out-reserved-senvcfg-cbie-value.patch to the QEMU 11.0.50 of qbox, with changes where the sources differ.
+
+diff --git a/target/riscv/csr.c b/target/riscv/csr.c
+index a5ff42f..5e68dff 100644
+--- a/target/riscv/csr.c
++++ b/target/riscv/csr.c
+@@ -3337,6 +3337,11 @@ static RISCVException write_senvcfg(CPURISCVState *env, int csrno,
+ {
+     uint64_t mask = SENVCFG_FIOM | SENVCFG_CBIE | SENVCFG_CBCFE | SENVCFG_CBZE;
+     RISCVException ret;
++
++    /* CBIE = 0b10 is marked as Reserved.  */
++    if (get_field(val, SENVCFG_CBIE) == 0b10) {
++        mask &= ~SENVCFG_CBIE;
++    }
+     /* Update PMM field only if the value is valid according to Zjpm v1.0 */
+     if (env_archcpu(env)->cfg.ext_ssnpm &&
+         riscv_cpu_mxl(env) == MXL_RV64 &&

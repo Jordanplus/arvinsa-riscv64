@@ -1,0 +1,33 @@
+{
+ "module_id": "issue_queue",
+ "parameters": [
+  {"name": "Width", "default": 4, "comment": "instructions that enter in a cycle, and issue ports"},
+  {"name": "NumExt", "default": 2, "comment": "wakeups from outside, such as loads"},
+  {"name": "Entries", "default": 48, "comment": "instructions that wait; a multiple of Width"},
+  {"name": "TagWidth", "default": 8, "comment": "bits of a physical register number"}
+ ],
+ "function": {"statement": "Instructions wait until both sources are there. Each issue port then takes the oldest of its instructions. What a port issues wakes up others in the next cycle, so dependent instructions issue back to back."},
+ "microarchitecture": "Entries are in banks, one per lane. The loop that must fit in one cycle: tags of the last cycle -> compare with all sources -> request -> age matrix per port -> grant -> destination tag. The payload is not in here. No replay, no flush.",
+ "interface": "out_* come 3 cycles after in_valid_i at the earliest, and one cycle after out_valid_o or two after ext_valid_i of the last source. Reset empties the queue.",
+ "ports": [
+  {"name": "clk_i", "direction": "input", "width": 1, "comment": "clock", "kind": "clock"},
+  {"name": "rst_n_i", "direction": "input", "width": 1, "comment": "reset, asynchronous, active low", "kind": "reset"},
+  {"name": "in_valid_i", "direction": "input", "width": "Width", "comment": "instruction enters if in_ready_o of its lane was 1; a lower lane is older"},
+  {"name": "in_src_i", "direction": "input", "width": "2*Width*TagWidth", "comment": "its two source registers"},
+  {"name": "in_src_ready_i", "direction": "input", "width": "2*Width", "comment": "source is there already"},
+  {"name": "in_dst_i", "direction": "input", "width": "Width*TagWidth", "comment": "its destination register"},
+  {"name": "in_port_i", "direction": "input", "width": "Width*Width", "comment": "one-hot: the issue port that it goes to"},
+  {"name": "in_ready_o", "direction": "output", "width": "Width", "comment": "lane may send an instruction in this cycle"},
+  {"name": "ext_valid_i", "direction": "input", "width": "NumExt", "comment": "wakeup from outside"},
+  {"name": "ext_tag_i", "direction": "input", "width": "NumExt*TagWidth", "comment": "register that is there now"},
+  {"name": "out_valid_o", "direction": "output", "width": "Width", "comment": "port issues an instruction"},
+  {"name": "out_dst_o", "direction": "output", "width": "Width*TagWidth", "comment": "its destination register"},
+  {"name": "out_idx_o", "direction": "output", "width": "Width*IDX_WIDTH", "comment": "its entry, with which the payload is read"}
+ ],
+ "acceptance_criteria": [
+  {"id": "A1", "verify_via": "check:lint"},
+  {"id": "A2", "verify_via": "check:synth"},
+  {"id": "A3", "verify_via": "tb:issue_queue/random"},
+  {"id": "A4", "verify_via": "tb:issue_queue/dependent"}
+ ]
+}

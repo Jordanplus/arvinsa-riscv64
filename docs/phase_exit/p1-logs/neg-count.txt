@@ -1,0 +1,124 @@
+  PASS  an instruction that traps counts                               user, counter, mix, inside, machine
+  PASS  an instruction that an interrupt delays does not count         counter, kernel, machine, total
+  PASS  every instruction counts twice                                 user, counter, kernel, wait, mix, machine
+  PASS  every system call counts twice                                 user, wait, total
+  PASS  cgroup and name are not read before the return to user mode    user, place, wait, syscalls, mix, machine
+  PASS  the process is the one before, until it returns to user mode   switch
+  PASS  the switch of processes is not seen                            tree, user, place, kernel, wait, switch, others, syscalls, mix, faults, machine, total
+  PASS  the return to user mode is not seen                            user, kernel, wait, mix, inside, faults, machine, total
+  PASS  a device interrupt is taken for the timer                      kernel, timer
+  PASS  only the first interrupt of a trap counts                      timer
+  PASS  a trap has no end                                              user, place, kernel, wait, timer, syscalls, mix, machine, total
+  PASS  user mode after an interrupt still belongs to it               kernel, timer, machine, total
+  PASS  the way to a timer interrupt counts as work for the process    kernel
+  PASS  a combination is lost in the output                            total
+  PASS  the output has no end                                          tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+  PASS  the plugin does not start                                      tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+  PASS  the plugin does not compile                                    tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+  PASS  the kernel's work for a process goes to the root cgroup        place, kernel, switch, machine
+  PASS  a switch keeps the cgroup of the process before                place, switch, others, machine
+  PASS  the kernel's work goes to process 1                            place, kernel, syscalls, machine
+  PASS  idle counts for the process that ran last                      others
+  PASS  kernel threads count for the process that ran last             others
+  PASS  page faults are taken for timer interrupts                     kernel, timer
+  PASS  a timer interrupt in a system call counts as work              kernel
+  PASS  instructions of other interrupts count as those of the timer   others, timer
+  PASS  only interrupts of the timer are counted                       timer
+  PASS  a process inherits the timer interrupt of the one before       timer
+  PASS  a page fault in a system call is taken for a timer interrupt   timer
+  PASS  kernel threads and idle are in the cgroup of the process before others
+  PASS  other interrupts belong to no process                          place, others
+  PASS  the firmware counts as kernel                                  others, machine
+  PASS  a phase begins only on the hart that marks it                  place, timer, syscalls
+  PASS  every cgroup is below the root                                 tree
+  PASS  a name is written as it is                                     tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+  PASS  an sret that is refused counts                                 total
+  PASS  one instruction more per round                                 user, inside, machine
+  PASS  one system call more                                           user, syscalls, inside, machine
+  PASS  the process stays in its cgroup                                user, place, syscalls
+  PASS  every process stays on one hart                                user, syscalls
+  PASS  one instruction more than the counter sees                     counter
+  PASS  no phase without a timer interrupt                             kernel
+  PASS  no timer interrupt in the kernel                               kernel
+  PASS  system calls are counted under their first argument            syscalls
+  PASS  system calls belong to the root cgroup                         syscalls
+  PASS  a repeated system call counts once                             syscalls, faults, machine, total
+  PASS  share: the timer counts as kernel                              share
+  PASS  share: idle counts as kernel                                   share
+  PASS  share: interrupts of an idle hart count as idle                share
+  PASS  share: the server counts as part of the system                 share
+  PASS  share: the firmware counts as kernel                           share
+  PASS  share: cgroups below the container are left out                share
+  PASS  share: the container is counted during the sync                share
+  PASS  share: the system is not counted during the sync               share
+  PASS  share: the start of the guest counts                           share
+  PASS  share: kernel divided by user                                  share
+  PASS  share: system calls of all phases                              share
+  PASS  share: errors of the plugin are not looked at                  share
+  PASS  share: the sum is not looked at                                share
+  PASS  share: the switch of processes is not looked at                share
+  PASS  share: a second root is not seen                               share
+  PASS  share: a cgroup without a way to the root is not seen          share
+  PASS  share: system calls are not compared                           share
+  PASS  share: a container in which nothing ran                        share
+  PASS  share: refuses every output                                    share
+  PASS  an instruction that traps is taken for an alu one              mix, inside, total
+  PASS  an illegal instruction is taken for the last one that can trap mix
+  PASS  a far call counts as indirect                                  mix
+  PASS  a jalr after any auipc is a far call                           mix
+  PASS  a jalr at the start of a block is never a far call             mix
+  PASS  returns count as indirect                                      mix, classes
+  PASS  lr counts as amo                                               mix, classes
+  PASS  vector stores count as loads                                   mix, classes
+  PASS  c.mul counts as alu                                            classes
+  PASS  vclmul counts as vector                                        classes
+  PASS  sfence.vma counts as a fence                                   mix, classes
+  PASS  bytes before a trap count twice                                mix
+  PASS  fields of a segment are not counted                            mix
+  PASS  whole registers count as vl elements                           mix
+  PASS  a mask counts as vl bytes                                      mix
+  PASS  inside: a trap in a listed function counts                     inside
+  PASS  inside: the first vector instruction counts twice              inside
+  PASS  inside: the last instruction of a function is left out         inside
+  PASS  inside: a function ends at the next label                      inside
+  PASS  inside: the hash of the list is another one                    inside
+  PASS  inside: the groups are mixed up                                inside
+  PASS  inside: an expression that finds nothing is accepted           tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+  PASS  inside: AES_encrypt is not in the list                         tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+  PASS  inside: a library without GHASH is accepted                    tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+  PASS  inside: symbols of another build are accepted                  tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+  PASS  share: functions of all cgroups                                share
+  PASS  all page faults are for the marks                              faults
+  PASS  no page fault is for the marks                                 faults
+  PASS  a fault at the first fetch after sret belongs to the kernel    faults, machine
+  PASS  exceptions that the firmware gets first are lost               faults, machine
+  PASS  the marks are not cleared                                      faults
+  PASS  one page less is read                                          faults
+  PASS  share: exceptions of all cgroups                               share
+  PASS  share: faults for the marks are not told apart                 share
+  PASS  share: indirect branches of 1000 user instructions only        share
+  PASS  share: vector bytes of all cgroups                             share
+  PASS  machine: a change of tp in its kernel is a switch of processes total
+  PASS  machine: a stop is a trap of the process                       machine
+  PASS  machine: a trap from it is one from the kernel                 machine
+  PASS  machine: a fault at its first fetch in user mode belongs to its kernel faults, machine
+  PASS  machine: it counts as the guest                                machine, total
+  PASS  machine: an sret that is refused in its user mode counts       machine, total
+  PASS  machine: the work of KVM goes to process 1                     machine
+  PASS  machine: it belongs to process 1                               machine
+  PASS  machine: stops are not counted                                 machine
+  PASS  machine: its kernel has one instruction more per turn          machine
+  PASS  machine: no other process on the hart                          inside, machine
+  PASS  machine: there is no KVM                                       tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+  PASS  share: a virtual machine counts as kernel                      share
+  PASS  share: classes with those of a virtual machine                 share
+  PASS  share: all processes run the virtual machine                   share
+  PASS  share: virtual machines outside of the container               share
+  PASS  share: the firmware in a timer interrupt is not in M-mode      share
+  PASS  share: exceptions of a virtual machine are the kernel's        share
+  PASS  the guest cannot make its cgroups                              tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+  PASS  the kernel has no type data for a structure                    offsets, tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+  PASS  the harts do not give way when they wait                       wait
+  PASS  the harts do not give way with pause                           wait
+  PASS  no QEMU                                                        tree, user, place, counter, kernel, wait, switch, others, timer, syscalls, mix, inside, faults, machine, total, classes, share
+neg-count: 123/123 PASS

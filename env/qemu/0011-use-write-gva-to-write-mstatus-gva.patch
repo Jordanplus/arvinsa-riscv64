@@ -1,0 +1,63 @@
+target/riscv/tcg: use 'write_gva' to write mstatus.GVA
+
+Backport of QEMU commit a703a1fd9529ba5d86767120dbf373fe17fb803b
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-12-15), without its tests.
+
+We're doing some things we shouldn't w.r.t mstatus.GVA:
+
+1 - we're setting it if we think GVA needs to be 1 but we're not
+  clearing it otherwise.  This causes GVA to retain its value from a
+  previous exception;
+
+2 - there are cases where, with M-mode and V=0, we're still writing a
+  guest virtual address in tval.  HLV insns are one case where that
+  happens.  In the current logic, (env->virt_enabled && tval) is the
+  only condition that GVA is set.  We're not considering the 'write_gva'
+  flag that, in this case, is being set correctly;
+
+3 - there are other cases where (env->virt_enabled && tval) can be true
+  but GVA shouldn't be set.  An example is an illegal insn exception
+  taken into VS-mode into M: we're setting "tval = env->bins;" and
+  env->virt_enabled will be 'true' but the spec says that, for this
+  case, GVA will be zero.  Note that in that same label we're not
+  setting 'write_gva'.
+
+Note that 'write_gva' is correct for both (2) and (3).  It seems to
+be the case that this flag knows more about mstatus.GVA than the current
+existing (env->virt_enabled && tval) check and we should rely on it
+instead.
+
+Always write mstatus.GVA with 'write_gva' if we're trapping into M-mode
+and we have RVH.  This will ensure that we have the best guess available
+about GVA, either clearing it or setting it.
+
+Note: a small comment in 'mtval2' was added to clarify that it is
+independent of mstatus.GVA.
+
+Fixes: 9034e90ad995 ("target/riscv: Convert MSTATUS MTL to GVA")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4594
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261216003935.8783-9-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index 7bb74fe..9b97904 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -2441,10 +2441,12 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+             }
+             env->mstatus = set_field(env->mstatus, MSTATUS_MPV,
+                                      env->virt_enabled);
+-            if (env->virt_enabled && tval) {
+-                env->mstatus = set_field(env->mstatus, MSTATUS_GVA, 1);
+-            }
++            env->mstatus = set_field(env->mstatus, MSTATUS_GVA, write_gva);
+ 
++            /*
++             * Note that mtval2 can be set even if mstatus.GVA is zero
++             * (e.g. double trap exceptions) so this is fine.
++             */
+             mtval2 = get_guest_phys_fault_addr(env, async, cause);
+ 
+             /* Trapping to M mode, virt is disabled */

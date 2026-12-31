@@ -1,0 +1,74 @@
+target/riscv: let cbo.clean, flush, inval work on devices
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+QEMU commit dd920d8bf0e1 (0016 in this directory) made them raise an access
+fault for everything that is not RAM. Its reason was an address where
+neither loads nor stores work; a device takes loads, so they are permitted
+there. Ask the memory map whether it accepts a read.
+
+CMO spec: "A cache-block management instruction is permitted to access the
+specified cache block whenever a load instruction or store instruction is
+permitted to access the corresponding physical addresses". Sail 0.17.1 does
+the same.
+
+diff --git a/target/riscv/tcg/op_helper.c b/target/riscv/tcg/op_helper.c
+index 5b18e60..ffd212d 100644
+--- a/target/riscv/tcg/op_helper.c
++++ b/target/riscv/tcg/op_helper.c
+@@ -23,6 +23,7 @@
+ #include "target/riscv/tcg/csr.h"
+ #ifndef CONFIG_USER_ONLY
+ #include "pmu.h"
++#include "system/memory.h"
+ #endif
+ #include "internals.h"
+ #include "exec/cputlb.h"
+@@ -270,6 +271,7 @@ static void check_zicbom_access(CPURISCVState *env,
+     RISCVCPU *cpu = env_archcpu(env);
+     int mmu_idx = riscv_env_mmu_index(env, false);
+     uint16_t cbomlen = cpu->cfg.cbom_blocksize;
++    target_ulong block = address & ~(target_ulong)(cbomlen - 1);
+     void *phost;
+     int ret;
+ 
+@@ -285,20 +287,33 @@ static void check_zicbom_access(CPURISCVState *env,
+      * addresses, whether a cache-block management instruction is
+      * permitted to access the cache block is UNSPECIFIED."
+      */
+-    ret = probe_access_flags(env, address & ~(target_ulong)(cbomlen - 1),
+-                             cbomlen, MMU_DATA_LOAD, mmu_idx, true, &phost, ra);
+-    if (ret & TLB_MMIO) {
++#ifdef CONFIG_USER_ONLY
++    ret = probe_access_flags(env, block, cbomlen, MMU_DATA_LOAD, mmu_idx, true,
++                             &phost, ra);
++#else
++    CPUTLBEntryFull *full;
++
++    ret = probe_access_full(env, block, cbomlen, MMU_DATA_LOAD, mmu_idx, true,
++                            &phost, &full, ra);
++    /* Not RAM: a device or ROM takes loads, an address with nothing does not. */
++    if ((ret & TLB_MMIO) &&
++        !address_space_access_valid(env_cpu(env)->as,
++                                    full->phys_addr |
++                                    (block & ~TARGET_PAGE_MASK),
++                                    cbomlen, false, full->attrs)) {
+         raise_store_fault(env, address, mmu_idx,
+                           RISCV_EXCP_STORE_AMO_ACCESS_FAULT, ra);
+-    } else if (ret != TLB_INVALID_MASK) {
++    }
++#endif
++    if (ret != TLB_INVALID_MASK) {
+         /* Success: readable */
+         return;
+     }
+ 
+ #ifndef CONFIG_USER_ONLY
+     /* A trigger on any byte of the block comes before the fault. */
+-    cpu_check_watchpoint(env_cpu(env), address & ~(target_ulong)(cbomlen - 1),
+-                         cbomlen, MEMTXATTRS_UNSPECIFIED, BP_MEM_WRITE, ra);
++    cpu_check_watchpoint(env_cpu(env), block, cbomlen, MEMTXATTRS_UNSPECIFIED,
++                         BP_MEM_WRITE, ra);
+ #endif
+     /*
+      * What is not readable is not writable either. Let the load raise the

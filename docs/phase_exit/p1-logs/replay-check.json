@@ -1,0 +1,174 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "replay-check",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-27T04:22:01+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "ede6f2ae09b5d882ad0d5b625cbc66375364c081",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "fix-ocaml-gc.runs",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/fix-ocaml-gc.runs.log",
+   "evidence_sha256": "a99a9c8870cce0cbf68d40c9fab4e3252a0264d5a82b4f7dfe1c7054201fea83"
+  },
+  {
+   "id": "fix-ocaml-gc.user",
+   "status": "PASS",
+   "expected": "<= 1%",
+   "detected": "0.006%",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/fix-ocaml-gc.user.log",
+   "evidence_sha256": "a99a9c8870cce0cbf68d40c9fab4e3252a0264d5a82b4f7dfe1c7054201fea83"
+  },
+  {
+   "id": "fix-ocaml-gc.kernel",
+   "status": "PASS",
+   "expected": "<= 2%",
+   "detected": "0.008% (points)",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/fix-ocaml-gc.kernel.log",
+   "evidence_sha256": "a99a9c8870cce0cbf68d40c9fab4e3252a0264d5a82b4f7dfe1c7054201fea83"
+  },
+  {
+   "id": "fix-ocaml-gc.harness",
+   "status": "ADVISORY",
+   "expected": null,
+   "detected": null,
+   "reason": "1.229%, with all others 0.006%: only reported",
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/fix-ocaml-gc.harness.log",
+   "evidence_sha256": "a99a9c8870cce0cbf68d40c9fab4e3252a0264d5a82b4f7dfe1c7054201fea83"
+  },
+  {
+   "id": "cancel-async-tasks.runs",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/cancel-async-tasks.runs.log",
+   "evidence_sha256": "57ce0a156af1f535e6056f3b8f4672c002b0827c756331359ba66773c69f5838"
+  },
+  {
+   "id": "cancel-async-tasks.user",
+   "status": "PASS",
+   "expected": "<= 1%",
+   "detected": "0.051%",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/cancel-async-tasks.user.log",
+   "evidence_sha256": "57ce0a156af1f535e6056f3b8f4672c002b0827c756331359ba66773c69f5838"
+  },
+  {
+   "id": "cancel-async-tasks.kernel",
+   "status": "PASS",
+   "expected": "<= 2%",
+   "detected": "0.081% (points)",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/cancel-async-tasks.kernel.log",
+   "evidence_sha256": "57ce0a156af1f535e6056f3b8f4672c002b0827c756331359ba66773c69f5838"
+  },
+  {
+   "id": "cancel-async-tasks.harness",
+   "status": "ADVISORY",
+   "expected": null,
+   "detected": null,
+   "reason": "2.725%, with all others 1.290%: only reported",
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/cancel-async-tasks.harness.log",
+   "evidence_sha256": "57ce0a156af1f535e6056f3b8f4672c002b0827c756331359ba66773c69f5838"
+  },
+  {
+   "id": "bn-fit-modify.runs",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/bn-fit-modify.runs.log",
+   "evidence_sha256": "130655e258bfbee79ad24121046b65c2da18fd3f4fd8c578a05150b22be4025d"
+  },
+  {
+   "id": "bn-fit-modify.user",
+   "status": "PASS",
+   "expected": "<= 1%",
+   "detected": "0.014%",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/bn-fit-modify.user.log",
+   "evidence_sha256": "130655e258bfbee79ad24121046b65c2da18fd3f4fd8c578a05150b22be4025d"
+  },
+  {
+   "id": "bn-fit-modify.kernel",
+   "status": "PASS",
+   "expected": "<= 2%",
+   "detected": "0.059% (points)",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/bn-fit-modify.kernel.log",
+   "evidence_sha256": "130655e258bfbee79ad24121046b65c2da18fd3f4fd8c578a05150b22be4025d"
+  },
+  {
+   "id": "bn-fit-modify.harness",
+   "status": "ADVISORY",
+   "expected": null,
+   "detected": null,
+   "reason": "1.397%, with all others 0.230%: only reported",
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/bn-fit-modify.harness.log",
+   "evidence_sha256": "130655e258bfbee79ad24121046b65c2da18fd3f4fd8c578a05150b22be4025d"
+  },
+  {
+   "id": "git-multibranch.runs",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/git-multibranch.runs.log",
+   "evidence_sha256": "aa3c4d790f6d9a851646844cf275c778322fddd2c77b45d6a7791d68e6d4fc84"
+  },
+  {
+   "id": "git-multibranch.user",
+   "status": "PASS",
+   "expected": "<= 1%",
+   "detected": "0.023%",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/git-multibranch.user.log",
+   "evidence_sha256": "aa3c4d790f6d9a851646844cf275c778322fddd2c77b45d6a7791d68e6d4fc84"
+  },
+  {
+   "id": "git-multibranch.kernel",
+   "status": "PASS",
+   "expected": "<= 2%",
+   "detected": "0.680% (points)",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/git-multibranch.kernel.log",
+   "evidence_sha256": "aa3c4d790f6d9a851646844cf275c778322fddd2c77b45d6a7791d68e6d4fc84"
+  },
+  {
+   "id": "git-multibranch.harness",
+   "status": "ADVISORY",
+   "expected": null,
+   "detected": null,
+   "reason": "6.924%, with all others 4.556%: only reported",
+   "waived_by": null,
+   "evidence": "flow/status/evidence/replay-check/git-multibranch.harness.log",
+   "evidence_sha256": "aa3c4d790f6d9a851646844cf275c778322fddd2c77b45d6a7791d68e6d4fc84"
+  }
+ ]
+}

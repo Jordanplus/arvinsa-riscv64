@@ -1,0 +1,25 @@
+target/riscv: flush the TLB when vsstatus.MXR changes
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+HLV and accesses with MPRV=1 and MPV=1 use vsstatus.MXR, and TLB entries
+hold its effect.  As for mstatus, a change has to take effect without a
+fence.
+
+Ported on 2026-12-30 from env/qemu/0021-flush-the-tlb-when-vsstatus-mxr-changes.patch to the QEMU 11.0.50 of qbox; only paths and context differ.
+
+diff --git a/target/riscv/csr.c b/target/riscv/csr.c
+index 44222ce..a5ff42f 100644
+--- a/target/riscv/csr.c
++++ b/target/riscv/csr.c
+@@ -5345,6 +5345,10 @@ static RISCVException write_vsstatus(CPURISCVState *env, int csrno,
+     } else {
+         val &= ~SSTATUS_SDT;
+     }
++    /* HLV, HSV and MPRV with MPV use this field, see write_mstatus() */
++    if ((val ^ env->vsstatus) & SSTATUS_MXR) {
++        tlb_flush(env_cpu(env));
++    }
+     env->vsstatus = (env->vsstatus & ~mask) | (val & mask);
+     return RISCV_EXCP_NONE;
+ }

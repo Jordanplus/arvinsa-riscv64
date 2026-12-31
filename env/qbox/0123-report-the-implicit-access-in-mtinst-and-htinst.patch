@@ -1,0 +1,158 @@
+target/riscv: report the implicit access in mtinst and htinst
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+When the G-stage refuses an implicit access to a VS-stage page table,
+the pseudoinstruction says whether that access was a read or a write.
+QEMU derived it from the original access instead: a store whose page
+walk could not read a table was reported as a write, and an update of
+the A bit for a load or a fetch as a read.
+
+When PMP or the PMA forbid the G-stage table that such an access needs,
+this is an access fault and not a guest-page fault.
+
+Ported on 2026-12-30 from env/qemu/0023-report-the-implicit-access-in-mtinst-and-htinst.patch to the QEMU 11.0.50 of qbox, with changes where the sources differ.
+Contains the check of the A/D store by the G-stage, which upstream has since 11.2.0.
+
+diff --git a/target/riscv/cpu.h b/target/riscv/cpu.h
+index 44672bf..bda276a 100644
+--- a/target/riscv/cpu.h
++++ b/target/riscv/cpu.h
+@@ -138,6 +138,7 @@ enum {
+     TRANSLATE_FAIL,
+     TRANSLATE_PMP_FAIL,
+     TRANSLATE_G_STAGE_FAIL,
++    TRANSLATE_G_STAGE_AD_FAIL, /* the implicit store that updates A and D */
+     TRANSLATE_PMA_FAIL,
+ };
+ 
+@@ -509,6 +510,8 @@ struct CPUArchState {
+      * address translation for the VS-stage page table walk.
+      */
+     bool two_stage_indirect_lookup;
++    /* That access was the store that updates A and D */
++    bool two_stage_indirect_store;
+ 
+     uint32_t scounteren;
+     uint32_t mcounteren;
+diff --git a/target/riscv/cpu_helper.c b/target/riscv/cpu_helper.c
+index 8871ed1..ecceb24 100644
+--- a/target/riscv/cpu_helper.c
++++ b/target/riscv/cpu_helper.c
+@@ -1404,6 +1404,7 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+     int ptshift;
+     target_ulong pte;
+     hwaddr pte_addr;
++    hwaddr pte_gpa = 0;
+     const hwaddr base_root = base;
+     const bool be = mo_endian_env(env) == MO_BE;
+     int i;
+@@ -1433,6 +1434,10 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+                                                  MMUIdx_U, false, true,
+                                                  is_debug, false);
+ 
++            if (vbase_ret == TRANSLATE_PMP_FAIL ||
++                vbase_ret == TRANSLATE_PMA_FAIL) {
++                return vbase_ret;
++            }
+             if (vbase_ret != TRANSLATE_SUCCESS) {
+                 if (fault_pte_addr) {
+                     *fault_pte_addr = (base + idx * ptesize) >> 2;
+@@ -1441,6 +1446,7 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+             }
+ 
+             pte_addr = vbase + idx * ptesize;
++            pte_gpa = base + idx * ptesize;
+         } else {
+             pte_addr = base + idx * ptesize;
+         }
+@@ -1697,6 +1703,32 @@ static int get_physical_address(CPURISCVState *env, hwaddr *physical,
+             return TRANSLATE_FAIL;
+         }
+ 
++        /*
++         * The implicit store that writes updated A/D bits back to a VS-stage
++         * (first-stage) PTE must itself be permitted by G-stage. Re-run the
++         * second-stage translation of the PTE's guest-physical address with
++         * store semantics. If G-stage denies write, raise G-stage store fault
++         * against the PTE address.
++         */
++        if (two_stage && first_stage) {
++            int gpa_prot;
++            hwaddr gpa_paddr;
++            int gpa_ret = get_physical_address(env, &gpa_paddr, &gpa_prot,
++                                               pte_gpa, NULL, MMU_DATA_STORE,
++                                               MMUIdx_U, false, true,
++                                               is_debug, false);
++            if (gpa_ret == TRANSLATE_PMP_FAIL ||
++                gpa_ret == TRANSLATE_PMA_FAIL) {
++                return gpa_ret;
++            }
++            if (gpa_ret != TRANSLATE_SUCCESS) {
++                if (fault_pte_addr) {
++                    *fault_pte_addr = pte_gpa >> 2;
++                }
++                return TRANSLATE_G_STAGE_AD_FAIL;
++            }
++        }
++
+         pmp_ret = get_physical_address_pmp(env, &pmp_prot, pte_addr,
+                                            sxlen_bytes, MMU_DATA_STORE, PRV_S);
+         if (pmp_ret != TRANSLATE_SUCCESS) {
+@@ -1790,7 +1822,8 @@ static void raise_mmu_exception(CPURISCVState *env, target_ulong address,
+                                 MMUAccessType access_type,
+                                 bool pmp_pma_violation,
+                                 bool first_stage, bool two_stage,
+-                                bool two_stage_indirect)
++                                bool two_stage_indirect,
++                                bool two_stage_indirect_store)
+ {
+     CPUState *cs = env_cpu(env);
+ 
+@@ -1828,6 +1861,7 @@ static void raise_mmu_exception(CPURISCVState *env, target_ulong address,
+     env->badaddr = address;
+     env->two_stage_lookup = two_stage;
+     env->two_stage_indirect_lookup = two_stage_indirect;
++    env->two_stage_indirect_store = two_stage_indirect_store;
+ }
+ 
+ hwaddr riscv_cpu_get_phys_addr_debug(CPUState *cs, vaddr addr)
+@@ -1966,7 +2000,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+          * And the env->guest_phys_fault_addr has already been set in
+          * get_physical_address().
+          */
+-        if (ret == TRANSLATE_G_STAGE_FAIL) {
++        if (ret == TRANSLATE_G_STAGE_FAIL || ret == TRANSLATE_G_STAGE_AD_FAIL) {
+             first_stage_error = false;
+             two_stage_indirect_error = true;
+         }
+@@ -2077,7 +2111,8 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+ 
+         raise_mmu_exception(env, address, access_type, pmp_pma_violation,
+                             first_stage_error, two_stage_lookup,
+-                            two_stage_indirect_error);
++                            two_stage_indirect_error,
++                            ret == TRANSLATE_G_STAGE_AD_FAIL);
+         cpu_loop_exit_restore(cs, retaddr);
+     }
+ 
+@@ -2421,6 +2456,9 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+                  * doing VS-stage page table walk.
+                  */
+                 tinst = (riscv_cpu_xlen(env) == 32) ? 0x00002000 : 0x00003000;
++                if (env->two_stage_indirect_store) {
++                    tinst |= 0x20;
++                }
+             } else {
+                 /*
+                  * The "Addr. Offset" field in transformed instruction is
+@@ -2441,6 +2479,9 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+                  * doing VS-stage page table walk.
+                  */
+                 tinst = (riscv_cpu_xlen(env) == 32) ? 0x00002000 : 0x00003000;
++                if (env->two_stage_indirect_store) {
++                    tinst |= 0x20;
++                }
+             }
+             break;
+         case RISCV_EXCP_ILLEGAL_INST:

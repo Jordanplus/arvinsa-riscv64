@@ -1,0 +1,44 @@
+target/riscv: filter out reserved (m|h)envcfg.CBIE value
+
+Backport of QEMU commit 2f322e23a0aea5270244e613bc1fba6305be40ae
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-11-25), without its tests.
+
+We can't allow CBIE = 10b to be written since it's marked as Reserved.
+
+Fixes: e979f6a15552 ("target/riscv: gate envcfg CBO fields on extensions")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4216
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261125132015.229955-9-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+Ported on 2026-12-30 from env/qemu/0005-filter-out-reserved-m-h-envcfg-cbie-value.patch to the QEMU 11.0.50 of qbox, with changes where the sources differ.
+
+diff --git a/target/riscv/csr.c b/target/riscv/csr.c
+index 280cb77..021f3a8 100644
+--- a/target/riscv/csr.c
++++ b/target/riscv/csr.c
+@@ -3232,6 +3232,11 @@ static RISCVException write_menvcfg(CPURISCVState *env, int csrno,
+                     MENVCFG_CBZE;
+     bool stce_changed = false;
+ 
++    /* CBIE = 0b10 is marked as Reserved.  */
++    if (get_field(val, MENVCFG_CBIE) == 0b10) {
++        mask &= ~MENVCFG_CBIE;
++    }
++
+     if (riscv_cpu_mxl(env) == MXL_RV64) {
+         mask |= (cfg->ext_svpbmt ? MENVCFG_PBMTE : 0) |
+                 (cfg->ext_sstc ? MENVCFG_STCE : 0) |
+@@ -3389,6 +3394,11 @@ static RISCVException write_henvcfg(CPURISCVState *env, int csrno,
+     RISCVException ret;
+     bool stce_changed = false;
+ 
++    /* CBIE = 0b10 is marked as Reserved.  */
++    if (get_field(val, HENVCFG_CBIE) == 0b10) {
++        mask &= ~HENVCFG_CBIE;
++    }
++
+     ret = smstateen_acc_ok(env, 0, SMSTATEEN0_HSENVCFG);
+     if (ret != RISCV_EXCP_NONE) {
+         return ret;

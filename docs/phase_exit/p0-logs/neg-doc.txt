@@ -1,0 +1,116 @@
+  PASS  deleted: CLAUDE.md                                             paths
+  PASS  deleted: README.md                                             paths
+  PASS  deleted: docs/analysis/2026-12-25_analysis-and-plan.html       paths
+  PASS  deleted: docs/analysis/2026-12-25_p1-decisions.html            paths
+  PASS  deleted: docs/analysis/2026-12-25_research-findings.md         checker-ran
+  PASS  deleted: docs/analysis/data/2026-12-25_gate-a-sim.py           paths
+  PASS  deleted: docs/analysis/data/2026-12-25_p1-decisions-evidence.json paths
+  PASS  deleted: docs/analysis/data/2026-12-25_research-workflow.json  checker-ran
+  PASS  deleted: docs/arch/isa-extensions.md                           paths
+  PASS  deleted: docs/phase_exit/README.md                             paths
+  PASS  deleted: docs/phase_exit/p0.md                                 paths
+  PASS  deleted: docs/provenance.md                                    checker-ran
+  PASS  deleted: env/README.md                                         paths
+  PASS  deleted: env/check_env.py                                      paths
+  PASS  deleted: env/install.sh                                        paths
+  PASS  deleted: env/lima/arvinsa-riscv64.yaml                         paths
+  PASS  deleted: env/neg_env.py                                        paths
+  PASS  deleted: env/qemu/0015-keep-cycle-overflow-deadlines-in-virtual-nanosecon.patch paths
+  PASS  deleted: env/remote.sh                                         paths
+  PASS  deleted: env/versions.mk                                       paths
+  PASS  deleted: flow/README.md                                        paths
+  PASS  deleted: flow/check_docs.py                                    checker-ran
+  PASS  deleted: flow/neg_docs.py                                      paths
+  PASS  deleted: flow/neg_status.py                                    paths
+  PASS  deleted: flow/status.py                                        checker-ran
+  PASS  deleted: project-plan.md                                       checker-ran
+  PASS  deleted: spec/README.md                                        paths
+  PASS  deleted: spec/check_spec.py                                    paths
+  PASS  deleted: spec/isa.py                                           paths
+  PASS  deleted: spec/isa.toml                                         paths
+  PASS  deleted: spec/neg_spec.py                                      paths
+  PASS  deleted: spec/ref/udb-RVA23S64.yaml                            paths, provenance
+  PASS  deleted: status.md                                             checker-ran
+  PASS  deleted: task-list.md                                          checker-ran
+  PASS  deleted: toolchain.md                                          paths
+  PASS  deleted: vp/README.md                                          paths
+  PASS  deleted: vp/isa_probe/check.py                                 paths
+  PASS  deleted: vp/isa_probe/exceptions.toml                          paths
+  PASS  deleted: vp/isa_probe/hyper.c                                  paths
+  PASS  deleted: vp/isa_probe/link.ld                                  paths
+  PASS  deleted: vp/isa_probe/main.c                                   paths
+  PASS  deleted: vp/isa_probe/neg_probe.py                             paths
+  PASS  deleted: vp/isa_probe/neg_remove.py                            paths
+  PASS  deleted: vp/isa_probe/probe.h                                  paths
+  PASS  deleted: vp/isa_probe/remove.py                                paths
+  PASS  deleted: vp/isa_probe/scalar.c                                 paths
+  PASS  deleted: vp/isa_probe/start.S                                  paths
+  PASS  deleted: vp/isa_probe/supervisor.c                             paths
+  PASS  deleted: vp/isa_probe/vector.c                                 paths
+  PASS  all files of a pattern deleted                                 paths, provenance
+  PASS  link to nothing                                                paths
+  PASS  link in a page                                                 paths
+  PASS  path in a page                                                 paths
+  PASS  path in a program                                              paths
+  PASS  link that only works from the root                             paths
+  PASS  link to a file further down                                    paths
+  PASS  name like the old repo                                         paths
+  PASS  link out of the repo                                           paths
+  PASS  line behind the end                                            paths
+  PASS  range that ends behind the end                                 paths
+  PASS  only an untracked product                                      paths
+  PASS  planned but there: docs/arch/microarchitecture.md              paths
+  PASS  planned but there: docs/arch/perf-model.md                     paths
+  PASS  planned but there: docs/arch/threat-model.md                   paths
+  PASS  planned but there: docs/errata.md                              paths
+  PASS  planned but there: docs/ip/                                    paths
+  PASS  planned but there: docs/phase_exit/p1.md                       paths
+  PASS  planned but there: docs/phase_exit/p2.md                       paths
+  PASS  planned but there: docs/workloads.md                           paths
+  PASS  planned but there: dv/                                         paths
+  PASS  planned but there: experiments/                                paths
+  PASS  planned but there: formal/                                     paths
+  PASS  planned but there: power/                                      paths
+  PASS  planned but there: release/                                    paths
+  PASS  planned but there: rtl/                                        paths
+  PASS  planned but there: sta/                                        paths
+  PASS  planned but there: synth/                                      paths
+  PASS  planned but there: verification-plan.md                        paths
+  PASS  planned, named by nobody                                       paths
+  PASS  elsewhere, not used                                            paths
+  PASS  unknown finding                                                findings
+  PASS  unknown finding in a page                                      findings
+  PASS  mistyped area                                                  findings
+  PASS  raw data empty                                                 findings
+  PASS  second of two findings unknown                                 findings
+  PASS  refuted finding                                                findings
+  PASS  refuted finding, only a note                                   findings
+  PASS  correction of a finding that holds                             findings
+  PASS  finding with an unknown suffix                                 findings
+  PASS  undefined D77                                                  numbers
+  PASS  undefined O77                                                  numbers
+  PASS  undefined H77                                                  numbers
+  PASS  undefined R77                                                  numbers
+  PASS  undefined P1-77                                                numbers
+  PASS  undefined O77 in a page                                        numbers
+  PASS  range ends behind the last                                     numbers
+  PASS  decision missing in status.md                                  numbers
+  PASS  open question closed in the plan only                          numbers
+  PASS  one question closed, another opened, same number               numbers
+  PASS  no number of open questions                                    numbers
+  PASS  make target gone                                               targets
+  PASS  make target not phony                                          targets
+  PASS  phony target without a rule                                    targets
+  PASS  make target gone, named in docs/analysis/x.html                targets
+  PASS  make target gone, named in env/install.sh                      targets
+  PASS  patch with a short commit                                      provenance
+  PASS  patch without origin                                           provenance
+  PASS  patch with two origins                                         provenance
+  PASS  old core in a program: cva6                                    provenance
+  PASS  old core in a program: CV64A60AX                               provenance
+  PASS  old core in a file name                                        provenance
+  PASS  licence header without a row                                   provenance
+  PASS  row without a file                                             paths, provenance
+loss not seen: 34 patches in env/qemu (env-check sees it, by QEMU_PATCHES)
+neg-doc: 113/113 PASS
+rc 0

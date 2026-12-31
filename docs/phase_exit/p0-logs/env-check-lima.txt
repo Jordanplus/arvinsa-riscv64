@@ -1,0 +1,34 @@
+  PASS      python                 3.14.4
+  PASS      make                   4.4.1
+  PASS      lima-image             20261212
+  PASS      lima-packages          20261220T000000Z
+  PASS      riscv64-linux-gnu-gcc  15.2.0-16ubuntu1
+  PASS      dtc-lima               1.7.2
+env-check: PASS (6/6 PASS)
+  PASS  python: pin and document say 99.9
+  PASS  python: only the pin says 99.9
+  PASS  python: only the document says 99.9
+  PASS  python: pin removed
+  PASS  make: pin and document say 99.9
+  PASS  make: only the pin says 99.9
+  PASS  make: only the document says 99.9
+  PASS  make: pin removed
+  PASS  lima-image: pin and document say 99.9
+  PASS  lima-image: only the pin says 99.9
+  PASS  lima-image: only the document says 99.9
+  PASS  lima-image: pin removed
+  PASS  lima-packages: pin and document say 99.9
+  PASS  lima-packages: only the pin says 99.9
+  PASS  lima-packages: only the document says 99.9
+  PASS  lima-packages: pin removed
+  PASS  riscv64-linux-gnu-gcc: pin and document say 99.9
+  PASS  riscv64-linux-gnu-gcc: only the pin says 99.9
+  PASS  riscv64-linux-gnu-gcc: only the document says 99.9
+  PASS  riscv64-linux-gnu-gcc: pin removed
+  PASS  dtc-lima: pin and document say 99.9
+  PASS  dtc-lima: only the pin says 99.9
+  PASS  dtc-lima: only the document says 99.9
+  PASS  dtc-lima: pin removed
+  PASS  a pin nobody checks
+neg-env: 25/25 PASS
+rc 0

@@ -1,0 +1,17 @@
+  PASS      fix-ocaml-gc.runs      
+  PASS      fix-ocaml-gc.user      0.006%
+  PASS      fix-ocaml-gc.kernel    0.008% (points)
+  ADVISORY  fix-ocaml-gc.harness   1.229%, with all others 0.006%: only reported
+  PASS      cancel-async-tasks.runs 
+  PASS      cancel-async-tasks.user 0.051%
+  PASS      cancel-async-tasks.kernel 0.081% (points)
+  ADVISORY  cancel-async-tasks.harness 2.725%, with all others 1.290%: only reported
+  PASS      bn-fit-modify.runs     
+  PASS      bn-fit-modify.user     0.014%
+  PASS      bn-fit-modify.kernel   0.059% (points)
+  ADVISORY  bn-fit-modify.harness  1.397%, with all others 0.230%: only reported
+  PASS      git-multibranch.runs   
+  PASS      git-multibranch.user   0.023%
+  PASS      git-multibranch.kernel 0.680% (points)
+  ADVISORY  git-multibranch.harness 6.924%, with all others 4.556%: only reported
+replay-check: PASS (12/16 PASS)

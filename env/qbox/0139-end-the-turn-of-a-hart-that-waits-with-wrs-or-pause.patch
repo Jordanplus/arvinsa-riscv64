@@ -1,0 +1,105 @@
+target/riscv: end the turn of a hart that waits with WRS or PAUSE
+
+Written for this project on 2026-12-26, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+When one thread runs all harts in turn, as -icount does, a hart keeps its turn
+until its budget of instructions is used up.  WRS.NTO, WRS.STO and PAUSE only
+ended the translation block, so a hart that waited for another one ran its loop
+for the rest of the turn, while the other could not answer.  Linux waits like
+this for the answer to an IPI: an mprotect() with 8 harts took 129,000
+instructions of the kernel, 121,000 of them in such loops.
+
+Give the turn to the next hart with EXCP_YIELD, as target/arm does for YIELD.
+The specification lets the stall of WRS end for any reason, and PAUSE is a hint.
+With MTTCG nothing changes, nor while a trigger counts or steps instructions.
+
+Ported on 2026-12-30 from env/qemu/0039-end-the-turn-of-a-hart-that-waits-with-wrs-or-pause.patch to the QEMU 11.0.50 of qbox, with changes where the sources differ.
+
+diff --git a/target/riscv/helper.h b/target/riscv/helper.h
+index 393ea1f..417c7bf 100644
+--- a/target/riscv/helper.h
++++ b/target/riscv/helper.h
+@@ -138,6 +138,7 @@ DEF_HELPER_1(mnret, tl, env)
+ DEF_HELPER_1(ctr_clear, void, env)
+ DEF_HELPER_1(wfi, void, env)
+ DEF_HELPER_1(wrs_nto, void, env)
++DEF_HELPER_1(yield, noreturn, env)
+ DEF_HELPER_1(tlb_flush, void, env)
+ DEF_HELPER_1(tlb_flush_all, void, env)
+ DEF_HELPER_4(ctr_add_entry, void, env, tl, tl, tl)
+diff --git a/target/riscv/insn_trans/trans_rvi.c.inc b/target/riscv/insn_trans/trans_rvi.c.inc
+index e47b16a..fb28d62 100644
+--- a/target/riscv/insn_trans/trans_rvi.c.inc
++++ b/target/riscv/insn_trans/trans_rvi.c.inc
+@@ -953,9 +953,7 @@ static bool trans_pause(DisasContext *ctx, arg_pause *a)
+      * PAUSE is a no-op in QEMU,
+      * end the TB and return to main loop
+      */
+-    gen_update_pc(ctx, ctx->cur_insn_len);
+-    exit_tb(ctx);
+-    ctx->base.is_jmp = DISAS_NORETURN;
++    gen_yield(ctx);
+ 
+     return true;
+ }
+diff --git a/target/riscv/insn_trans/trans_rvzawrs.c.inc b/target/riscv/insn_trans/trans_rvzawrs.c.inc
+index ecebec0..3fca6ef 100644
+--- a/target/riscv/insn_trans/trans_rvzawrs.c.inc
++++ b/target/riscv/insn_trans/trans_rvzawrs.c.inc
+@@ -33,9 +33,7 @@ static bool trans_wrs_sto(DisasContext *ctx, arg_wrs_sto *a)
+     /* Clear the load reservation  (if any).  */
+     tcg_gen_movi_tl(load_res, -1);
+ 
+-    gen_update_pc(ctx, ctx->cur_insn_len);
+-    tcg_gen_exit_tb(NULL, 0);
+-    ctx->base.is_jmp = DISAS_NORETURN;
++    gen_yield(ctx);
+ 
+     return true;
+ }
+diff --git a/target/riscv/op_helper.c b/target/riscv/op_helper.c
+index ca04f79..5fdd02b 100644
+--- a/target/riscv/op_helper.c
++++ b/target/riscv/op_helper.c
+@@ -664,6 +664,18 @@ void helper_wfi(CPURISCVState *env)
+     }
+ }
+ 
++/*
++ * The hart waits for another one. When one thread runs all harts, nothing can
++ * change before the others have had their turn, so this one ends here.
++ */
++G_NORETURN void helper_yield(CPURISCVState *env)
++{
++    CPUState *cs = env_cpu(env);
++
++    cs->exception_index = EXCP_YIELD;
++    cpu_loop_exit(cs);
++}
++
+ void helper_wrs_nto(CPURISCVState *env)
+ {
+     if (env->virt_enabled && (env->priv == PRV_S || env->priv == PRV_U) &&
+diff --git a/target/riscv/translate.c b/target/riscv/translate.c
+index 1322d83..adeba50 100644
+--- a/target/riscv/translate.c
++++ b/target/riscv/translate.c
+@@ -1210,6 +1210,18 @@ static uint32_t opcode_at(DisasContextBase *dcbase, target_ulong pc)
+ 
+ #define SS_MMU_INDEX(ctx) (ctx->mem_idx | MMU_IDX_SS_WRITE)
+ 
++/* End the TB of an instruction that waits; without MTTCG also the hart's turn */
++static void gen_yield(DisasContext *ctx)
++{
++    gen_update_pc(ctx, ctx->cur_insn_len);
++    if (tb_cflags(ctx->base.tb) & CF_PARALLEL || ctx->itrigger) {
++        exit_tb(ctx);
++    } else {
++        gen_helper_yield(tcg_env);
++    }
++    ctx->base.is_jmp = DISAS_NORETURN;
++}
++
+ /* Include insn module translation function */
+ #include "insn_trans/trans_rvi.c.inc"
+ #include "insn_trans/trans_rvm.c.inc"

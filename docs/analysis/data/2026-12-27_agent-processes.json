@@ -1,0 +1,389 @@
+{
+ "what": "instructions of the container by process name (15 letters), mean of the five seeds of P1-5; the harness is the process of Pi with all its threads. Without timer interrupts. Made after H4 was decided. The 15 largest of each task, the others added up",
+ "fix-ocaml-gc": {
+  "boot, part of all instructions": 0.018187624469014507,
+  "total": {
+   "user": 2428683322200.2,
+   "kernel": 196147803052.2,
+   "indirect": 98838754947.8,
+   "vector": 54562668812.4
+  },
+  "by process": {
+   "ocamlrun": {
+    "user": 1359796770284.0,
+    "kernel": 62911252358.4,
+    "indirect": 87395380771.6,
+    "vector": 35249303299.4
+   },
+   "cc1": {
+    "user": 626818161167.0,
+    "kernel": 47918523990.4,
+    "indirect": 3320506043.0,
+    "vector": 12249581039.6
+   },
+   "ld": {
+    "user": 124436705892.8,
+    "kernel": 22452804967.2,
+    "indirect": 1317164055.0,
+    "vector": 2789706919.8
+   },
+   "ocamlc.opt": {
+    "user": 48281066336.2,
+    "kernel": 11992441968.8,
+    "indirect": 341118705.8,
+    "vector": 264036231.6
+   },
+   "tailcalls.byte": {
+    "user": 53873350760.0,
+    "kernel": 1949246.6,
+    "indirect": 3900008510.6,
+    "vector": 893351.4
+   },
+   "ocamlopt.opt": {
+    "user": 45181119526.6,
+    "kernel": 7494078406.4,
+    "indirect": 369821538.6,
+    "vector": 321686029.6
+   },
+   "ocamlrund": {
+    "user": 50350046611.4,
+    "kernel": 2318706074.4,
+    "indirect": 916675524.0,
+    "vector": 109997252.6
+   },
+   "riscv64-linux-g": {
+    "user": 35919600036.4,
+    "kernel": 5990915792.8,
+    "indirect": 412799010.6,
+    "vector": 1085399879.0
+   },
+   "as": {
+    "user": 28431538591.4,
+    "kernel": 4821420580.4,
+    "indirect": 337603808.6,
+    "vector": 887503449.2
+   },
+   "ocamldoc.opt": {
+    "user": 19273994586.8,
+    "kernel": 3544369548.8,
+    "indirect": 150174375.0,
+    "vector": 97904642.2
+   },
+   "make": {
+    "user": 14931965383.4,
+    "kernel": 3843680767.4,
+    "indirect": 125629808.0,
+    "vector": 927699965.4
+   },
+   "harness (Node.js)": {
+    "user": 6647075314.2,
+    "kernel": 552156615.0,
+    "indirect": 129183222.0,
+    "vector": 72188376.2
+   },
+   "gcc": {
+    "user": 2911989330.2,
+    "kernel": 3695399834.4,
+    "indirect": 43733450.2,
+    "vector": 186062073.6
+   },
+   "bash": {
+    "user": 959672822.4,
+    "kernel": 4998739300.8,
+    "indirect": 9664659.2,
+    "vector": 31902227.4
+   },
+   "tailcalls.opt": {
+    "user": 4610357707.0,
+    "kernel": 1559906.8,
+    "indirect": 4582.4,
+    "vector": 16575.4
+   },
+   "127 others": {
+    "user": 6259907850.4,
+    "kernel": 13609803693.6,
+    "indirect": 69286883.2,
+    "vector": 288787500.0
+   }
+  }
+ },
+ "cancel-async-tasks": {
+  "boot, part of all instructions": 0.7286595775962234,
+  "total": {
+   "user": 13884583100.2,
+   "kernel": 1260616844.4,
+   "indirect": 240927960.8,
+   "vector": 68761228.2
+  },
+  "by process": {
+   "python3": {
+    "user": 7381463733.2,
+    "kernel": 635368942.2,
+    "indirect": 114416547.4,
+    "vector": 788940.0
+   },
+   "harness (Node.js)": {
+    "user": 6490266425.8,
+    "kernel": 538787155.4,
+    "indirect": 126361850.6,
+    "vector": 67964112.2
+   },
+   "bash": {
+    "user": 7430843.2,
+    "kernel": 39125873.6,
+    "indirect": 80449.4,
+    "vector": 252.0
+   },
+   "pi": {
+    "user": 51497.0,
+    "kernel": 21940215.0,
+    "indirect": 6770.0,
+    "vector": 7519.0
+   },
+   "cat": {
+    "user": 2983190.0,
+    "kernel": 13975428.0,
+    "indirect": 35878.8,
+    "vector": 189.0
+   },
+   "rm": {
+    "user": 1021799.0,
+    "kernel": 6308170.4,
+    "indirect": 12810.8,
+    "vector": 63.0
+   },
+   "ls": {
+    "user": 779785.0,
+    "kernel": 4042669.6,
+    "indirect": 8419.4,
+    "vector": 105.0
+   },
+   "which": {
+    "user": 585827.0,
+    "kernel": 1068390.2,
+    "indirect": 5234.4,
+    "vector": 48.0
+   },
+   "0 others": {
+    "user": 0,
+    "kernel": 0,
+    "indirect": 0,
+    "vector": 0
+   }
+  }
+ },
+ "bn-fit-modify": {
+  "boot, part of all instructions": 0.5401474077856439,
+  "total": {
+   "user": 36971807495.6,
+   "kernel": 2071455775.3999999,
+   "indirect": 301478405.2,
+   "vector": 261509660.4
+  },
+  "by process": {
+   "R": {
+    "user": 28675100700.4,
+    "kernel": 990662876.8,
+    "indirect": 156832438.4,
+    "vector": 164707831.0
+   },
+   "harness (Node.js)": {
+    "user": 6290112895.8,
+    "kernel": 523611525.4,
+    "indirect": 122066906.6,
+    "vector": 66598135.4
+   },
+   "python3": {
+    "user": 1102087273.4,
+    "kernel": 130454368.6,
+    "indirect": 12259516.4,
+    "vector": 14960442.4
+   },
+   "pip": {
+    "user": 812759895.2,
+    "kernel": 133577943.8,
+    "indirect": 9779538.2,
+    "vector": 11551633.8
+   },
+   "uname": {
+    "user": 23506546.2,
+    "kernel": 63879142.8,
+    "indirect": 109146.6,
+    "vector": 1250936.2
+   },
+   "bash": {
+    "user": 4708795.0,
+    "kernel": 51876623.6,
+    "indirect": 74800.6,
+    "vector": 195051.2
+   },
+   "ls": {
+    "user": 10450283.8,
+    "kernel": 27247215.6,
+    "indirect": 63607.6,
+    "vector": 389071.2
+   },
+   "head": {
+    "user": 7892115.2,
+    "kernel": 23271571.6,
+    "indirect": 38164.2,
+    "vector": 424295.6
+   },
+   "sed": {
+    "user": 8853996.0,
+    "kernel": 22214462.6,
+    "indirect": 72068.0,
+    "vector": 329248.4
+   },
+   "wc": {
+    "user": 17545644.2,
+    "kernel": 12030471.0,
+    "indirect": 20394.6,
+    "vector": 269048.8
+   },
+   "pi": {
+    "user": 64378.0,
+    "kernel": 26814258.8,
+    "indirect": 8364.0,
+    "vector": 9303.2
+   },
+   "sh": {
+    "user": 3652854.0,
+    "kernel": 21561865.6,
+    "indirect": 44329.0,
+    "vector": 153786.0
+   },
+   "cat": {
+    "user": 3954054.6,
+    "kernel": 11465732.0,
+    "indirect": 18811.2,
+    "vector": 209444.4
+   },
+   "which": {
+    "user": 4030977.0,
+    "kernel": 6365223.6,
+    "indirect": 40581.4,
+    "vector": 141522.0
+   },
+   "tail": {
+    "user": 2245116.4,
+    "kernel": 6032750.6,
+    "indirect": 10471.4,
+    "vector": 107694.8
+   },
+   "4 others": {
+    "user": 4841970.4,
+    "kernel": 20389743.0,
+    "indirect": 39267.0,
+    "vector": 212216.0
+   }
+  }
+ },
+ "git-multibranch": {
+  "boot, part of all instructions": 0.7653612842864983,
+  "total": {
+   "user": 9542986572.2,
+   "kernel": 2147968946.6,
+   "indirect": 127781663.2,
+   "vector": 705530182.4
+  },
+  "by process": {
+   "harness (Node.js)": {
+    "user": 6281580417.8,
+    "kernel": 537805428.6,
+    "indirect": 122358695.2,
+    "vector": 67307909.4
+   },
+   "unix_chkpwd": {
+    "user": 1469491169.0,
+    "kernel": 235821854.8,
+    "indirect": 142507.6,
+    "vector": 523212826.4
+   },
+   "sshd": {
+    "user": 333742635.2,
+    "kernel": 39430314.4,
+    "indirect": 493547.2,
+    "vector": 3311219.8
+   },
+   "ssh": {
+    "user": 287586012.8,
+    "kernel": 43536722.4,
+    "indirect": 419425.2,
+    "vector": 19713036.2
+   },
+   "sshd-session": {
+    "user": 153055498.0,
+    "kernel": 124952985.4,
+    "indirect": 622887.2,
+    "vector": 7930382.4
+   },
+   "nginx": {
+    "user": 208895911.6,
+    "kernel": 63215749.4,
+    "indirect": 427553.4,
+    "vector": 1770393.8
+   },
+   "sshd-auth": {
+    "user": 237582467.0,
+    "kernel": 30295371.2,
+    "indirect": 452272.0,
+    "vector": 3377560.8
+   },
+   "git": {
+    "user": 27951108.6,
+    "kernel": 235927216.6,
+    "indirect": 385420.8,
+    "vector": 1416330.6
+   },
+   "chpasswd": {
+    "user": 185441708.8,
+    "kernel": 39577963.0,
+    "indirect": 41183.6,
+    "vector": 65487985.6
+   },
+   "curl": {
+    "user": 138368377.0,
+    "kernel": 68454788.8,
+    "indirect": 841032.2,
+    "vector": 3285392.8
+   },
+   "bash": {
+    "user": 8706078.4,
+    "kernel": 123740385.2,
+    "indirect": 169532.4,
+    "vector": 343948.8
+   },
+   "uname": {
+    "user": 25326325.6,
+    "kernel": 69270381.0,
+    "indirect": 117397.8,
+    "vector": 1354464.6
+   },
+   "ls": {
+    "user": 29007775.4,
+    "kernel": 40029288.6,
+    "indirect": 157060.8,
+    "vector": 1046396.4
+   },
+   "openssl": {
+    "user": 58599636.0,
+    "kernel": 7961014.6,
+    "indirect": 395885.8,
+    "vector": 965234.4
+   },
+   "chmod": {
+    "user": 14896508.8,
+    "kernel": 39169782.4,
+    "indirect": 70866.0,
+    "vector": 756832.6
+   },
+   "29 others": {
+    "user": 82754942.2,
+    "kernel": 448779700.2,
+    "indirect": 686396.0,
+    "vector": 4250267.8
+   }
+  }
+ }
+}

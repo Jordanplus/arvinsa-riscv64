@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>Edge AP + LPDDR5 + NPU 虛擬平台：兩個專案的統合與修正方案</title>
+<style>
+  body { font-family: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif; max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; line-height: 1.65; color: #1c2430; }
+  h1 { font-size: 26px; margin: 28px 0 4px; }
+  h2 { font-size: 20px; margin-top: 44px; padding-top: 12px; border-top: 2px solid #d6dde6; }
+  h3 { font-size: 16px; margin-top: 24px; }
+  .meta { color: #5b6878; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #d6dde6; padding: 7px 10px; vertical-align: top; text-align: left; }
+  th { background: #f2f5f9; }
+  code, samp { font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; background: #f2f5f9; padding: 1px 5px; border-radius: 4px; }
+  .reader-guide { background: #eef4fb; padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 14px; }
+  .reader-guide div { margin: 2px 0; }
+  .banner { background: #fff6e0; border-left: 6px solid #d99a00; padding: 14px 18px; border-radius: 6px; font-size: 15px; }
+  .chip { display: inline-block; padding: 1px 9px; border-radius: 11px; font-size: 12px; white-space: nowrap; }
+  .ok { background: #e7f5ec; color: #1f7a3a; }
+  .warn { background: #fff1d6; color: #8a5a00; }
+  .bad { background: #fde8e8; color: #a12222; }
+  .neutral { background: #eceff3; color: #47525f; }
+  .rec { background: #e7f5ec; }
+  .toc { background: #f7f9fb; border: 1px solid #d6dde6; border-radius: 8px; padding: 8px 18px; margin: 18px 0; font-size: 14px; }
+  .toc h3 { margin: 6px 0; }
+  .back-to-top { position: fixed; bottom: 20px; right: 20px; background: #1c2430; color: #fff; padding: 6px 12px; border-radius: 16px; text-decoration: none; font-size: 13px; }
+  details { margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  svg text { font-family: -apple-system, "PingFang TC", sans-serif; }
+  @media print { .back-to-top { display: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Edge AP + LPDDR5 + NPU 虛擬平台：兩個專案的統合與修正方案</h1>
+  <div class="meta">
+    產生時間：2026-12-30　｜　性質：方案比較與規劃草案，沒有改動兩個專案的計畫文件。使用者在撰寫過程中給了方向（共用記憶體要有 coherence 架構；CPU 是多核、dual-issue、不做 SMT，cache 三層對齊 Armv9 performance core；NPU 是否也要多核），並裁決了 Q1、Q2、Q3、Q4、Q5 與階段草案（§11 最後的表）。裁決已寫回 <a href="../../project-plan.md">project-plan.md</a> §1。<br>
+    事實與數字經過一次獨立的反向驗證：2 項重大、13 項次要，都已依原始檔修正（§13）。<br>
+    來源：本專案 commit <samp>34e16f7</samp>（<a href="../../project-plan.md">project-plan.md</a>、<a href="../../status.md">status.md</a>、<a href="../../task-list.md">task-list.md</a>）；
+    <samp>~/claude/open-npu</samp> commit <samp>380744f</samp>（只讀）；<samp>~/claude/private-vp</samp>、<samp>~/gemini/qbox</samp>（只讀）<br>
+    這份報告沒有執行任何模擬或檢查；所有「現況」都是讀文件與原始碼得到的。
+  </div>
+</header>
+
+<nav class="toc" id="toc"><h3>目錄</h3><ol>
+  <li><a href="#exec">結論</a></li>
+  <li><a href="#howto">怎麼讀這份報告</a></li>
+  <li><a href="#status">兩個專案現在各有什麼</a></li>
+  <li><a href="#target">目標平台與兩層模型</a></li>
+  <li><a href="#findings">會改變做法的六個發現</a></li>
+  <li><a href="#cpu">CPU 的起始組態</a></li>
+  <li><a href="#coherence">Coherence 架構</a></li>
+  <li><a href="#options">統合方式：四個選項</a></li>
+  <li><a href="#changes">兩個專案各自要修正什麼</a></li>
+  <li><a href="#plan">階段、工作項、檔案結構與文件規劃（草案）</a></li>
+  <li><a href="#decisions">待裁決事項</a></li>
+  <li><a href="#risks">風險</a></li>
+  <li><a href="#appendix">附錄：出處</a></li>
+</ol></nav>
+
+<section id="exec"><h2>§1 結論</h2>
+  <div class="banner">
+    <strong>做得到，而且兩邊已有的東西大多能直接用；但不是把兩個 VP 接起來就好。</strong>
+    缺的是三塊誰都還沒有的東西：<strong>LPDDR5 模型、能回答時間問題的效能層、CPU 與 NPU 共用記憶體時的 coherence 模型</strong>。
+    使用者已選定以本專案為平台主體、<samp>open-npu</samp> 當 NPU 的供應方（選項 B）；分成「功能平台」與「時間層」兩層做。
+  </div>
+  <ul>
+    <li><strong>本專案有三個決策和「終端 AI 平台」衝突</strong>：負載定義（D1：LLM 推論在遠端）、Gate A（D13、D37：沒有具名客戶不進 P2）、參考核心（D16：Graviton 5）。前兩個已在 2026-12-30 改判；參考核心還沒有。</li>
+    <li><strong><samp>open-npu</samp> 的架構結論不能直接搬到終端</strong>：它定案的是 4 個 64×64 陣列、2 個 HBM2 stack、合計每 cycle 256 bytes（假設 1 GHz 時是 256 GB/s）。LPDDR5X 的 64 條資料線合計尖峰約 68 GB/s，大約只餵得飽一個 64×64（或 4 個 16×16），而且要和 CPU 共用。陣列的大小與個數要用 LPDDR5 重新探討。</li>
+    <li><strong>現有的 QEMU 平台不能回答終端平台最想問的問題</strong>（每秒幾個 token、CPU 與 NPU 搶記憶體頻寬、coherence 的代價）：這些全是時間問題，本專案的規則是 QEMU 的數字不能回答。所以時間層是必要的，不是加分項。</li>
+    <li><strong>CPU 的方向（使用者 2026-12-30）：多核、dual-issue、不做 SMT；cache 是 L1/L2/L3 三層，對齊 Armv9 performance core。</strong>本專案原本的級距是 4 到 8-wide，§3.3 的級距與 P3 的寬度範圍要換；O11（SMT）就此有答案。<strong>NPU 很可能也要多陣列</strong>，個數由記憶體頻寬決定（§6）。</li>
+    <li>兩邊「不做 RTL」的影響：本專案 P4 以後原本就沒開始，只需註記；<samp>open-npu</samp> 的 npu-core 正停在「送進 RTL 產生流程」（N4），要不要暫停需要裁決。</li>
+  </ul>
+</section>
+
+<section id="howto"><h2>§2 怎麼讀這份報告</h2>
+  <table>
+    <tr><th>想知道</th><th>看哪裡</th></tr>
+    <tr><td>兩邊現在有什麼能用、缺什麼</td><td><a href="#status">§3</a></td></tr>
+    <tr><td>平台長什麼樣、為什麼要分兩層</td><td><a href="#target">§4</a></td></tr>
+    <tr><td>哪些事實會讓「直接接起來」行不通</td><td><a href="#findings">§5</a></td></tr>
+    <tr><td>CPU 與 NPU 的起始組態；原計畫哪些地方不適用</td><td><a href="#cpu">§6</a></td></tr>
+    <tr><td>共用 DDR 之後 coherence 怎麼做、怎麼在 VP 上探討</td><td><a href="#coherence">§7</a></td></tr>
+    <tr><td>放在哪個 repo、各選項的優缺點</td><td><a href="#options">§8</a></td></tr>
+    <tr><td>兩個專案的計畫文件各要改哪些決策</td><td><a href="#changes">§9</a></td></tr>
+    <tr><td>接下來的階段、目錄與文件</td><td><a href="#plan">§10</a></td></tr>
+    <tr><td>我要決定什麼</td><td><a href="#decisions">§11</a></td></tr>
+  </table>
+  <p>標示慣例：<span class="chip ok">已查證</span> 是這次讀檔或查到公開來源的；<span class="chip warn">推算</span> 是由已查證的數字算出來的；<span class="chip neutral">推測</span> 沒有出處；<span class="chip bad">未查證</span> 是需要但還沒確認的；<span class="chip neutral">未附出處</span> 是一般認知，這次沒有找一手來源；<span class="chip neutral">建議值</span> 是起始值，不是決定。<samp>open-npu</samp> 的決策寫成 NPU-D18 這種形式，以免和本專案的決策編號混淆。</p>
+</section>
+
+<section id="status"><h2>§3 兩個專案現在各有什麼</h2>
+  <div class="reader-guide">
+    <div><strong>為什麼看這段：</strong>統合的工作量取決於現有的東西能不能直接當零件。</div>
+    <div><strong>關注什麼：</strong>兩邊都沒有的三塊；兩邊的 CPU 模擬器不是同一份 QEMU；npu-core 模型沒有記憶體介面。</div>
+    <div><strong>結論：</strong>CPU 側的 ISA、開機、計數、負載重播可以直接用；NPU 側的 cycle 模型已對過 RTL；中間的記憶體與時間層是空的。</div>
+  </div>
+  <table>
+    <tr><th>項目</th><th>本專案（arvinsa-riscv64）</th><th>open-npu</th></tr>
+    <tr><td>定位</td><td>伺服器上跑很多 AI agent 的 64-bit RISC-V CPU IP，LLM 在遠端（D1），最終是商用 IP（D3）</td><td>開源 NPU 研究，MIT 授權公開在 GitHub（NPU-D7）；架構探討對應的課題推定是雲端推論 TPU</td></tr>
+    <tr><td>進度</td><td>P0、P1 PASS；Gate A 沒過，停在這裡（D37）</td><td>架構參數定案（NPU-D18、D24）；npu-core 規格書 1.3 與 SystemC 模型完成，正要送進 RTL 產生流程（N4）</td></tr>
+    <tr><td>CPU 模擬</td><td>QEMU 11.2.0 加 41 個修補、Spike；RVA23S64 必要項目都通過 isa-probe；8 個 hart 開 Ubuntu 26.04 <span class="chip ok">已查證</span></td><td>qbox 裡的 Cortex-A53（QEMU 10.2.92），只跑裸機韌體</td></tr>
+    <tr><td>NPU 模型</td><td>沒有</td><td>(1) Coral NPU 指令集模擬器，只算指令數；(2) npu-core 功能模型：矩陣乘法、INT8／INT4、APB 加串流介面，<strong>沒有時脈、沒有 DMA</strong>；(3) ONNXim 與公式的 cycle 模型，對過 Gemmini RTL 到 128×128</td></tr>
+    <tr><td>記憶體模型</td><td>沒有（QEMU 的記憶體沒有時間）</td><td>HBM2（ONNXim 內含的 ramulator2）與固定延遲；<strong>沒有 LPDDR5</strong></td></tr>
+    <tr><td>時間／效能模型</td><td><span class="chip bad">沒有</span>。效能模型是 P2 的工作，還沒開始</td><td>只有 NPU 自己的 cycle 模型；虛擬平台上的時間是假設值</td></tr>
+    <tr><td>負載</td><td>4 題 agent 工作的錄製與重播、指令歸屬到行程與函式的計數 plugin</td><td>ResNet-8（demo）、Llama 3 8B 與 ResNet-50（只有形狀，用在 cycle 估算）</td></tr>
+    <tr><td>軟體堆疊</td><td>Ubuntu 26.04 映像、容器、KVM guest</td><td>A53 裸機韌體；沒有 Linux driver、沒有把模型編成 NPU 指令的 runtime</td></tr>
+    <tr><td>檢查基礎</td><td>每個 checker 都有 negative test；狀態檔與文件檢查（<code>make doc-check</code>）</td><td>regression 與植入錯誤；預測在量測前固定並留雜湊</td></tr>
+    <tr><td>這台 Mac 上能不能跑</td><td>可以；裝 gem5 與 XS-GEM5 的 lima-x86 VM 已刪除，要用時重建</td><td><span class="chip bad">目前不行</span>：<samp>.work/</samp> 不存在；文件寫的 qbox 路徑 <samp>~/claude_prjs/qbox</samp> 不存在。這台的 qbox 在 <samp>~/gemini/qbox</samp>，是 v7.3.0 加未提交的本機修改，已編譯；它和 <samp>open-npu</samp> 當時測的版本（<samp>v7.3.0-2-gdcd3471</samp> 加另一組本機修改）不同，regression 能不能通過未知</td></tr>
+  </table>
+  <p>旁邊還有第三個相關專案，沒有公開。</p>
+</section>
+
+<section id="target"><h2>§4 目標平台與兩層模型</h2>
+  <div class="reader-guide">
+    <div><strong>為什麼看這段：</strong>「虛擬平台」一詞包了兩種用途，用同一個模型做會兩邊都做不好。</div>
+    <div><strong>關注什麼：</strong>功能平台回答「軟體跑不跑得起來、做了多少事」；時間層回答「要多久、卡在哪」。</div>
+    <div><strong>結論：</strong>先做功能平台讓軟體堆疊成形，同時產出時間層要吃的 trace；架構結論只能出自時間層。</div>
+  </div>
+
+  <svg viewBox="0 0 1000 470" width="100%" role="img" aria-label="平台方塊圖">
+    <rect x="10" y="10" width="980" height="300" rx="10" fill="#f7f9fb" stroke="#9aa7b6"/>
+    <text x="24" y="32" font-size="14" font-weight="600" fill="#1c2430">Edge application processor（要建模的硬體）</text>
+
+    <rect x="30" y="50" width="330" height="150" rx="8" fill="#e8f0fb" stroke="#4a78b8"/>
+    <text x="44" y="72" font-size="13" font-weight="600">CPU cluster：RVA23S64 × N，不做 SMT</text>
+    <rect x="46" y="84" width="88" height="46" rx="5" fill="#fff" stroke="#4a78b8"/><text x="62" y="104" font-size="12">hart 0</text><text x="56" y="121" font-size="11" fill="#5b6878">2-issue、L1、L2</text>
+    <rect x="146" y="84" width="88" height="46" rx="5" fill="#fff" stroke="#4a78b8"/><text x="162" y="104" font-size="12">hart 1</text><text x="156" y="121" font-size="11" fill="#5b6878">2-issue、L1、L2</text>
+    <rect x="246" y="84" width="98" height="46" rx="5" fill="#fff" stroke="#4a78b8"/><text x="262" y="104" font-size="12">… hart N−1</text><text x="262" y="121" font-size="11" fill="#5b6878">2-issue、L1、L2</text>
+    <rect x="46" y="142" width="298" height="42" rx="5" fill="#fff" stroke="#4a78b8"/><text x="62" y="168" font-size="12">共用 L3 與 coherence 管理（snoop／目錄）</text>
+
+    <rect x="640" y="50" width="330" height="150" rx="8" fill="#eaf6ee" stroke="#3f8f5b"/>
+    <text x="654" y="72" font-size="13" font-weight="600">NPU：npu-core 陣列 × M</text>
+    <rect x="656" y="84" width="140" height="46" rx="5" fill="#fff" stroke="#3f8f5b"/><text x="668" y="104" font-size="12">陣列、scratchpad</text><text x="668" y="121" font-size="11" fill="#5b6878">accumulator、指令佇列</text>
+    <rect x="810" y="84" width="144" height="46" rx="5" fill="#fff" stroke="#3f8f5b"/><text x="822" y="104" font-size="12">DMA（要新做）</text><text x="822" y="121" font-size="11" fill="#5b6878">weight 串流、資料搬運</text>
+    <rect x="656" y="142" width="298" height="42" rx="5" fill="#fff" stroke="#3f8f5b"/><text x="668" y="168" font-size="12">控制暫存器（APB）、中斷</text>
+
+    <rect x="400" y="84" width="200" height="100" rx="8" fill="#fff6e0" stroke="#d99a00"/>
+    <text x="418" y="110" font-size="13" font-weight="600">CPU ↔ NPU 的一致性</text>
+    <text x="418" y="130" font-size="11.5" fill="#5b6878">軟體清 cache，或</text>
+    <text x="418" y="147" font-size="11.5" fill="#5b6878">NPU 的存取會 snoop</text>
+    <text x="418" y="164" font-size="11.5" fill="#5b6878">CPU cache（§7）</text>
+    <line x1="344" y1="163" x2="400" y2="150" stroke="#8a5a00" stroke-width="1.5"/>
+    <line x1="600" y1="150" x2="656" y2="163" stroke="#8a5a00" stroke-width="1.5"/>
+
+    <rect x="30" y="226" width="940" height="34" rx="6" fill="#fff" stroke="#9aa7b6"/>
+    <text x="44" y="248" font-size="12.5">記憶體控制器：排程、CPU 與 NPU 的頻寬分配</text>
+    <rect x="30" y="268" width="940" height="32" rx="6" fill="#efe8fb" stroke="#7a58b8"/>
+    <text x="44" y="289" font-size="12.5" font-weight="600">LPDDR5／LPDDR5X（統一記憶體：OS、應用程式、模型 weight、KV cache 都在這裡）</text>
+    <line x1="195" y1="200" x2="195" y2="226" stroke="#5b6878" stroke-width="1.5"/>
+    <line x1="805" y1="200" x2="805" y2="226" stroke="#5b6878" stroke-width="1.5"/>
+
+    <rect x="10" y="330" width="480" height="130" rx="10" fill="#fff" stroke="#4a78b8" stroke-width="1.5"/>
+    <text x="24" y="352" font-size="13.5" font-weight="600" fill="#2b5a9c">功能平台（F 層）：qbox，SystemC/TLM-2.0</text>
+    <text x="24" y="374" font-size="12">QEMU 的 RVA23S64 hart、npu-core 功能模型加 DMA 包裝、平坦記憶體</text>
+    <text x="24" y="394" font-size="12">回答：Linux、driver、runtime 能不能跑；結果對不對；</text>
+    <text x="24" y="412" font-size="12">各做了多少指令、NPU 指令、搬了幾個 byte</text>
+    <text x="24" y="434" font-size="12" fill="#a12222">不能回答：任何與時間有關的問題；看不到 cache 與 coherence</text>
+
+    <rect x="510" y="330" width="480" height="130" rx="10" fill="#fff" stroke="#7a58b8" stroke-width="1.5"/>
+    <text x="524" y="352" font-size="13.5" font-weight="600" fill="#5a3d96">時間層（T 層）：效能模型</text>
+    <text x="524" y="374" font-size="12">CPU 核心與 cache 模型、coherence 協定、LPDDR5 時序、NPU cycle 模型</text>
+    <text x="524" y="394" font-size="12">回答：每秒幾個 token、第一個 token 多久、誰卡住誰、</text>
+    <text x="524" y="412" font-size="12">陣列大小／記憶體通道／coherence 做法各值多少</text>
+    <text x="524" y="434" font-size="12" fill="#8a5a00">沒有對過實物的數字一律標「未校準」</text>
+    <line x1="490" y1="395" x2="510" y2="395" stroke="#5b6878" stroke-width="1.5"/>
+    <text x="482" y="326" font-size="11" fill="#5b6878">trace →</text>
+  </svg>
+
+  <table>
+    <tr><th>層</th><th>用什麼做</th><th>現成的零件</th><th>要新做的</th></tr>
+    <tr><td>F 功能平台</td><td>qbox（這台已有 v7.3.0）</td><td>本專案：ISA 單一來源、isa-probe、Ubuntu 映像、負載重播；計數 plugin 要先在 qbox 的 QEMU 上驗過（§9）。<samp>open-npu</samp>：TLM 模組的包法與測試、npu-core 功能模型</td><td>qbox 上的 RVA23S64 多 hart 平台；npu-core 的記憶體映射包裝與 DMA；Linux driver；把模型編成 NPU 指令的 runtime</td></tr>
+    <tr><td>T 時間層</td><td>候選兩條，先各做短試驗（§11 Q7）</td><td><samp>open-npu</samp>：對過 RTL 的 NPU cycle 模型、ramulator2 的包裝。本專案：gem5 與 XS-GEM5 的安裝腳本、試驗 B 的寬度與面積比例</td><td>LPDDR5 設定與驗收；cache 與 coherence 模型；CPU 核心模型（就是原本的 P2）；三者的整合</td></tr>
+  </table>
+</section>
+
+<section id="findings"><h2>§5 會改變做法的六個發現</h2>
+  <div class="reader-guide">
+    <div><strong>為什麼看這段：</strong>這六點決定了「接起來就好」為什麼不成立。</div>
+    <div><strong>關注什麼：</strong>第 1、2 點影響架構結論；第 3、4 點影響功能平台的工作量；第 5、6 點影響計畫。</div>
+    <div><strong>結論：</strong>終端平台是記憶體頻寬決定的設計，NPU 的大小要重新探討，不能沿用雲端的結論。</div>
+  </div>
+  <table>
+    <tr><th>#</th><th>發現</th><th>依據</th><th>後果</th></tr>
+    <tr><td>1</td><td><strong>LPDDR5 的頻寬約是 <samp>open-npu</samp> 定案架構 DMA 寬度的五分之一，LPDDR5X 約四分之一</strong></td>
+      <td>LPDDR5 每條資料線最高 6400 Mb/s，LPDDR5X 在 JESD209-5B 的上限是 8533 Mb/s <span class="chip ok">已查證</span>（新聞稿，不是標準原文；之後有更快的產品，未查證）。64 條資料線合計是 51.2 與 68.3 GB/s <span class="chip warn">推算</span>。<samp>open-npu</samp> 定案的 DMA 合計每 cycle 256 bytes，假設 1 GHz 是 256 GB/s，配的記憶體是 2 個 HBM2 stack（一個的尖峰是 256 GB/s）；它的公式是 decode 時每 cycle 需要的 bytes 約等於陣列邊長（16×16 要 16 GB/s，128×128 要 127 GB/s，INT8、batch 1）<span class="chip ok">已查證</span>（該專案 <samp>README.zh-TW.md</samp>「記憶體頻寬」段）</td>
+      <td>4 個 64×64 在 LPDDR5 上餵不飽。LPDDR5X 的 68 GB/s 約等於合計邊長 64 的吃入量（假設 1 GHz）：1 個 64×64、2 個 32×32 或 4 個 16×16 <span class="chip warn">推算</span>。終端的陣列大小、個數、頻率、INT4 與否要重新掃描；而且這些頻寬還要分給 CPU</td></tr>
+    <tr><td>2</td><td><strong>token 速度有兩個上限：陣列每 cycle 收得下多少 weight，以及記憶體頻寬</strong></td>
+      <td><samp>open-npu</samp> 的 HBM2 模擬（Llama 3 8B、INT8、batch 1）：16×16 到 128×128 是每秒 2.1、4.2、8.3、16.5 個 token，當時只用到 HBM2 尖峰的 6%、12%、25%、50%。它的結論是 decode 卡在 weight 載入陣列的速度（一個陣列每 cycle 收一列，也就是邊長個 bytes），不是 HBM2 <span class="chip ok">已查證</span>（該專案 <samp>arch-explore/onnxim/README.md</samp> 第 165–168 行、<samp>arch-explore/bandwidth/README.md</samp> 第 25 行）。只看記憶體搬運量，一個 HBM2 stack 的上限是每秒 33.5 個（同檔第 34 行），反推每個 token 約搬 7.6 GB <span class="chip warn">推算</span>。套到 LPDDR5X 的 68 GB/s 全給 NPU：8B INT8 最多約每秒 9 個；3B INT4（約 1.5 GB，按參數量與位元數等比例縮）最多約 45 個 <span class="chip warn">推算，上限</span></td>
+      <td>陣列合計的吃入量要配得上記憶體頻寬：多了浪費 PE，少了浪費頻寬。終端的目標模型要比 8B 小，或用 INT4。npu-core 1.3 的功能已支援 INT4，但 cycle 模型只在 INT8 對過 RTL</td></tr>
+    <tr><td>3</td><td><strong>兩邊的 CPU 模擬器不是同一份 QEMU</strong></td>
+      <td>本專案的 RVA23S64 合規是建立在 QEMU 11.2.0 加 41 個修補上（<code>env/qemu</code> 的 0001 到 0041）。qbox 內含的是 Qualcomm 的 QEMU 分支 10.2.92，有 <samp>rva23s64</samp> 這個 CPU 型號；qbox 現成的 RISC-V 元件固定用 <samp>rv64</samp>，沒有選型號的參數（<samp>~/gemini/qbox/qemu-components/cpu_riscv/cpu_riscv64/include/riscv64.h</samp> 第 109 行），但它的 base class 收型號字串（同檔第 45 行），另寫一個小元件就能選<span class="chip ok">已查證</span></td>
+      <td>qbox 上的 hart 要當成未驗證：加一個選型號的小元件、重跑 isa-probe，沒過的項目要移植修補或列為具名例外。41 個修補能不能套到 10.2.92 <span class="chip bad">未查證</span>；計數 plugin 依賴其中三個（<code>0037</code> 到 <code>0039</code>，多 hart 的指令計數）</td></tr>
+    <tr><td>4</td><td><strong>npu-core 模型還不能掛在匯流排上自己讀記憶體</strong></td>
+      <td>模型的介面是函式呼叫：APB 讀寫、輸入串流一拍、輸出串流一拍，沒有時脈（<samp>~/claude/open-npu/npu-core/model/npu_core_vp.h</samp>）。npu-core 的規劃明寫 DMA、HBM 介面、多陣列整合「先不做」（<samp>npu-core/project-plan.md</samp> §2）<span class="chip ok">已查證</span></td>
+      <td>平台要在模型外面包一層：記憶體映射的暫存器、DMA（從 DRAM 讀 weight 與輸入、寫回輸出）、中斷。這一層也是 coherence 做法落地的地方（§7）</td></tr>
+    <tr><td>5</td><td><strong>沒有現成、開源、可直接用的 LPDDR5 TLM 模型</strong></td>
+      <td>ramulator2 上游支援 LPDDR5；gem5 自 2020 年有 LPDDR5 介面（含 6400 的設定）<span class="chip ok">已查證</span>。DRAMSys 的 LPDDR5 依 Accellera 簡報不在開源範圍，要另外取得授權 <span class="chip ok">已查證</span>（次級來源）。ONNXim 內含的那份 ramulator2 有沒有 LPDDR5 <span class="chip bad">未查證</span>（這台沒有它的原始碼）</td>
+      <td>LPDDR5 放在時間層，用 ramulator2 或 gem5；功能平台用平坦記憶體。<samp>open-npu</samp> 原本延後的「虛擬平台接 HBM」（P4c，用 DRAMSys）要改寫</td></tr>
+    <tr><td>6</td><td><strong>本專案最想問的問題，P1 的數據答不了</strong></td>
+      <td>P1 只有指令數；規則明定 QEMU 的數字不能回答與時間有關的問題。P1 的 4 題是「LLM 在遠端」的 agent 工作，LLM 由錄音帶重播</td>
+      <td>4 題仍可當 CPU 側的負載（工具執行那一半）；LLM 那一半要換成本機 NPU 推論，是新的負載定義</td></tr>
+  </table>
+</section>
+
+<section id="cpu"><h2>§6 CPU 與 NPU 的起始組態</h2>
+  <div class="reader-guide">
+    <div><strong>為什麼看這段：</strong>使用者 2026-12-30 陸續指出：CPU 是多核、dual-issue、不需要 multi-thread；cache 是 L1/L2/L3，對齊 Armv9 performance core；並問 NPU 是不是也要多核。</div>
+    <div><strong>關注什麼：</strong>CPU 的寬度與 cache 是分開定的；NPU 只做矩陣乘法，其餘運算落在 CPU；NPU 的陣列個數由記憶體頻寬決定。</div>
+    <div><strong>結論：</strong>原計畫的寬度級距不再適用，cache 的掃描範圍還用得上；NPU 很可能要多陣列，列為主要掃描軸。</div>
+  </div>
+  <h3>CPU</h3>
+  <table>
+    <tr><th>項目</th><th>使用者的方向</th><th>我的解讀與還沒定的部分</th></tr>
+    <tr><td>核數</td><td>multi-core</td><td>幾顆待定；P1 的計數用 8 個 hart（D10'），可以先沿用</td></tr>
+    <tr><td>寬度</td><td>dual-issue</td><td>每 cycle 最多發 2 道指令。是 in-order 還是 out-of-order 沒有講（§11 Q4）。Arm 的 dual-issue in-order 核心是 Cortex-A53、A55 這一級 <span class="chip neutral">未附出處</span></td></tr>
+    <tr><td>cache</td><td>L1/L2/L3，對齊 Armv9 performance core（取代稍早說的 L1/L2）</td><td>解讀為 Cortex-A7xx 這一級的配置：每核自己的 L1 與 L2，叢集共用 L3。公開數字：Cortex-A725 每核 L1 指令與資料各 64 KiB（另有來源寫 32 或 64）、L2 最大 1 MiB（前一代 A720 是 512 KB）；共用 L3 由 DSU-120 提供，上限各來源寫 16 或 32 MiB <span class="chip ok">已查證</span>（次級來源，沒有取得 Arm 的技術文件）。實際大小是掃描參數</td></tr>
+    <tr><td>multi-thread</td><td>不需要</td><td>解讀為不做 SMT（一顆核心一個 hart）。這就是待裁決的 O11，原本的建議也是第一代不做</td></tr>
+  </table>
+  <p><strong>要先講的不對稱：</strong>Armv9 的 performance core 本身是寬的亂序核心，不是 dual-issue <span class="chip neutral">未附出處</span>。現在的方向是「小的核心配大核的 cache」。這樣配值不值得（例如 L2 開到 1 MiB 對 dual-issue 有沒有用），要由時間層回答，所以 cache 的大小保留為掃描參數。</p>
+  <h3>對原計畫的影響</h3>
+  <table>
+    <tr><th>原計畫</th><th>現在</th></tr>
+    <tr><td><a href="../../project-plan.md">project-plan.md</a> §3.3 的級距是 4-wide、6-wide、8-wide；P3 的起始掃描是寬度 4／5／6／8、ROB 96–512、L3 每核 0.5–4 MB</td><td>寬度與 ROB 的範圍要換成 dual-issue；L1、L2、L3 的掃描留著，中心值改用上面的公開配置。D2「全新自研核心」不受影響</td></tr>
+    <tr><td>D16 參考核心是 Graviton 5</td><td>要改判。使用者已指定 cache 對齊 Armv9 performance core、寬度是 dual-issue；整顆核心的效能要和誰比，還沒有定（§11 Q4）</td></tr>
+    <tr><td>試驗 B（P2-7）量的是 4、6、8-wide 的暫存器檔與 issue queue</td><td>結論留著，但對 dual-issue 幾乎用不上</td></tr>
+    <tr><td>校準鏈的第一個錨點是既有的單發射 in-order RTL（P2-2，還沒開始，原料不在本機）；計畫原文是「只能驗證流程與 in-order 路徑，驗不到 OoO」</td><td>dual-issue 不論是 in-order 還是亂序，都沒有同級距的外部錨點；既有錨點只能驗證流程。它的上游有沒有可用的 dual-issue 組態 <span class="chip bad">未查證</span></td></tr>
+    <tr><td>O6 的 CPU 模型候選：自寫最小模型（原本傾向這個）、XS-GEM5 當外部錨點、上游 gem5</td><td>自寫仍是選項，而且 dual-issue 比原本的寬核心好寫；XS-GEM5 對準的是 6-wide 亂序核心，不適合當 dual-issue 的錨點；gem5 有可用於 RISC-V 的 in-order 模型 <span class="chip neutral">未附出處</span>，全系統加 coherence 協定能不能一起跑 <span class="chip bad">未查證</span></td></tr>
+    <tr><td>O11 SMT</td><td>有答案：不做</td></tr>
+  </table>
+  <p><strong>一個要先講的後果：</strong>npu-core 只做矩陣乘法，softmax、normalization、tokenizer、取樣與 agent 的工具執行都留在 CPU。CPU 定成 dual-issue 之後，這些工作可能比 NPU 的矩陣乘法更花時間，整體速度由 CPU 決定 <span class="chip neutral">推測</span>。這是平台要回答的第一個問題：哪些運算要搬進 NPU，CPU 要幾顆。</p>
+
+  <h3>NPU 是不是也要多核</h3>
+  <p>很可能要。這裡的「多核」指多個運算陣列，每個陣列有自己的 scratchpad、accumulator 與 DMA。</p>
+  <table>
+    <tr><th>論點</th><th>依據</th></tr>
+    <tr><td>decode 的速度由陣列合計的吃入量決定：n 個邊長 D 的陣列每 cycle 收 n × D bytes</td><td><samp>open-npu</samp> 的雲端線因此選 4 個 64×64，不是 1 個 128×128（NPU-D18）<span class="chip ok">已查證</span></td></tr>
+    <tr><td>同樣的吃入量，多個小陣列的 PE 少很多</td><td>4 個 16×16 是 1,024 個 PE，1 個 64×64 是 4,096 個，吃入量都是每 cycle 64 bytes <span class="chip warn">推算</span>。decode、batch 1 時 64×64 的 PE 利用率只有 2%（該專案 <samp>arch-explore/onnxim/README.md</samp> 第 167 行）<span class="chip ok">已查證</span></td></tr>
+    <tr><td>反方向：prefill 要大陣列</td><td>prefill 每加大一級陣列快約 4 倍（該專案 <samp>arch-explore/bandwidth/README.md</samp> 第 23 行）<span class="chip ok">已查證</span>。所以第一個 token 的時間偏好大陣列，之後每個 token 的速度偏好多陣列，要用總時間來選</td></tr>
+    <tr><td>代價：多個陣列會互搶記憶體通道</td><td><samp>open-npu</samp> 的多陣列 RTL 量到 4 個陣列互相擋住，decode 慢 16.3%，把資料位址分到不同通道才通過（NPU-D22）<span class="chip ok">已查證</span>。LPDDR5 的通道比 HBM2 少，這個問題會更明顯 <span class="chip neutral">推測</span></td></tr>
+    <tr><td>代價：整合與軟體</td><td>npu-core 的範圍目前不含多陣列整合；軟體要把工作切給各陣列；每個陣列都是一個記憶體主控，coherence 要管的對象變多（§7）</td></tr>
+    <tr><td>另一個用途</td><td>終端的 agent 可能同時跑不同的模型（LLM 加語音或影像），多陣列可以各跑各的 <span class="chip neutral">推測</span></td></tr>
+  </table>
+  <p>做法：列為掃描軸，陣列個數 1、2、4 乘上邊長 16、32、64，讓合計吃入量對齊 LPDDR5 能分給 NPU 的頻寬（§5 第 1、2 點）。</p>
+</section>
+
+<section id="coherence"><h2>§7 Coherence 架構</h2>
+  <div class="reader-guide">
+    <div><strong>為什麼看這段：</strong>使用者 2026-12-30 指出：CPU 與 NPU 共用統一記憶體，所以要做 coherence 架構。</div>
+    <div><strong>關注什麼：</strong>要哪一級的 coherence 是架構選擇；QEMU 沒有 cache，所以功能平台上看不到這個問題。</div>
+    <div><strong>結論：</strong>把「共用記憶體要有 coherence 架構」列為平台需求；哪一級、哪個協定由時間層的數據決定，同時把本專案的 O13 提前並擴大到 NPU。CPU 有共用 L3 之後，coherence 的管理就放在那一層。</div>
+  </div>
+
+  <h3>問題是什麼</h3>
+  <p>CPU 寫好的資料可能還留在 CPU 的 cache 裡，NPU 的 DMA 直接讀 DRAM 會讀到舊的；反過來，NPU 寫回 DRAM 之後，CPU 的 cache 裡可能還是舊的。<samp>open-npu</samp> 已經遇過：Gemmini 走「L2 別名」時不經過 L2，也不維持快取一致性，它的風險表寫「軟體漏掉一步就會讀到舊資料，看起來像硬體錯誤」，P5b 的做法是 CPU 完全不碰那些資料（該專案 <samp>project-plan.md</samp> 第 547、1056 行）<span class="chip ok">已查證</span>。真的軟體堆疊做不到「CPU 完全不碰」。</p>
+
+  <h3>四種做法</h3>
+  <table>
+    <tr><th>做法</th><th>內容</th><th>優點</th><th>缺點</th></tr>
+    <tr><td>C0 軟體維護</td><td>NPU 是不參與 coherence 的匯流排主控。driver 在交接前後用 <code>cbo.flush</code>、<code>cbo.inval</code> 清 cache（Zicbom 是 RVA23 的必要項目，本專案 <code>spec/isa.toml</code> 已列）</td><td>硬體最簡單；Linux 的 DMA 介面本來就支援 <span class="chip neutral">未附出處</span></td><td>每次交接都要清，資料越碎越貴；漏一步就是難查的錯；不能零拷貝共用 buffer</td></tr>
+    <tr><td>C1 I/O coherent</td><td>NPU 自己沒有 cache，但它的讀會 snoop CPU cache、寫會讓 CPU cache 失效。對應 Arm 的 ACE-Lite 或 CHI 的 RN-I <span class="chip neutral">未附出處</span>；Arm 提供共用 L3 的 DynamIQ Shared Unit 有給加速器用的 Accelerator Coherency Port <span class="chip ok">已查證</span>（次級來源），CPU 的 cache 對齊 Armv9 performance core 之後，這是最直接的對照。TileLink 上是接在 coherence 管理者之後的主控 <span class="chip neutral">推測</span></td><td>軟體不用清 cache，可以零拷貝；錯誤類型少很多</td><td>每筆 NPU 存取都要經過 snoop 或目錄，weight 串流每秒幾十 GB，全部走這條路會白付代價</td></tr>
+    <tr><td>C2 完全 coherent</td><td>NPU 有自己的 cache 並參與協定</td><td>—</td><td>npu-core 的 scratchpad 是軟體明確管理的，不是 cache；多出的驗證量沒有對應的好處。<strong>不建議</strong></td></tr>
+    <tr class="rec"><td>C3 混合（建議當起始假設）</td><td>weight 是唯讀的，走不經 snoop 的串流路徑；輸入、輸出、KV cache、指令 buffer 走 I/O coherent 路徑</td><td>大流量不付 snoop 的代價，小而頻繁的交接不用清 cache</td><td>NPU 要兩種記憶體埠；軟體要保證 weight 區沒有人寫（或寫的時候走另一條路）。<span class="chip neutral">推測</span>，要由時間層驗證</td></tr>
+  </table>
+
+  <h3>怎麼在虛擬平台上探討</h3>
+  <table>
+    <tr><th>層</th><th>看得到什麼</th><th>要做什麼</th></tr>
+    <tr><td>F 功能平台</td><td>QEMU 沒有 cache，記憶體永遠一致。<strong>漏清 cache 的軟體在這裡照樣得到正確結果</strong></td><td>(1) 計數：driver 執行了幾次 <code>cbo.*</code>、涵蓋幾個 byte，這是 C0 的軟體成本（指令數，不是時間）。(2) 加一個檢查器：記錄 CPU 寫過但還沒清的 cache line，NPU 的 DMA 讀到這些位址就報錯；植入「漏清一步」必須 FAIL</td></tr>
+    <tr><td>T 時間層</td><td>snoop、失效、清 cache 各花多少時間與頻寬；四種做法的差別</td><td>cache 階層加 coherence 協定的模型。gem5 的 Ruby 有 CHI 協定，可以把 cache 控制器關掉配置當成 DMA 的請求端 <span class="chip ok">已查證</span>（gem5 的 CHI commit 說明）。它和 RISC-V 全系統、LPDDR5 介面能不能一起用 <span class="chip bad">未查證</span>，是時間層第一個試驗</td></tr>
+  </table>
+
+  <h3>連帶要重看的兩件事</h3>
+  <ul>
+    <li><strong>位址空間</strong>：統一記憶體通常也要讓 NPU 用到應用程式的 buffer。做法是 IOMMU（共用頁表），或由 driver 配連續的固定 buffer。本專案目前把 IOMMU 列為「延後、VP 不建」（<a href="../../project-plan.md">project-plan.md</a> §4），O14 的建議也是不做。這是為伺服器 CPU IP 定的，平台方向要重看（§11 Q8）。</li>
+    <li><strong>頻寬分配</strong>：CPU 與 NPU 共用 LPDDR5 時誰先誰後。本專案 §4 已把 Ssqosid 列為「VP 先建」（QEMU 沒有這個 extension，目前只有 Spike 能試）、CBQRI 列為延後；平台上這變成主要的探討軸之一。</li>
+  </ul>
+</section>
+
+<section id="options"><h2>§8 統合方式：四個選項</h2>
+  <div class="reader-guide">
+    <div><strong>為什麼看這段：</strong>平台放在哪裡，決定哪一邊的計畫要大改、哪些零件要跨 repo 取用。</div>
+    <div><strong>關注什麼：</strong>平台要重用的檢查大多在本專案；<samp>open-npu</samp> 是公開的，本專案的目標是商用 IP（D3），沒有公開的決策。</div>
+    <div><strong>結論：</strong>建議 B，使用者已選 B。A 的邊界最乾淨，代價是第三套計畫文件與大量跨 repo 取用。</div>
+  </div>
+  <table>
+    <tr><th>選項</th><th>做法</th><th>優點</th><th>缺點</th></tr>
+    <tr><td>A 新開第三個 repo</td><td>平台 repo 以 commit 釘住兩個專案當零件；兩個專案各自只補自己那一塊</td><td>邊界最乾淨；兩邊已凍結的證據都不動；公開與不公開分得清楚；符合 D4、D5 一路「各自獨立」的做法</td><td>第三套 plan、status、檢查基礎；isa-probe、開機檢查、計數 plugin、負載重播都在本專案，平台每一步都要跨 repo 取用或複製（複製就要記出處）</td></tr>
+    <tr class="rec"><td>B 以本專案為平台主體（建議）</td><td>本專案新增平台目錄；<samp>open-npu</samp> 以 commit 釘住、只讀取用；NPU 自己的探討（LPDDR5 下的陣列大小、記憶體介面）留在 <samp>open-npu</samp> 做</td><td>平台要重用的東西大多已在這裡；一套計畫、一套檢查規則；cache 與 coherence（O13）本來就是本專案的題目；產品 RTL 放哪裡原本就還沒定（O22），不衝突</td><td>本專案的範圍從「CPU IP」變成「AP 平台」，D1、D13、D16 與 §3–§9 要改寫；本專案開始依賴另一個 repo</td></tr>
+    <tr><td>C 放進另一個專案當範例</td><td>（那個專案沒有公開）</td><td>—</td><td>—</td></tr>
+    <tr><td>D 兩個 repo 合併</td><td>合成一個</td><td>只有一個地方</td><td><samp>open-npu</samp> 已公開，且有固定雜湊、不可改寫的 commit；兩邊的規則與可公開範圍不同。<strong>不建議</strong></td></tr>
+  </table>
+  <p>不論選哪個，<strong>方向都是「不公開的取用公開的」</strong>：<samp>open-npu</samp> 不引用本專案的任何內容。</p>
+</section>
+
+<section id="changes"><h2>§9 兩個專案各自要修正什麼</h2>
+  <div class="reader-guide">
+    <div><strong>為什麼看這段：</strong>兩邊都有已裁決的決策和這個方向衝突；照規則要開新列改判，不能直接改。</div>
+    <div><strong>關注什麼：</strong>本專案是定位層級的改判；<samp>open-npu</samp> 是新增一條終端的探討線，原本雲端的結論保留。</div>
+    <div><strong>結論：</strong>本專案改判 3 個決策、提前 1 題（O13）、結 1 題（O11）；<samp>open-npu</samp> 新增 1 個階段、擴大 npu-core 的範圍、暫停 N4。</div>
+  </div>
+
+  <h3>本專案（arvinsa-riscv64）</h3>
+  <table>
+    <tr><th>項目</th><th>現在</th><th>要怎麼改</th><th>誰決定</th></tr>
+    <tr><td>D1 負載</td><td>agent 編排，LLM 推論在遠端；不追求本機推論</td><td>改判：終端裝置上的 AI，CPU 做編排與前後處理，推論在本機 NPU</td><td>已裁決（Q3）</td></tr>
+    <tr><td>D13、D37 Gate A</td><td>有具名客戶才進 P2；目前沒有，停住</td><td>平台需要時間層，那就是 P2 的內容。要嘛改判 Gate A，要嘛把平台工作定義成 P2 以外的新路線</td><td>已裁決（Q2）</td></tr>
+    <tr><td>D16 參考核心</td><td>Graviton 5（伺服器）</td><td>改判。cache 對齊 Armv9 performance core、寬度是 dual-issue（使用者已給方向）；整顆核心和誰比、in-order 或 out-of-order 待定</td><td>使用者（Q4）</td></tr>
+    <tr><td>CPU 組態</td><td>§3.3 是 4 到 8-wide 的級距；P3 掃寬度 4／5／6／8 與 L3</td><td>新增一列決策：多核、dual-issue、不做 SMT、cache 三層對齊 Armv9 performance core；§3.3 的級距與 P3 的寬度、ROB 範圍改寫（§6）</td><td>使用者已給方向</td></tr>
+    <tr><td>O11 SMT</td><td>待裁決，建議第一代不做</td><td>結案：不做</td><td>使用者已給方向</td></tr>
+    <tr><td>D3、P4–P7</td><td>最終是商用 IP；P4 以後 NOT_STARTED</td><td>不必改判，註記「目前只做虛擬平台」。試驗 C（P2-8，寫 RTL 量產能）跟著擱置</td><td>確認即可</td></tr>
+    <tr><td>O13 coherence 與匯流排</td><td>最晚 P3 決定；只談 CPU 叢集與對外匯流排，沒有談加速器</td><td>提前，並擴大到 NPU（§7）</td><td>使用者已提出需求；做法待定（Q6）</td></tr>
+    <tr><td>O6、O7 模型基底</td><td>只談 CPU 核心模型</td><td>擴大成整個平台的時間層；先做短試驗的做法不變（P2-1）</td><td>試驗後（Q7）</td></tr>
+    <tr><td>O1、§4 ISA 表</td><td>建議 RVA23S64 加 Server Platform 的 hart 規則；IOMMU、CBQRI 延後</td><td>伺服器規則不再是重點；IOMMU 與 CBQRI 要重看</td><td>IOMMU 見 Q8；其餘 E3 之前再問</td></tr>
+    <tr><td>§3 指標與級距</td><td>agents/core、tool-call 延遲；4 到 8-wide 的伺服器級距</td><td>加入終端指標：每秒 token 數、第一個 token 的時間、CPU 與 NPU 的頻寬占比。功耗在模型階段只能是估計</td><td>改判後由我起草</td></tr>
+    <tr><td>新的相依</td><td>D5：與 private-ai-cpu 互不依賴</td><td>新增一列：以 commit 釘住 <samp>open-npu</samp> 與 qbox，只讀取用，不修改對方</td><td>已裁決（Q1）</td></tr>
+    <tr><td>不用改、直接重用</td><td colspan="3"><code>spec/</code>、<code>vp/isa_probe</code>、<code>vp/boot</code>、<code>workloads/</code>、<code>flow/</code> 的檢查、<code>env/gem5.sh</code>；P1 的 4 題當 CPU 側負載。<strong>要先驗過才能用：</strong><code>env/qemu</code> 的修補是為 11.2.0 寫的；<code>vp/count</code> 依賴其中三個多 hart 計數的修補，在 qbox 的 QEMU 上都沒驗過。<a href="../../task-list.md">task-list.md</a> 另記有一則警訊：別的專案記載 qbox 上 cache plugin 的結果不可信，原因沒寫</td></tr>
+  </table>
+
+  <h3>open-npu</h3>
+  <table>
+    <tr><th>項目</th><th>現在</th><th>要怎麼改</th><th>誰決定</th></tr>
+    <tr><td>目標 3 的對象</td><td>推定是雲端推論 TPU（使用者沒有逐字確認）</td><td>加一條終端的探討線；雲端線的結論（NPU-D18、D24）保留，不改寫</td><td>使用者</td></tr>
+    <tr><td>NPU-D4 目標模型</td><td>8B LLM、INT8；ResNet-50 對照</td><td>終端線另訂模型組（建議起始範圍 1B–4B、INT4 與 INT8 都掃）</td><td>使用者</td></tr>
+    <tr><td>架構探討</td><td>HBM2、固定延遲</td><td>新增階段：用 LPDDR5 重掃陣列大小、DMA 寬度、通道數，並把「CPU 佔掉一部分頻寬」當參數。INT4 的 cycle 模型要先有校正依據</td><td>規劃後報使用者</td></tr>
+    <tr><td>npu-core 範圍</td><td>DMA、記憶體介面、多陣列整合「先不做」</td><td>模型層級加上記憶體映射包裝、DMA 與多陣列；記憶體埠的定義要能表達 §7 的做法</td><td>使用者（改 npu-core 的範圍）</td></tr>
+    <tr><td>npu-core N4、N5</td><td>正在把 1.3 版送進 RTL 產生流程，等使用者確認抽取資料</td><td>暫停；規格書與模型繼續當平台的依據</td><td>已裁決（Q5）</td></tr>
+    <tr><td>P4c 虛擬平台接 HBM</td><td>延後，原訂用 DRAMSys</td><td>由 LPDDR5 的時間層取代；DRAMSys 的 LPDDR5 不在開源範圍</td><td>隨 Q7</td></tr>
+    <tr><td>環境</td><td>qbox 路徑寫 <samp>~/claude_prjs/qbox</samp>；<samp>.work/</samp> 不在這台</td><td>路徑可用 <samp>QBOX_DIR</samp> 指定；要在這台重建才能跑 regression。這台 qbox 的版本與本機修改都和當時測的不同，14 項能不能通過 <span class="chip bad">未查證</span></td><td>不用裁決</td></tr>
+    <tr><td>不用改、直接重用</td><td colspan="3">npu-core 規格書與功能模型、<samp>vp/qbox-module</samp> 的包法與測試、<samp>arch-explore/</samp> 對過 RTL 的公式與 ONNXim 修正、ramulator2 的包裝</td></tr>
+  </table>
+</section>
+
+<section id="plan"><h2>§10 階段、工作項、檔案結構與文件規劃（草案）</h2>
+  <div class="reader-guide">
+    <div><strong>為什麼看這段：</strong>依工作準則，動工前要先給計畫、工作項、目錄與文件四樣東西討論。</div>
+    <div><strong>關注什麼：</strong>以選項 B 為前提；每個階段的出關條件都含 negative test；工期全部是推測。</div>
+    <div><strong>結論：</strong>五個階段，E0 到 E2 不需要時間層，可以先讓軟體堆疊成形。</div>
+  </div>
+
+  <h3>階段與出關條件</h3>
+  <table>
+    <tr><th>階段</th><th>內容</th><th>出關條件（草案）</th><th>工期</th></tr>
+    <tr><td>E0 起手</td><td>改判寫回兩邊的計畫文件；釘住 <samp>open-npu</samp> 與 qbox 的 commit；在這台重建 <samp>open-npu</samp> 的環境</td><td><samp>open-npu</samp> 的 regression 在這台 14 項 PASS，或逐項寫明這台 qbox 造成的差異；本專案 <code>make doc-check</code> PASS</td><td>數天 <span class="chip neutral">推測</span></td></tr>
+    <tr><td>E1 功能平台</td><td>qbox 上的 RVA23S64 多 hart 平台開 Ubuntu；npu-core 的記憶體映射包裝與 DMA；裸機矩陣乘法測試</td><td>qbox 的 hart 重跑 isa-probe，沒過的逐項有修補或具名例外；開機檢查通過；NPU 結果和 npu-core 自己的測試逐 byte 相同；植入的錯誤都 FAIL</td><td>3–6 週 <span class="chip neutral">推測</span></td></tr>
+    <tr><td>E2 軟體堆疊</td><td>Linux driver、runtime、一個小型 LLM 從 prompt 到 token 走通；計數與 coherence 檢查器</td><td>NPU 路徑的輸出和純 CPU 的參考逐 token 相同；漏清 cache 的 driver 必須被檢查器抓到；計數有已知答案測試</td><td>1–2 個月 <span class="chip neutral">推測</span></td></tr>
+    <tr><td>E3 時間層 v0</td><td>兩條候選各做短試驗後選定；LPDDR5、NPU cycle 模型、cache 與 coherence、CPU 核心模型接起來</td><td>門檻在量測前凍結；NPU 部分重現 <samp>open-npu</samp> 已對過 RTL 的點；LPDDR5 有已知答案測試；拔掉一個機制 gate 必須轉紅；沒有外部錨點的部分標「未校準」</td><td>2–4 個月 <span class="chip neutral">推測</span></td></tr>
+    <tr><td>E4 架構探討</td><td>掃描：NPU 陣列大小與個數、LPDDR5 通道與速度、coherence 做法、CPU 核數與 L1/L2 大小、哪些運算留在 CPU、頻寬分配</td><td>每個結論有 run 編號與可重跑的指令；乾淨 clone 重現前幾名敏感度；獨立的反向驗證</td><td>2–3 個月 <span class="chip neutral">推測</span></td></tr>
+  </table>
+
+  <h3>檔案結構（選項 B）</h3>
+  <table>
+    <tr><th>位置</th><th>放什麼</th><th>何時建</th></tr>
+    <tr><td>本專案 <samp>platform/</samp>（新的頂層目錄）</td><td>qbox 平台設定、NPU 的 TLM 包裝與 DMA、coherence 檢查器、平台的開機與 regression、裸機測試</td><td>E1</td></tr>
+    <tr><td>本專案 <samp>sw/npu/</samp></td><td>Linux driver、runtime、模型轉換工具</td><td>E2</td></tr>
+    <tr><td>本專案 <samp>model/</samp>（計畫 §8 原本就規劃給 P2）</td><td>時間層：CPU 核心、cache 與 coherence、LPDDR5、NPU cycle 模型的整合與掃描</td><td>E3</td></tr>
+    <tr><td>本專案 <code>workloads/</code></td><td>新增終端負載的定義與重播（本機 LLM 加 agent 工具）</td><td>E2</td></tr>
+    <tr><td>本專案 <code>env/</code></td><td>qbox 與 <samp>open-npu</samp> 的版本釘選與環境檢查</td><td>E0</td></tr>
+    <tr><td><samp>open-npu</samp> <samp>arch-explore/lpddr5/</samp></td><td>終端線：LPDDR5 下的陣列大小、DMA、通道掃描；INT4 的校正</td><td>E3 之前</td></tr>
+    <tr><td><samp>open-npu</samp> <samp>npu-core/</samp></td><td>規格書補記憶體埠；模型補記憶體映射與 DMA 的包裝（平台只取用，不改）</td><td>E1</td></tr>
+  </table>
+
+  <h3>文件規劃</h3>
+  <table>
+    <tr><th>文件</th><th>用途</th><th>何時</th></tr>
+    <tr><td><code>project-plan.md</code>、<code>status.md</code>、<code>task-list.md</code>、<code>README.md</code></td><td>改判、新階段、新工作項、新定位</td><td>裁決後立刻</td></tr>
+    <tr><td><samp>docs/arch/platform.md</samp></td><td>平台的 memory map、中斷、各模型的邊界與已知不準之處</td><td>E1</td></tr>
+    <tr><td><samp>docs/arch/coherence.md</samp></td><td>§7 的做法、協定候選、檢查器的規則、時間層怎麼建模</td><td>E1 起草，E4 定案</td></tr>
+    <tr><td><samp>docs/workloads-edge.md</samp></td><td>終端負載、指標定義、量測方法；門檻在量測前凍結</td><td>E2 開始前</td></tr>
+    <tr><td><code>docs/arch/perf-model.md</code>（原本就規劃）</td><td>時間層的假設與校準誤差</td><td>E3</td></tr>
+    <tr><td><code>docs/provenance.md</code></td><td>從 <samp>open-npu</samp> 取用或複製的每個檔案</td><td>第一次取用時</td></tr>
+    <tr><td><samp>open-npu</samp> 的 <samp>project-plan.md</samp>、<samp>status.md</samp>、兩份 README</td><td>終端線的決策與階段</td><td>裁決後立刻</td></tr>
+  </table>
+</section>
+
+<section id="decisions"><h2>§11 待裁決事項</h2>
+  <div class="reader-guide">
+    <div><strong>為什麼看這段：</strong>Q1、Q2、Q3、Q5 不決定，兩邊的計畫文件都不能改；這四題已在 2026-12-30 裁決。</div>
+    <div><strong>關注什麼：</strong>Q1、Q2、Q3、Q5 擋住起手；其餘可以到對應階段再定。使用者已給方向的兩項（coherence、CPU 組態）不在表裡，寫回時直接記成決策。</div>
+    <div><strong>結論：</strong>每題第一個選項是建議；編號在寫回計畫文件時才配。</div>
+  </div>
+  <table>
+    <tr><th>#</th><th>題目</th><th>選項</th><th>最晚</th></tr>
+    <tr><td>Q1</td><td>平台放在哪裡</td><td>B 本專案為主體（建議）／A 新 repo／C 放進 private-vp／D 合併（不建議）。優缺點見 §8</td><td>現在</td></tr>
+    <tr><td>Q2</td><td>Gate A 怎麼處理</td><td>(a) 只做虛擬平台的探討不受 Gate A 限制，寫 RTL 之前仍要有具名客戶（建議）；(b) 維持原判，先找到客戶；(c) 取消 Gate A</td><td>現在</td></tr>
+    <tr><td>Q3</td><td>負載怎麼重新定義</td><td>(a) 終端的 agent：CPU 編排加本機 NPU 推論（建議，P1 的 4 題可沿用為 CPU 側）；(b) 只看裝置上的推論（LLM、影像）；(c) 兩種都要</td><td>現在</td></tr>
+    <tr><td>Q4</td><td>dual-issue 的核心是 in-order 還是 out-of-order，整顆核心的效能和誰比（D16 的改判）</td><td>(a) 兩種都放進時間層，由 E4 的數據決定（建議）；(b) in-order，對標 Cortex-A53、A55 這一級，模型最簡單（同級距的外部錨點一樣沒有）；(c) out-of-order，單核較快，模型與日後的驗證都較重</td><td>E3 之前</td></tr>
+    <tr><td>Q5</td><td>npu-core 的 N4（送進 RTL 產生流程）</td><td>(a) 暫停，和「先不做 RTL」一致（建議）；(b) 繼續，和平台平行進行</td><td>現在</td></tr>
+    <tr><td>Q6</td><td>coherence 以哪一種為基準</td><td>(a) 四種都建模，以 C3 混合為起始假設，由 E4 的數據決定（建議）；(b) 直接選 C1；(c) 直接選 C0</td><td>E4</td></tr>
+    <tr><td>Q7</td><td>時間層的基底</td><td>(a) 兩條各做短試驗再定（建議）：gem5 全系統（CPU、Ruby CHI、LPDDR5）對 trace 驅動（ramulator2 加 NPU cycle 模型加簡化的 cache）；(b) 直接用 gem5；(c) 直接做 trace 驅動</td><td>E3 開頭</td></tr>
+    <tr><td>Q8</td><td>IOMMU 與共用位址空間要不要進平台</td><td>(a) E2 先用 driver 配的固定 buffer，E2 結束時再定（建議）；(b) 一開始就建</td><td>E2 結束</td></tr>
+    <tr><td>Q9</td><td>平台的結果能不能公開</td><td>(a) NPU 自己的探討照 <samp>open-npu</samp> 的規則公開，平台整體留在本專案不公開（建議）；(b) 全部公開；(c) 全部不公開</td><td>E1</td></tr>
+    <tr><td>Q10</td><td>終端的起始掃描範圍</td><td>建議值：LLM 1B–4B、INT4 與 INT8；LPDDR5X-8533、32 與 64 條資料線；記憶體 8–16 GB；CPU 4 與 8 顆，L1、L2、L3 以 Cortex-A7xx 的公開配置為中心；NPU 陣列 1、2、4 個，邊長 16、32、64。<span class="chip neutral">建議值</span>，不是決定</td><td>E3 之前</td></tr>
+  </table>
+  <h3>裁決結果（2026-12-30）</h3>
+  <table>
+    <tr><th>題目</th><th>結果</th><th>寫回哪裡</th></tr>
+    <tr><td>Q1 平台放在哪裡</td><td>B：以本專案為主體</td><td>D41</td></tr>
+    <tr><td>Q2 Gate A</td><td>(a)：只做虛擬平台的探討不受限；寫產品 RTL 之前仍要有具名客戶</td><td>D13'、D37'</td></tr>
+    <tr><td>Q3 負載</td><td>(a)：終端的 agent，CPU 編排加本機 NPU 推論</td><td>D1'</td></tr>
+    <tr><td>Q5 npu-core 的 N4</td><td>(a)：暫停</td><td><samp>open-npu</samp> 的決策表（NPU-D27）</td></tr>
+    <tr><td>先只做虛擬平台，不做 RTL</td><td>使用者在提出構想時指定</td><td>D42</td></tr>
+    <tr><td>共用記憶體要有 coherence 架構</td><td>使用者指定；做法待定（Q6）</td><td>D43</td></tr>
+    <tr><td>CPU：多核、dual-issue、不做 SMT；cache 三層對齊 Armv9 performance core</td><td>使用者指定</td><td>D44</td></tr>
+    <tr><td>Q4 核心型態與參考核心</td><td>使用者指定：對標 Cortex-A725，前端循序、後端亂序；寬度仍是 dual-issue。這是表列選項以外的答案，§6 與 Q4 的文字寫於這個答案之前</td><td>D16'</td></tr>
+    <tr><td>§10 的階段草案</td><td>照草案改寫計畫</td><td>D45</td></tr>
+    <tr><td>只做大核、不做小核</td><td>使用者指定；追問後選定寬度也對齊 Cortex-A725，<strong>取消 dual-issue</strong>。§1、§6、§9、§12 裡以 dual-issue 為前提的分析（小核心配大核的 cache、既有錨點不適用、整體卡在 CPU）寫於這個答案之前，以計畫文件為準</td><td>D44'</td></tr>
+  </table>
+</section>
+
+<section id="risks"><h2>§12 風險</h2>
+  <div class="reader-guide">
+    <div><strong>為什麼看這段：</strong>哪些事會讓這條路做到一半走不下去。</div>
+    <div><strong>關注什麼：</strong>前三項都和「沒有實物可以對照」有關。</div>
+    <div><strong>結論：</strong>最大的風險是時間層沒有外部錨點，結論只能是相對比較。</div>
+  </div>
+  <table>
+    <tr><th>風險</th><th>影響</th><th>處理</th></tr>
+    <tr><td>時間層沒有實物可以對照</td><td>NPU 有 Gemmini RTL 當錨點；CPU 核心、LPDDR5、coherence 都沒有。絕對數字不可信</td><td>只報相對比較，其餘標「未校準」；要不要量一台現成的終端裝置當錨點，屬於 D7、D12 的改判，之後再問</td></tr>
+    <tr><td>NPU 的 cycle 模型在終端的條件下沒驗過</td><td>它對過的是 INT8、HBM2 或固定延遲、Gemmini 的結構；LPDDR5 與 INT4 都在範圍外</td><td>先在 <samp>open-npu</samp> 補校正依據；沒有的話，INT4 的結論標推測</td></tr>
+    <tr><td>qbox 的 hart 不合規的項目比預期多</td><td>41 個修補是為 11.2.0 寫的，移植量未知</td><td>E1 先跑 isa-probe 量出差距，再決定移植、列例外，或升級 qbox 的 QEMU</td></tr>
+    <tr><td>整體速度卡在 dual-issue 的 CPU，不在 NPU</td><td>NPU 與記憶體怎麼調都沒有用；平台的結論變成「CPU 太小」</td><td>E2 就分開計數 CPU 與 NPU 各做了多少；E4 把「哪些運算搬進 NPU」與核數一起掃</td></tr>
+    <tr><td>軟體堆疊的工作量被低估</td><td>driver、runtime、模型轉換都是從零開始；NPU 只有矩陣乘法，softmax、normalization 要留在 CPU</td><td>E2 先走通一個最小的模型，再決定要不要接現成的推論框架</td></tr>
+    <tr><td>gem5 的 Ruby CHI、RISC-V 全系統、LPDDR5 三者湊不起來</td><td>coherence 的時間模型要自己寫</td><td>Q7 的短試驗先回答這一題</td></tr>
+    <tr><td>範圍擴大</td><td>一個人加 AI 同時顧 CPU、NPU、記憶體、軟體四塊</td><td>E1、E2 不做任何效能結論；每個階段有出關紀錄才往下</td></tr>
+    <tr><td>授權邊界</td><td>qbox 連結的 QEMU 是 GPLv2；<samp>open-npu</samp> 是公開的</td><td>沿用 O14 的處理；只做「不公開的取用公開的」</td></tr>
+  </table>
+</section>
+
+<section id="appendix"><h2>§13 附錄：出處</h2>
+  <details><summary>這次讀過的檔案</summary>
+    <table>
+      <tr><th>內容</th><th>位置</th></tr>
+      <tr><td>本專案的決策、待裁決、Phase、目錄與文件規劃</td><td><code>project-plan.md</code> §1、§2、§3、§4、§5、§6、§8、§9；<code>status.md</code>；<code>task-list.md</code>；<code>docs/analysis/2026-12-25_research-findings.md</code>（既有錨點的組態）</td></tr>
+      <tr><td>工具版本</td><td><code>env/versions.mk</code></td></tr>
+      <tr><td>open-npu 的現況與數字</td><td><samp>~/claude/open-npu/README.zh-TW.md</samp>、<samp>status.md</samp>、<samp>project-plan.md</samp> §1、§2、§3、§4、§5、<samp>toolchain.md</samp>、<samp>arch-explore/bandwidth/README.md</samp>、<samp>arch-explore/onnxim/README.md</samp></td></tr>
+      <tr><td>虛擬平台 demo 的架構與限制</td><td><samp>~/claude/open-npu/vp/README.md</samp></td></tr>
+      <tr><td>npu-core 的範圍、進度與模型介面</td><td><samp>~/claude/open-npu/npu-core/project-plan.md</samp>、<samp>status.md</samp>、<samp>model/npu_core_vp.h</samp></td></tr>
+      <tr><td>qbox 的版本、QEMU 版本與 RISC-V 元件</td><td><samp>~/gemini/qbox</samp>：<samp>git describe --tags --dirty</samp> 是 v7.3.0-dirty（兩個檔有未提交的修改）；<samp>build/_deps/libqemu-src/VERSION</samp> 是 10.2.92；<samp>target/riscv/cpu.c</samp> 第 2196 行是 rva23s64 這個 profile 的名稱，CPU 型號定義在同檔第 3377 行；<samp>qemu-components/cpu_riscv/cpu_riscv64/include/riscv64.h</samp> 第 45、109 行</td></tr>
+      
+    </table>
+  </details>
+  <details><summary>公開來源</summary>
+    <ul>
+      <li>LPDDR5 與 LPDDR5X 的速度：<a href="https://www.businesswire.com/news/home/20210728005691/en/JEDEC-Publishes-New-and-Updated-Standards-for-Low-Power-Memory-Devices-Used-in-5G-and-AI-Applications">JEDEC 2021-07-28 新聞稿</a>、<a href="https://www.notebookcheck.net/JEDEC-introduces-the-LPDDR5X-standard-with-speeds-up-to-8533-MT-s.552672.0.html">Notebookcheck</a>（後者寫 8533 時 68.26 GB/s）</li>
+      <li>ramulator2 支援的標準：<a href="https://github.com/CMU-SAFARI/ramulator2">CMU-SAFARI/ramulator2</a>、<a href="https://arxiv.org/abs/2308.11030">arXiv 2308.11030</a></li>
+      <li>DRAMSys 的授權範圍：<a href="https://github.com/tukl-msd/DRAMSys">tukl-msd/DRAMSys</a>、<a href="https://workspace.accellera.org/document/dl/13497">Accellera 簡報</a>（次級來源，現況要再向 Fraunhofer 確認）</li>
+      <li>gem5 的 LPDDR5 介面：<a href="https://gem5.googlesource.com/public/gem5/+/master/src/mem/DRAMInterface.py">DRAMInterface.py</a>、<a href="https://gem5.googlesource.com/public/gem5-website/+/refs/heads/stable/_posts/2020-05-29-memory-controller.md">2020-05-29 的說明</a></li>
+      <li>Cortex-A725 與 DSU-120 的 cache：<a href="https://fuse.wikichip.org/?p=7829">WikiChip Fuse：Cortex-A725</a>、<a href="https://www.arm.com/products/silicon-ip-cpu/cortex-a/cortex-a725">Arm 產品頁</a>、<a href="https://www.semiaccurate.com/2024/06/11/arm-outs-their-new-ip-lineup-for-2024/">SemiAccurate</a>（L3 上限寫 16 MB，其他來源寫 32 MiB）</li>
+      <li>DynamIQ Shared Unit 的 Accelerator Coherency Port：<a href="https://fuse.wikichip.org/?p=5270">WikiChip Fuse：DSU-110</a></li>
+      <li>gem5 的 CHI 協定與 DMA 請求端：<a href="https://gem5.googlesource.com/public/gem5/+/b13b4850951b4507cabee27a8c2a748c93a20daf">configs,mem-ruby: CHI-based Ruby protocol</a></li>
+    </ul>
+  </details>
+  <details><summary>反向驗證的結果</summary>
+    <p>一個獨立的 agent 只讀地對照原始檔與公開來源，找到 2 項重大、13 項次要，都已修正。兩項重大的是：(1) 原稿把 <samp>open-npu</samp> 的 token 速度說成由記憶體頻寬決定，原始檔寫的是卡在 weight 載入陣列的速度，§5 第 2 點已改寫；(2) 原稿說 CPU 定成 dual-issue 之後既有的 in-order 錨點「直接可用」，但那個錨點是單發射的，§6 已改寫。它沒能查的：JEDEC、AMBA 與 Arm 核心的規格原文；需要實際執行才知道的事（這台的 qbox 能否跑過 <samp>open-npu</samp> 的 regression、41 個修補能否套到 10.2.92）。使用者之後追加的兩點（NPU 多陣列、cache 對齊 Armv9 performance core）是驗證之後才寫的，沒有經過這一輪。</p>
+  </details>
+  <details><summary>這份報告沒有做的事</summary>
+    <ul>
+      <li>沒有編譯或執行 qbox、<samp>open-npu</samp>、gem5；「能不能一起用」的項目都標了未查證。</li>
+      <li>Arm 核心的數字只查了次級來源，沒有取得技術文件；也沒有查終端裝置實際的 LPDDR5 設定；§5 的頻寬是由每條資料線的速度乘出來的尖峰值，實際可用的比這個低。</li>
+      <li>沒有評估功耗與面積；虛擬平台階段也給不出可信的數字。</li>
+      <li>工期全部是推測。</li>
+    </ul>
+  </details>
+</section>
+
+<a href="#toc" class="back-to-top">↑ 目錄</a>
+</body>
+</html>

@@ -1,0 +1,20 @@
+target/riscv: svinval in vu mode is a virtual instruction
+
+Taken on 2026-12-30 from the sources of QEMU 11.2.0, which has it; 11.0.50 does not. GPL-2.0-or-later, as the files that it changes.
+
+The instructions of Svinval in VU-mode raised an illegal-instruction exception.
+
+diff --git a/target/riscv/insn_trans/trans_svinval.c.inc b/target/riscv/insn_trans/trans_svinval.c.inc
+index 4614c14..1341beb 100644
+--- a/target/riscv/insn_trans/trans_svinval.c.inc
++++ b/target/riscv/insn_trans/trans_svinval.c.inc
+@@ -25,6 +25,9 @@
+ /* Test if priv level is M or S. */
+ #define REQUIRE_PRIV_MS(ctx) do {          \
+     if (ctx->priv == PRV_U) {              \
++        if (ctx->virt_enabled) {           \
++            ctx->virt_inst_excp = true;    \
++        }                                  \
+         return false;                      \
+     }                                      \
+ } while (0)

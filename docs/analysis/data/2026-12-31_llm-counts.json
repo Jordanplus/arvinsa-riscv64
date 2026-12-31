@@ -1,0 +1,726 @@
+{
+ "whole-int8": {
+  "bits": 8,
+  "layers": "all",
+  "DIM": 64,
+  "tokens of the prompt": 145,
+  "tokens of the answer": 9,
+  "jobs": 8381,
+  "times it slept": 133796,
+  "commands": {
+   "prompt": {
+    "LOAD": [
+     79425,
+     38241872
+    ],
+    "MATMUL": [
+     583648,
+     16063840
+    ],
+    "STORE": [
+     33510,
+     1020678
+    ],
+    "refused": 0
+   },
+   "answer": {
+    "LOAD": [
+     159624,
+     75928192
+    ],
+    "MATMUL": [
+     1185536,
+     1207040
+    ],
+    "STORE": [
+     70960,
+     79920
+    ],
+    "refused": 0
+   }
+  },
+  "memory": {
+   "before and after, other": {
+    "read": 0,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 0,
+    "cbo.flush": 16384,
+    "cbo.zero": 807616
+   },
+   "loading, other": {
+    "read": 0,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 0,
+    "cbo.flush": 0,
+    "cbo.zero": 18942720
+   },
+   "prompt, other": {
+    "read": 0,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 0,
+    "cbo.flush": 0,
+    "cbo.zero": 403648
+   },
+   "prompt, inputs": {
+    "read": 56857600,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 888400,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "prompt, outputs": {
+    "read": 0,
+    "written": 261293568,
+    "cbo.inval": 4082712,
+    "cbo.clean": 4082712,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "prompt, weights": {
+    "read": 2357592064,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 36837376,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "prompt, keys and values": {
+    "read": 33030144,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 516096,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "answer, other": {
+    "read": 0,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 0,
+    "cbo.flush": 0,
+    "cbo.zero": 311296
+   },
+   "answer, inputs": {
+    "read": 3448832,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 53888,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "answer, outputs": {
+    "read": 0,
+    "written": 20459520,
+    "cbo.inval": 319680,
+    "cbo.clean": 319680,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "answer, weights": {
+    "read": 4767875072,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 74498048,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "answer, keys and values": {
+    "read": 88080384,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 1376256,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   }
+  },
+  "registers": {
+   "before and after, 0x1000": [
+    1,
+    0
+   ],
+   "before and after, 0x1004": [
+    0,
+    1
+   ],
+   "loading, 0x1000": [
+    1,
+    0
+   ],
+   "loading, 0x1004": [
+    0,
+    1
+   ],
+   "loading, 0x100c": [
+    0,
+    1
+   ],
+   "prompt, 0x0": [
+    0,
+    696583
+   ],
+   "prompt, 0x4": [
+    0,
+    696583
+   ],
+   "prompt, 0x8": [
+    0,
+    696583
+   ],
+   "prompt, 0xc": [
+    116796,
+    0
+   ],
+   "prompt, 0x10": [
+    3221,
+    0
+   ],
+   "prompt, 0x1008": [
+    45057,
+    45049
+   ],
+   "prompt, 0x1010": [
+    0,
+    36731
+   ],
+   "prompt, 0x1014": [
+    0,
+    36731
+   ],
+   "prompt, 0x1018": [
+    0,
+    36731
+   ],
+   "prompt, 0x1020": [
+    0,
+    3221
+   ],
+   "prompt, 0x1024": [
+    0,
+    3221
+   ],
+   "prompt, 0x1028": [
+    0,
+    3221
+   ],
+   "prompt, 0x1030": [
+    0,
+    37635
+   ],
+   "answer, 0x0": [
+    0,
+    1416120
+   ],
+   "answer, 0x4": [
+    0,
+    1416120
+   ],
+   "answer, 0x8": [
+    0,
+    1416120
+   ],
+   "answer, 0xc": [
+    235846,
+    0
+   ],
+   "answer, 0x10": [
+    5160,
+    0
+   ],
+   "answer, 0x1008": [
+    89672,
+    89646
+   ],
+   "answer, 0x1010": [
+    0,
+    76120
+   ],
+   "answer, 0x1014": [
+    0,
+    76120
+   ],
+   "answer, 0x1018": [
+    0,
+    76120
+   ],
+   "answer, 0x1020": [
+    0,
+    5160
+   ],
+   "answer, 0x1024": [
+    0,
+    5160
+   ],
+   "answer, 0x1028": [
+    0,
+    5160
+   ],
+   "answer, 0x1030": [
+    0,
+    77080
+   ]
+  },
+  "instructions": {
+   "answer": {
+    "kernel: other threads": 200971,
+    "kernel: idle": 913925634,
+    "firmware": 149272856,
+    "timer interrupts": 5212133,
+    "kernel: for the program": 975699324,
+    "program: npu_matmul": 206197368,
+    "program: npu_pack": 7746816,
+    "program: quantize": 56524175,
+    "program: linear": 91344376,
+    "program: attention": 38746097,
+    "program: rms": 15113728,
+    "program: rotate": 5935104,
+    "program: feed": 24788046,
+    "program: forward": 3287016,
+    "program: load": 0,
+    "program: main": 105,
+    "program: rest": 196080
+   },
+   "before and after": {
+    "firmware": 46080819,
+    "kernel: other threads": 176467894,
+    "timer interrupts": 3249698,
+    "kernel: idle": 324209805,
+    "program: npu_matmul": 0,
+    "program: npu_pack": 0,
+    "program: quantize": 0,
+    "program: linear": 0,
+    "program: attention": 0,
+    "program: rms": 0,
+    "program: rotate": 0,
+    "program: feed": 0,
+    "program: forward": 0,
+    "program: load": 0,
+    "program: main": 199,
+    "program: rest": 1641,
+    "kernel: for the program": 378597936
+   },
+   "choosing": {
+    "firmware": 1688,
+    "kernel: idle": 34474,
+    "kernel: for the program": 187305,
+    "timer interrupts": 30748,
+    "kernel: other threads": 8104,
+    "program: npu_matmul": 0,
+    "program: npu_pack": 0,
+    "program: quantize": 0,
+    "program: linear": 0,
+    "program: attention": 0,
+    "program: rms": 0,
+    "program: rotate": 0,
+    "program: feed": 0,
+    "program: forward": 0,
+    "program: load": 0,
+    "program: main": 20511540,
+    "program: rest": 5010
+   },
+   "loading": {
+    "firmware": 1753796,
+    "kernel: other threads": 556594,
+    "kernel: idle": 1603555,
+    "timer interrupts": 5633507,
+    "program: npu_matmul": 0,
+    "program: npu_pack": 2991337406,
+    "program: quantize": 0,
+    "program: linear": 0,
+    "program: attention": 0,
+    "program: rms": 0,
+    "program: rotate": 0,
+    "program: feed": 0,
+    "program: forward": 0,
+    "program: load": 19869,
+    "program: main": 12,
+    "program: rest": 16004,
+    "kernel: for the program": 427536302
+   },
+   "prompt": {
+    "kernel: other threads": 577395,
+    "firmware": 75162502,
+    "kernel: idle": 460801923,
+    "timer interrupts": 11417806,
+    "program: npu_matmul": 1704575711,
+    "program: npu_pack": 45703840,
+    "program: quantize": 961973068,
+    "program: linear": 1201442939,
+    "program: attention": 429463756,
+    "program: rms": 271941488,
+    "program: rotate": 107573760,
+    "program: feed": 449013733,
+    "program: forward": 59845978,
+    "program: load": 0,
+    "program: main": 204,
+    "program: rest": 122819,
+    "kernel: for the program": 539246534
+   }
+  }
+ },
+ "whole-int4": {
+  "bits": 4,
+  "layers": "all",
+  "DIM": 64,
+  "tokens of the prompt": 145,
+  "tokens of the answer": 9,
+  "jobs": 8381,
+  "times it slept": 132622,
+  "commands": {
+   "prompt": {
+    "LOAD": [
+     45825,
+     21038672
+    ],
+    "MATMUL": [
+     583648,
+     16063840
+    ],
+    "STORE": [
+     33510,
+     8036358
+    ],
+    "refused": 0
+   },
+   "answer": {
+    "LOAD": [
+     105864,
+     48403072
+    ],
+    "MATMUL": [
+     1185536,
+     1207040
+    ],
+    "STORE": [
+     70960,
+     466992
+    ],
+    "refused": 0
+   }
+  },
+  "memory": {
+   "before and after, other": {
+    "read": 0,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 0,
+    "cbo.flush": 16384,
+    "cbo.zero": 791360
+   },
+   "loading, other": {
+    "read": 0,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 0,
+    "cbo.flush": 0,
+    "cbo.zero": 15689088
+   },
+   "prompt, other": {
+    "read": 0,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 0,
+    "cbo.flush": 0,
+    "cbo.zero": 443264
+   },
+   "prompt, inputs": {
+    "read": 56857600,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 888400,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "prompt, outputs": {
+    "read": 0,
+    "written": 2057307648,
+    "cbo.inval": 32145432,
+    "cbo.clean": 32145432,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "prompt, weights": {
+    "read": 1256587264,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 19634176,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "prompt, keys and values": {
+    "read": 33030144,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 516096,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "answer, other": {
+    "read": 0,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 0,
+    "cbo.flush": 0,
+    "cbo.zero": 311296
+   },
+   "answer, inputs": {
+    "read": 3448832,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 53888,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "answer, outputs": {
+    "read": 0,
+    "written": 119549952,
+    "cbo.inval": 1867968,
+    "cbo.clean": 1867968,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "answer, weights": {
+    "read": 3006267392,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 46972928,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   },
+   "answer, keys and values": {
+    "read": 88080384,
+    "written": 0,
+    "cbo.inval": 0,
+    "cbo.clean": 1376256,
+    "cbo.flush": 0,
+    "cbo.zero": 0
+   }
+  },
+  "registers": {
+   "before and after, 0x1000": [
+    1,
+    0
+   ],
+   "before and after, 0x1004": [
+    0,
+    1
+   ],
+   "loading, 0x1000": [
+    1,
+    0
+   ],
+   "loading, 0x1004": [
+    0,
+    1
+   ],
+   "loading, 0x100c": [
+    0,
+    1
+   ],
+   "prompt, 0x0": [
+    0,
+    662983
+   ],
+   "prompt, 0x4": [
+    0,
+    662983
+   ],
+   "prompt, 0x8": [
+    0,
+    662983
+   ],
+   "prompt, 0xc": [
+    115908,
+    0
+   ],
+   "prompt, 0x10": [
+    3221,
+    0
+   ],
+   "prompt, 0x1008": [
+    44556,
+    44543
+   ],
+   "prompt, 0x1010": [
+    0,
+    36731
+   ],
+   "prompt, 0x1014": [
+    0,
+    36731
+   ],
+   "prompt, 0x1018": [
+    0,
+    36731
+   ],
+   "prompt, 0x1020": [
+    0,
+    3221
+   ],
+   "prompt, 0x1024": [
+    0,
+    3221
+   ],
+   "prompt, 0x1028": [
+    0,
+    3221
+   ],
+   "prompt, 0x1030": [
+    0,
+    37201
+   ],
+   "answer, 0x0": [
+    0,
+    1362360
+   ],
+   "answer, 0x4": [
+    0,
+    1362360
+   ],
+   "answer, 0x8": [
+    0,
+    1362360
+   ],
+   "answer, 0xc": [
+    234461,
+    0
+   ],
+   "answer, 0x10": [
+    5160,
+    0
+   ],
+   "answer, 0x1008": [
+    88821,
+    88811
+   ],
+   "answer, 0x1010": [
+    0,
+    76120
+   ],
+   "answer, 0x1014": [
+    0,
+    76120
+   ],
+   "answer, 0x1018": [
+    0,
+    76120
+   ],
+   "answer, 0x1020": [
+    0,
+    5160
+   ],
+   "answer, 0x1024": [
+    0,
+    5160
+   ],
+   "answer, 0x1028": [
+    0,
+    5160
+   ],
+   "answer, 0x1030": [
+    0,
+    76405
+   ]
+  },
+  "instructions": {
+   "answer": {
+    "kernel: other threads": 288299,
+    "kernel: idle": 907757190,
+    "firmware": 147884675,
+    "timer interrupts": 5995635,
+    "kernel: for the program": 848255488,
+    "program: npu_matmul": 569344824,
+    "program: npu_pack": 7746816,
+    "program: quantize": 56523332,
+    "program: linear": 289525240,
+    "program: attention": 38745984,
+    "program: rms": 15113728,
+    "program: rotate": 5935104,
+    "program: feed": 24788045,
+    "program: forward": 3287016,
+    "program: load": 0,
+    "program: main": 105,
+    "program: rest": 196080
+   },
+   "before and after": {
+    "firmware": 45464511,
+    "kernel: other threads": 178124656,
+    "timer interrupts": 3535349,
+    "kernel: idle": 329708582,
+    "program: npu_matmul": 0,
+    "program: npu_pack": 0,
+    "program: quantize": 0,
+    "program: linear": 0,
+    "program: attention": 0,
+    "program: rms": 0,
+    "program: rotate": 0,
+    "program: feed": 0,
+    "program: forward": 0,
+    "program: load": 0,
+    "program: main": 199,
+    "program: rest": 1659,
+    "kernel: for the program": 377644375
+   },
+   "choosing": {
+    "timer interrupts": 41352,
+    "firmware": 6074,
+    "kernel: for the program": 190305,
+    "kernel: idle": 37652,
+    "kernel: other threads": 24915,
+    "program: npu_matmul": 0,
+    "program: npu_pack": 0,
+    "program: quantize": 0,
+    "program: linear": 0,
+    "program: attention": 0,
+    "program: rms": 0,
+    "program: rotate": 0,
+    "program: feed": 0,
+    "program: forward": 0,
+    "program: load": 0,
+    "program: main": 20511539,
+    "program: rest": 4920
+   },
+   "loading": {
+    "kernel: other threads": 1071468,
+    "firmware": 2507279,
+    "kernel: idle": 2638668,
+    "timer interrupts": 16757127,
+    "program: npu_matmul": 0,
+    "program: npu_pack": 10477137854,
+    "program: quantize": 0,
+    "program: linear": 0,
+    "program: attention": 0,
+    "program: rms": 0,
+    "program: rotate": 0,
+    "program: feed": 0,
+    "program: forward": 0,
+    "program: load": 19863,
+    "program: main": 12,
+    "program: rest": 16200,
+    "kernel: for the program": 302416107
+   },
+   "prompt": {
+    "firmware": 74418282,
+    "timer interrupts": 26957779,
+    "kernel: idle": 457565490,
+    "program: npu_matmul": 8529185111,
+    "program: npu_pack": 45703840,
+    "program: quantize": 961965465,
+    "program: linear": 4793471099,
+    "program: attention": 429463663,
+    "program: rms": 271941488,
+    "program: rotate": 107573760,
+    "program: feed": 449013737,
+    "program: forward": 59845978,
+    "program: load": 0,
+    "program: main": 204,
+    "program: rest": 122855,
+    "kernel: other threads": 1277602,
+    "kernel: for the program": 628055045
+   }
+  }
+ }
+}

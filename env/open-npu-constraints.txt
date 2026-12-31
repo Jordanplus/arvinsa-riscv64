@@ -1,0 +1,2 @@
+# for pip, by PIP_CONSTRAINT: open-npu pins TensorFlow 2.22.1 only, which cannot be imported with numpy 2.6.0
+numpy==2.5.5

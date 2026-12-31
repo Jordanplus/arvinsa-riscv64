@@ -1,0 +1,234 @@
+{
+ "date": "2026-12-25",
+ "what": "Retired instructions of six small programs in Ubuntu 26.04 on QEMU, counted by perf_event_open in the guest, for the replay error (O18). Not an agent load.",
+ "qemu": "11.2.0 -M virt, level server of spec/isa.toml, -m 2G -icount shift=0,sleep=off -seed <seed> -rtc base=2026-12-25T00:00:00,clock=vm; triggers on",
+ "guest": "cloud-init, snapd and apparmor off; started by systemd.run on the kernel command line; page cache as the programs leave it",
+ "counting": "PERF_COUNT_HW_INSTRUCTIONS with inherit and enable_on_exec, once with exclude_kernel and once more with exclude_user, because QEMU has one counter per event. alone and beside: the same program without and with a busy loop on another hart",
+ "programs": {
+  "sha": [
+   "sh",
+   "-c",
+   "head -c 3000000 /usr/bin/python3.14 | sha256sum"
+  ],
+  "python": [
+   "python3",
+   "-c",
+   "d={str(i):i for i in range(60000)}; print(sum(d.values()))"
+  ],
+  "json": [
+   "python3",
+   "-c",
+   "import json; x=[{'k%d'%i:[i]*5} for i in range(8000)]; print(len(json.dumps(json.loads(json.dumps(x)))))"
+  ],
+  "files": [
+   "sh",
+   "-c",
+   "rm -rf /tmp/w; mkdir /tmp/w; cp -r /etc /tmp/w; tar cf - -C /tmp/w etc | gzip -1 | wc -c; grep -rl root /tmp/w | sort | wc -l"
+  ],
+  "shell": [
+   "sh",
+   "-c",
+   "for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do cat /etc/hostname | tr a-z A-Z; done | sort | uniq -c"
+  ],
+  "procs": [
+   "python3",
+   "-c",
+   "from concurrent.futures import ProcessPoolExecutor as P\nif __name__=='__main__':\n  with P(4) as p: print(sum(p.map(hash,range(400),chunksize=5)))"
+  ],
+  "alone": [
+   "taskset",
+   "1",
+   "python3",
+   "-S",
+   "-c",
+   "x=0\nfor i in range(1000000): x+=i*i"
+  ]
+ },
+ "runs": [
+  {
+   "harts": 1,
+   "seed": 1,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156248609, "kernel": 11745833},
+    "python": {"user": 208966360, "kernel": 22370534},
+    "json": {"user": 307453488, "kernel": 25881342},
+    "files": {"user": 168881801, "kernel": 213691344},
+    "shell": {"user": 85199154, "kernel": 185167110},
+    "procs": {"user": 1062053212, "kernel": 135975597}
+   }
+  },
+  {
+   "harts": 1,
+   "seed": 1,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156248408, "kernel": 11691869},
+    "python": {"user": 203802658, "kernel": 22409548},
+    "json": {"user": 306895753, "kernel": 25884153},
+    "files": {"user": 168883599, "kernel": 213991786},
+    "shell": {"user": 85195116, "kernel": 183807807},
+    "procs": {"user": 1060765552, "kernel": 136735944}
+   }
+  },
+  {
+   "harts": 1,
+   "seed": 2,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156249197, "kernel": 11810100},
+    "python": {"user": 203710669, "kernel": 22363553},
+    "json": {"user": 306819115, "kernel": 25753103},
+    "files": {"user": 168896726, "kernel": 214012096},
+    "shell": {"user": 85199740, "kernel": 183364244},
+    "procs": {"user": 1061893833, "kernel": 136101141}
+   }
+  },
+  {
+   "harts": 1,
+   "seed": 3,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156248294, "kernel": 11780845},
+    "python": {"user": 203676545, "kernel": 22370370},
+    "json": {"user": 307238761, "kernel": 25859424},
+    "files": {"user": 168905288, "kernel": 213715877},
+    "shell": {"user": 85198698, "kernel": 183535159},
+    "procs": {"user": 1061443189, "kernel": 136144882}
+   }
+  },
+  {
+   "harts": 1,
+   "seed": 4,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156248231, "kernel": 11780352},
+    "python": {"user": 203798765, "kernel": 22358451},
+    "json": {"user": 307189898, "kernel": 26553237},
+    "files": {"user": 168924299, "kernel": 214501905},
+    "shell": {"user": 85198762, "kernel": 182712118},
+    "procs": {"user": 1061762426, "kernel": 135966820}
+   }
+  },
+  {
+   "harts": 1,
+   "seed": 5,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156249197, "kernel": 11743100},
+    "python": {"user": 203777647, "kernel": 22495175},
+    "json": {"user": 307066874, "kernel": 25788696},
+    "files": {"user": 168907425, "kernel": 219476944},
+    "shell": {"user": 85196789, "kernel": 183101190},
+    "procs": {"user": 1061801479, "kernel": 136990257}
+   }
+  },
+  {
+   "harts": 8,
+   "seed": 1,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156249575, "kernel": 11691428},
+    "python": {"user": 206492048, "kernel": 22712519},
+    "json": {"user": 307196500, "kernel": 25884888},
+    "files": {"user": 169354964, "kernel": 221439743},
+    "shell": {"user": 85669425, "kernel": 197039872},
+    "procs": {"user": 1059885262, "kernel": 145510105},
+    "alone": {"user": 2006233498, "kernel": 11796756},
+    "beside": {"user": 2006195181, "kernel": 15059433}
+   }
+  },
+  {
+   "harts": 8,
+   "seed": 1,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156250019, "kernel": 11436722},
+    "python": {"user": 203782823, "kernel": 22399655},
+    "json": {"user": 307282601, "kernel": 26415675},
+    "files": {"user": 169360499, "kernel": 221095619},
+    "shell": {"user": 85666261, "kernel": 200802216},
+    "procs": {"user": 1058604349, "kernel": 146653852},
+    "alone": {"user": 2006215565, "kernel": 11695933},
+    "beside": {"user": 2034228568, "kernel": 15073382}
+   }
+  },
+  {
+   "harts": 8,
+   "seed": 2,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156249836, "kernel": 11268220},
+    "python": {"user": 208013696, "kernel": 22798906},
+    "json": {"user": 307269774, "kernel": 28197148},
+    "files": {"user": 169351293, "kernel": 219411368},
+    "shell": {"user": 85676109, "kernel": 188310408},
+    "procs": {"user": 1059585217, "kernel": 145642239}
+   }
+  },
+  {
+   "harts": 8,
+   "seed": 3,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156250601, "kernel": 11321136},
+    "python": {"user": 203791035, "kernel": 22706711},
+    "json": {"user": 306819791, "kernel": 25980587},
+    "files": {"user": 169351309, "kernel": 219279422},
+    "shell": {"user": 85664068, "kernel": 201628826},
+    "procs": {"user": 1059039695, "kernel": 157047764}
+   }
+  },
+  {
+   "harts": 8,
+   "seed": 4,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156249317, "kernel": 11389540},
+    "python": {"user": 203646567, "kernel": 22812846},
+    "json": {"user": 306799296, "kernel": 26058927},
+    "files": {"user": 169366785, "kernel": 219253710},
+    "shell": {"user": 85666188, "kernel": 191823840},
+    "procs": {"user": 1059794814, "kernel": 157711619}
+   }
+  },
+  {
+   "harts": 8,
+   "seed": 5,
+   "qemu": "with 0037 and 0038",
+   "counts": {
+    "sha": {"user": 156250667, "kernel": 11411312},
+    "python": {"user": 208984931, "kernel": 22790542},
+    "json": {"user": 307211817, "kernel": 25932030},
+    "files": {"user": 169348662, "kernel": 221634084},
+    "shell": {"user": 85664316, "kernel": 190264633},
+    "procs": {"user": 1059914686, "kernel": 159592806}
+   }
+  },
+  {
+   "harts": 8,
+   "seed": 1,
+   "qemu": "without 0037 and 0038 (wrong counts)",
+   "counts": {
+    "sha": {"user": 160920578, "kernel": 24148224},
+    "python": {"user": 205051802, "kernel": 23411182},
+    "json": {"user": 307078939, "kernel": 26382059},
+    "files": {"user": 233708195, "kernel": 325003701},
+    "shell": {"user": 170987070, "kernel": 447694376},
+    "procs": {"user": 2367215511, "kernel": 822603875},
+    "alone": {"user": 2103285588, "kernel": 12786271},
+    "beside": {"user": 4061628644, "kernel": 331409210}
+   }
+  }
+ ],
+ "python_randomness": {
+  "what": "user instructions of the program python, 12 times in one boot with 1 hart: plain, PYTHONHASHSEED=0, setarch -R (no address randomization), both",
+  "counts": {
+   "plain": [204674068, 204783315, 207209814, 203700527, 203730950, 207131341, 203730681, 203697244, 207138716, 205595391, 206455242, 205660794],
+   "hash": [209208411, 209252037, 209149530, 209139666, 209214997, 209211307, 209181743, 209133837, 209223081, 209247691, 209249311, 209250906],
+   "aslr": [207459371, 205943390, 208440281, 209310182, 204115951, 204083211, 205031501, 204114518, 204109742, 204090356, 204077316, 205932700],
+   "both": [209576095, 209576797, 209576743, 209575816, 209575822, 209576248, 209576176, 209575357, 209575474, 209576788, 209576401, 209576203]
+  }
+ },
+  "whole_system": {"what": "filesync, a program that copies files and calls sync, twice in one boot with 8 harts and seed 1: instructions of its own processes and of the kernel in the whole guest while it ran (idle and timer interrupts not deducted), by perf_event_open", "own user": [19071996, 19072498], "own kernel": [605407873, 604707359], "kernel, all harts": [730645205, 731063164]}
+}

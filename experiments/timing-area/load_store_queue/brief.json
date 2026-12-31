@@ -1,0 +1,43 @@
+{
+ "module_id": "load_store_queue",
+ "parameters": [
+  {"name": "NumLoad", "default": 2, "comment": "loads in a cycle"},
+  {"name": "NumStore", "default": 2, "comment": "stores in a cycle"},
+  {"name": "LqEntries", "default": 32, "comment": "loads that wait; a power of 2"},
+  {"name": "SqEntries", "default": 32, "comment": "stores that wait; a power of 2"},
+  {"name": "AddrWidth", "default": 45, "comment": "bits of a physical address without the lowest 3"}
+ ],
+ "function": {"statement": "Each load is compared with all older stores and gets the data of the youngest one that writes one of its bytes. Each store is compared with all younger loads that have run; the oldest one with a common byte has to run again."},
+ "microarchitecture": "Inputs and outputs are registers. Stage 1: compare all addresses and byte masks, and select by age. Stage 2: the data of the selected store. Two circular queues of flip-flops; the pointers come from outside. No flush.",
+ "interface": "Latency 3 cycles from ld_valid_i to fwd_*, 2 from st_valid_i to viol_*. A load and a store that enter in the same cycle do not see each other in the queues: the compare of the load finds the store unknown. Reset empties both queues.",
+ "ports": [
+  {"name": "clk_i", "direction": "input", "width": 1, "comment": "clock", "kind": "clock"},
+  {"name": "rst_n_i", "direction": "input", "width": 1, "comment": "reset, asynchronous, active low", "kind": "reset"},
+  {"name": "ld_valid_i", "direction": "input", "width": "NumLoad", "comment": "load looks for data"},
+  {"name": "ld_addr_i", "direction": "input", "width": "NumLoad*AddrWidth", "comment": "its address, without the lowest 3 bits"},
+  {"name": "ld_mask_i", "direction": "input", "width": "NumLoad*8", "comment": "bytes that it reads"},
+  {"name": "ld_idx_i", "direction": "input", "width": "NumLoad*LQ_IDX", "comment": "its entry in the load queue"},
+  {"name": "ld_sq_head_i", "direction": "input", "width": "NumLoad*(SQ_IDX+1)", "comment": "the oldest store that has not left; the top bit is the lap"},
+  {"name": "ld_sq_tail_i", "direction": "input", "width": "NumLoad*(SQ_IDX+1)", "comment": "the entry after the youngest store that is older than the load"},
+  {"name": "st_valid_i", "direction": "input", "width": "NumStore", "comment": "store has its address and data"},
+  {"name": "st_addr_i", "direction": "input", "width": "NumStore*AddrWidth", "comment": "its address, without the lowest 3 bits"},
+  {"name": "st_mask_i", "direction": "input", "width": "NumStore*8", "comment": "bytes that it writes"},
+  {"name": "st_data_i", "direction": "input", "width": "NumStore*64", "comment": "its data, in place"},
+  {"name": "st_idx_i", "direction": "input", "width": "NumStore*SQ_IDX", "comment": "its entry in the store queue"},
+  {"name": "st_lq_head_i", "direction": "input", "width": "NumStore*(LQ_IDX+1)", "comment": "the entry of the oldest load that is younger than the store"},
+  {"name": "st_lq_tail_i", "direction": "input", "width": "NumStore*(LQ_IDX+1)", "comment": "the entry after the youngest load"},
+  {"name": "sq_free_i", "direction": "input", "width": "SqEntries", "comment": "entry of the store queue is empty again"},
+  {"name": "lq_free_i", "direction": "input", "width": "LqEntries", "comment": "entry of the load queue is empty again"},
+  {"name": "fwd_hit_o", "direction": "output", "width": "NumLoad", "comment": "the youngest older store with a byte of the load has all of them"},
+  {"name": "fwd_wait_o", "direction": "output", "width": "NumLoad", "comment": "that store does not have all of them: the load must wait"},
+  {"name": "fwd_unknown_o", "direction": "output", "width": "NumLoad", "comment": "an older store does not have its address yet"},
+  {"name": "fwd_data_o", "direction": "output", "width": "NumLoad*64", "comment": "data of that store, 0 without one"},
+  {"name": "viol_valid_o", "direction": "output", "width": "NumStore", "comment": "a younger load with a byte of the store has run already"},
+  {"name": "viol_idx_o", "direction": "output", "width": "NumStore*LQ_IDX", "comment": "the oldest such load, 0 without one"}
+ ],
+ "acceptance_criteria": [
+  {"id": "A1", "verify_via": "check:lint"},
+  {"id": "A2", "verify_via": "check:synth"},
+  {"id": "A3", "verify_via": "tb:load_store_queue/program"}
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "env-check",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2026-12-25T10:04:13+00:00",
+ "platform": "colab",
+ "machine": "x86_64",
+ "repo_commit": null,
+ "repo_dirty": null,
+ "items": [
+  {
+   "id": "make",
+   "status": "PASS",
+   "expected": "MAKE_MIN=3.81",
+   "detected": "4.3",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/colab/evidence/env-check/make.log",
+   "evidence_sha256": "8ee498ee2fc27e8dcdf99191b454077df95e3840d841ec94321748b6d7f36819"
+  },
+  {
+   "id": "python-colab",
+   "status": "PASS",
+   "expected": "PYTHON_COLAB_MIN=3.13",
+   "detected": "3.13.18",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/colab/evidence/env-check/python-colab.log",
+   "evidence_sha256": "12162c47c88cf7ca169474b404c0d8bf22203099f01452797ab5d96e71a148aa"
+  },
+  {
+   "id": "glibc-colab",
+   "status": "PASS",
+   "expected": "GLIBC_COLAB=2.39",
+   "detected": "2.39",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/colab/evidence/env-check/glibc-colab.log",
+   "evidence_sha256": "403ca195120d8b25faa989689100a4e5b0020c23d4a179983fdc349204dfae61"
+  },
+  {
+   "id": "cpus-colab",
+   "status": "PASS",
+   "expected": "COLAB_CPUS_MIN=2",
+   "detected": "2",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/colab/evidence/env-check/cpus-colab.log",
+   "evidence_sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+  },
+  {
+   "id": "memory-colab",
+   "status": "PASS",
+   "expected": "COLAB_MEM_GIB_MIN=12",
+   "detected": "12",
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/colab/evidence/env-check/memory-colab.log",
+   "evidence_sha256": "cf33601913f42ea36c90fe9d579c03054805b728615989a7d25e8be2c51857f3"
+  }
+ ]
+}

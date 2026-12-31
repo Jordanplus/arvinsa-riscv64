@@ -1,0 +1,33 @@
+target/riscv/tcg/cpu_helper.c: set write_gva for EXCP_BREAKPOINT
+
+Backport of QEMU commit f27dfac5a66fb0e121f2edadc9be322408b99d4c
+(author: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>, 2026-12-15), without its tests.
+
+We need to set hstatus.GVA when setting 'tval' with a guest virtual
+address.
+
+Fixes: 0099f6053410 ("target/riscv/debug: set tval=pc in breakpoint exceptions")
+Resolves: https://gitlab.com/qemu-project/qemu/-/work_items/4813
+Signed-off-by: Daniel Henrique Barboza <daniel.barboza@oss.qualcomm.com>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Message-ID: <20261216003935.8783-8-daniel.barboza@oss.qualcomm.com>
+Signed-off-by: Alistair Francis <alistair.francis@wdc.com>
+
+Ported on 2026-12-30 from env/qemu/0008-set-write-gva-for-excp-breakpoint.patch to the QEMU 11.0.50 of qbox; only paths and context differ.
+
+diff --git a/target/riscv/cpu_helper.c b/target/riscv/cpu_helper.c
+index 0d8fc51..31d1212 100644
+--- a/target/riscv/cpu_helper.c
++++ b/target/riscv/cpu_helper.c
+@@ -2387,6 +2387,11 @@ void riscv_cpu_do_interrupt(CPUState *cs)
+             tval = env->bins;
+             break;
+         case RISCV_EXCP_BREAKPOINT:
++            /*
++             * tval is a guest virtual address whenever V=1 since
++             * no translation stage is involved here.
++             */
++            write_gva = env->virt_enabled;
+             tval = env->badaddr;
+             if (cs->watchpoint_hit) {
+                 tval = cs->watchpoint_hit->hitaddr;

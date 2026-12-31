@@ -1,0 +1,132 @@
+target/riscv: mark HS-level FS and VS dirty for CSR writes with V=1
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+With V=1 env->mstatus holds the fields of vsstatus.  A write of fflags,
+frm, fcsr, vstart, vxsat, vxrm or vcsr made only that copy dirty, so a
+hypervisor that saves dirty state only lost the guest's value.  Do what
+mark_fs_dirty() and mark_vs_dirty() of translate.c do.
+
+Priv. spec, hypervisor extension, vsstatus: "Modifying the
+floating-point state when V=1 causes both fields to be set to 3
+(Dirty)", and the same for VS.
+
+Ported on 2026-12-30 from env/qemu/0017-mark-hs-level-fs-and-vs-dirty-for-csr-writes-with.patch to the QEMU 11.0.50 of qbox; only paths and context differ.
+
+diff --git a/target/riscv/csr.c b/target/riscv/csr.c
+index d0382e1..4778057 100644
+--- a/target/riscv/csr.c
++++ b/target/riscv/csr.c
+@@ -881,6 +881,29 @@ static RISCVException write_ssp(CPURISCVState *env, int csrno,
+     return RISCV_EXCP_NONE;
+ }
+ 
++/* With V=1 the HS-level field is in mstatus_hs and becomes dirty too. */
++static void mark_fs_dirty(CPURISCVState *env)
++{
++#if !defined(CONFIG_USER_ONLY)
++    if (riscv_has_ext(env, RVF)) {
++        env->mstatus |= MSTATUS_FS;
++        if (env->virt_enabled) {
++            env->mstatus_hs |= MSTATUS_FS;
++        }
++    }
++#endif
++}
++
++static void mark_vs_dirty(CPURISCVState *env)
++{
++#if !defined(CONFIG_USER_ONLY)
++    env->mstatus |= MSTATUS_VS;
++    if (env->virt_enabled) {
++        env->mstatus_hs |= MSTATUS_VS;
++    }
++#endif
++}
++
+ /* User Floating-Point CSRs */
+ static RISCVException read_fflags(CPURISCVState *env, int csrno,
+                                   target_ulong *val)
+@@ -892,11 +915,7 @@ static RISCVException read_fflags(CPURISCVState *env, int csrno,
+ static RISCVException write_fflags(CPURISCVState *env, int csrno,
+                                    target_ulong val, uintptr_t ra)
+ {
+-#if !defined(CONFIG_USER_ONLY)
+-    if (riscv_has_ext(env, RVF)) {
+-        env->mstatus |= MSTATUS_FS;
+-    }
+-#endif
++    mark_fs_dirty(env);
+     riscv_cpu_set_fflags(env, val & (FSR_AEXC >> FSR_AEXC_SHIFT));
+     return RISCV_EXCP_NONE;
+ }
+@@ -911,11 +930,7 @@ static RISCVException read_frm(CPURISCVState *env, int csrno,
+ static RISCVException write_frm(CPURISCVState *env, int csrno,
+                                 target_ulong val, uintptr_t ra)
+ {
+-#if !defined(CONFIG_USER_ONLY)
+-    if (riscv_has_ext(env, RVF)) {
+-        env->mstatus |= MSTATUS_FS;
+-    }
+-#endif
++    mark_fs_dirty(env);
+     env->frm = val & (FSR_RD >> FSR_RD_SHIFT);
+     return RISCV_EXCP_NONE;
+ }
+@@ -935,11 +950,7 @@ static RISCVException read_fcsr(CPURISCVState *env, int csrno,
+ static RISCVException write_fcsr(CPURISCVState *env, int csrno,
+                                  target_ulong val, uintptr_t ra)
+ {
+-#if !defined(CONFIG_USER_ONLY)
+-    if (riscv_has_ext(env, RVF)) {
+-        env->mstatus |= MSTATUS_FS;
+-    }
+-#endif
++    mark_fs_dirty(env);
+     env->frm = (val & FSR_RD) >> FSR_RD_SHIFT;
+     riscv_cpu_set_fflags(env, (val & FSR_AEXC) >> FSR_AEXC_SHIFT);
+     return RISCV_EXCP_NONE;
+@@ -996,9 +1007,7 @@ static RISCVException read_vxrm(CPURISCVState *env, int csrno,
+ static RISCVException write_vxrm(CPURISCVState *env, int csrno,
+                                  target_ulong val, uintptr_t ra)
+ {
+-#if !defined(CONFIG_USER_ONLY)
+-    env->mstatus |= MSTATUS_VS;
+-#endif
++    mark_vs_dirty(env);
+     env->vxrm = val & (VCSR_VXRM >> VCSR_VXRM_SHIFT);
+     return RISCV_EXCP_NONE;
+ }
+@@ -1013,9 +1022,7 @@ static RISCVException read_vxsat(CPURISCVState *env, int csrno,
+ static RISCVException write_vxsat(CPURISCVState *env, int csrno,
+                                   target_ulong val, uintptr_t ra)
+ {
+-#if !defined(CONFIG_USER_ONLY)
+-    env->mstatus |= MSTATUS_VS;
+-#endif
++    mark_vs_dirty(env);
+     env->vxsat = val & BIT(0);
+     return RISCV_EXCP_NONE;
+ }
+@@ -1030,9 +1037,7 @@ static RISCVException read_vstart(CPURISCVState *env, int csrno,
+ static RISCVException write_vstart(CPURISCVState *env, int csrno,
+                                    target_ulong val, uintptr_t ra)
+ {
+-#if !defined(CONFIG_USER_ONLY)
+-    env->mstatus |= MSTATUS_VS;
+-#endif
++    mark_vs_dirty(env);
+     /*
+      * The vstart CSR is defined to have only enough writable bits
+      * to hold the largest element index, i.e. lg2(VLEN) bits.
+@@ -1051,9 +1056,7 @@ static RISCVException read_vcsr(CPURISCVState *env, int csrno,
+ static RISCVException write_vcsr(CPURISCVState *env, int csrno,
+                                  target_ulong val, uintptr_t ra)
+ {
+-#if !defined(CONFIG_USER_ONLY)
+-    env->mstatus |= MSTATUS_VS;
+-#endif
++    mark_vs_dirty(env);
+     env->vxrm = (val & VCSR_VXRM) >> VCSR_VXRM_SHIFT;
+     env->vxsat = (val & VCSR_VXSAT) >> VCSR_VXSAT_SHIFT;
+     return RISCV_EXCP_NONE;

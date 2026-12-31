@@ -1,0 +1,44 @@
+target/riscv: check PMP only for the part of an access in this page
+
+Written for this project on 2026-12-25, not from QEMU. GPL-2.0-or-later, as the files that it changes.
+
+mmu_lookup() looks up the first page of a load or store that crosses a page
+with the size of the whole access.  The PMP check then included the bytes
+that follow in physical memory, which the access does not touch, and
+could refuse an access that is allowed.  Once the page was in the TLB the
+same access succeeded.
+
+Priv. spec, PMP: "The lowest-numbered PMP entry that matches any byte of a
+memory operation determines whether that operation succeeds or fails".
+
+diff --git a/target/riscv/tcg/cpu_helper.c b/target/riscv/tcg/cpu_helper.c
+index d02c779..403faef 100644
+--- a/target/riscv/tcg/cpu_helper.c
++++ b/target/riscv/tcg/cpu_helper.c
+@@ -1821,6 +1821,8 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+     privilege_mode_t mode = mmuidx_priv(mmu_idx);
+     /* default TLB page size */
+     hwaddr tlb_size = TARGET_PAGE_SIZE;
++    /* The rest of an access that crosses the page has its own lookup. */
++    int pmp_size = MIN(size, (int)-(address | TARGET_PAGE_MASK));
+ 
+     env->guest_phys_fault_addr = 0;
+ 
+@@ -1866,7 +1868,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+ 
+             if (ret == TRANSLATE_SUCCESS) {
+                 ret = get_physical_address_pmp(env, &prot_pmp, pa,
+-                                               size, access_type, mode);
++                                               pmp_size, access_type, mode);
+                 tlb_size = pmp_get_tlb_size(env, pa);
+ 
+                 qemu_log_mask(CPU_LOG_MMU,
+@@ -1907,7 +1909,7 @@ bool riscv_cpu_tlb_fill(CPUState *cs, vaddr address, int size,
+ 
+         if (ret == TRANSLATE_SUCCESS) {
+             ret = get_physical_address_pmp(env, &prot_pmp, pa,
+-                                           size, access_type, mode);
++                                           pmp_size, access_type, mode);
+             tlb_size = pmp_get_tlb_size(env, pa);
+ 
+             qemu_log_mask(CPU_LOG_MMU,
