@@ -81,7 +81,7 @@
 | hart | qbox v7.4.6 內的 QEMU 11.0.50 加 `env/qbox/` 的修補 | RVA23S64 的指令、特權級、MMU；三級設定（`spec/isa.toml`） | 沒有 pipeline、分支預測、cache 的模型。與規格的已知差異是 `vp/isa_probe/exceptions.toml` 裡 QEMU 的項目，加上 `platform/exceptions.toml` 列的增減；11.0.50 是開發中的快照，與 11.2.0 之間其他的修正沒有逐一檢查 |
 | cache 與 coherence | 沒有模型 | — | 沒有 cache，所以永遠讀不到過期的 cache 資料。**軟體漏了 `cbo.*`，在這裡結果照樣正確，在沒有 coherence 的硬體上會錯。** `make platform-coherence` 用一個 plugin 檢查 driver 有沒有做（[`coherence.md`](coherence.md)）。漏了 `fence` 則看運氣：平常模式下兩個 hart 的 store buffering 測試，600 萬次裡約 300 次出現弱順序，加了 `fence` 是 0（實測）；通知 NPU 之前漏了 `fence` 大概看不出來（推測） |
 | RAM | qbox 的 `gs_memory` | 正確的內容 | 不是 LPDDR5：沒有 channel、bank、refresh，沒有頻寬上限，大家同時存取也不會互相拖慢。qbox 記的固定 10 ns 延遲沒有意義。時間模型在 E3 |
-| router | qbox | 位址解碼 | 沒有仲裁、延遲、頻寬。也沒有 IOMMU（O24）與存取權限：NPU 的 DMA 能讀寫 RAM 的任何地方，也能讀寫 ROM 與一部分裝置，例如改掉 PLIC 的優先級（實測） |
+| router | qbox | 位址解碼 | 沒有仲裁、延遲、頻寬。也沒有 IOMMU（D62）與存取權限：NPU 的 DMA 能讀寫 RAM 的任何地方，也能讀寫 ROM 與一部分裝置，例如改掉 PLIC 的優先級（實測） |
 | NPU 運算單元 | `open-npu` 的功能模型，直接編譯，沒有改 | INT8、INT4 與 INT8 乘 INT4 weight 的矩陣乘法，結果和它自己的測試逐 byte 相同 | 沒有 cycle。陣列邊長只能是 4、16、64。各陣列互相獨立，沒有共用的 SRAM，也沒有陣列之間的直接通道 |
 | NPU 的 DMA 與暫存器 | 本專案的 `platform/rv_npu.cc` | 輸入、輸出各一個 channel，實體位址，一段連續記憶體 | 沒有 scatter-gather、虛擬位址、排隊。**DMA 寫進已經執行過的程式碼時，hart 會繼續跑舊的，`fence.i` 也沒有用**（實測），正確的軟體在這裡會錯。**這個介面是為了功能測試訂的，不是產品的介面。** LOAD 要等較舊指令時，硬體還不收資料，這裡照搬 |
 | 中斷控制器、計時器、UART | qbox 包的 QEMU 裝置 | 功能 | 沒有模擬中斷延遲，看到的延遲是開發機與 `quantum_ns` 造成的；沒有 AIA |
@@ -93,6 +93,6 @@
 ## 6. 還沒定的
 
 - coherence 的做法（O13）：初稿在 [`coherence.md`](coherence.md)，E4 用時間模型決定。
-- NPU 要不要 IOMMU（O24）：E2 先用 driver 配置的連續記憶體。
+- IOMMU 的代價：功能平台不加（D62），用 driver 配置的連續記憶體；位址轉換的延遲在 E4 用時間模型估。
 - CPU 怎麼送命令：現在由 driver 逐一寫暫存器，runtime 固定在收中斷的那顆 hart（D57）。NPU 自己從記憶體讀命令是 E4 的題目，成本見 [`../analysis/2026-12-31_llm-counts.md`](../analysis/2026-12-31_llm-counts.md) 第 4 節。
 - 一個 hart 管幾個陣列、陣列幾個、多大：E4，用時間模型決定。

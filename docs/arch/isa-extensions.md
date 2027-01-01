@@ -108,7 +108,7 @@
 |---|---|---|
 | Sv57 | 延後 | Sv48 已有 256 TiB 虛擬位址；多一級會加深 two-stage walk（推測對本負載無益） `[isa ISA-17]` |
 | CoVE、Smmtt（機密運算） | 延後 | 查不到已批准的證據，Linux patch 未合併 `[isa ISA-23]` |
-| IOMMU、RERI、CBQRI | 不屬於 hart | SoC 層 IP。伺服器 SoC 需要，本專案不建（IOMMU 見 O24） |
+| IOMMU、RERI、CBQRI | 不屬於 hart | SoC 層 IP。伺服器 SoC 需要，本專案不建（IOMMU 見 D62） |
 | Zfh、Zvfh、BF16 系列 | 延後 | 機器學習數值格式，本機不做推論 |
 | Zvksg（SM3／SM4） | 延後 | 看目標市場 |
 | Zkn、Zks（scalar crypto） | 不做 | RVA23 已不列為選項，方向是向量 crypto `[isa ISA-02]` |

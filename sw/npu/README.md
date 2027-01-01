@@ -12,7 +12,7 @@
 ## driver 的做法
 
 - **一次一個程式。** 第二個 `open` 得到 `EBUSY`。`open` 會 reset 陣列；同一次 `open` 裡，scratchpad、accumulator 與 weight 留到下一個工作。
-- **記憶體由 driver 配置**（`NPU_ALLOC`），實體連續，程式用 `mmap` 拿到，仍然經過 cache。沒有 IOMMU（O24）。一塊能多大看核心當時有沒有連續的記憶體：核心預設留 32 MiB（CMA），更大的要用開機參數 `cma=` 留。試過的：`cma=768M` 拿到 640 MiB，`cma=1600M`（RAM 8 GiB）拿到 1,536 MiB，內容與 NPU 的結果都對；`cma=1G` 要整整 1,024 MiB 會得到 `ENOMEM`，要留餘裕。
+- **記憶體由 driver 配置**（`NPU_ALLOC`），實體連續，程式用 `mmap` 拿到，仍然經過 cache。沒有 IOMMU（D62）。一塊能多大看核心當時有沒有連續的記憶體：核心預設留 32 MiB（CMA），更大的要用開機參數 `cma=` 留。試過的：`cma=768M` 拿到 640 MiB，`cma=1600M`（RAM 8 GiB）拿到 1,536 MiB，內容與 NPU 的結果都對；`cma=1G` 要整整 1,024 MiB 會得到 `ENOMEM`，要留餘裕。
 - **程式之間的隔離**：`/dev/npuN` 預設只有 root 能開。reset 不會清 scratchpad 與 accumulator，所以 driver 記住 `open` 之後寫過哪些列，讀到沒寫過的列就 `EINVAL`；規格 5.2 節本來就不准讀。這是獨立審查發現的洞：原本下一個程式讀得到上一個的結果。**driver 沒有限制一個程式能配多少記憶體**，工作最多 100 萬個命令，很大的工作在清 cache 的那一段不理會 kill。
 - **一個工作**（`NPU_RUN`）是一串命令，加上輸入與輸出各放在哪幾段記憶體。每個命令先照運算單元的規格檢查，合計的資料量也要剛好，不合就 `EINVAL`，什麼都不會發生；所以程式寫錯不會讓陣列停住。
 - **cache**：工作開始前清輸入與輸出的那幾段，結束後讓輸出的那幾段失效，用 Linux 的 DMA API。device tree 標了 `dma-noncoherent`，核心就用 `cbo.*` 做。程式可以在每一段填 `kept`，表示前面多少列從上次清過之後沒有寫過，driver 就不再清那些（D51、D55）；新配置的記憶體由 driver 先清一次，所以填錯只會影響自己的資料。漏了一次在平台上看不出來，由 `make platform-coherence` 檢查。這是目前的做法，不是定案（D43、O13），見 [`docs/arch/coherence.md`](../../docs/arch/coherence.md)。
