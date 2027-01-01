@@ -160,5 +160,5 @@ INT4 沒有省下頻寬，而是同樣的頻寬快將近一倍：載入一次 we
 ## 10. 第一段凍結時的條件
 
 1. 使用者核定第 1 到 6 節：2027-01-01（D58 到 D61）。
-2. 一輪 agent 在功能平台上走通（E2-5）：`make platform-agent` 5/5，只用模型的第一層；完整 28 層的一題還在跑，沒有結果。
+2. 一輪 agent 在功能平台上走通（E2-5）：`make platform-agent` 5/5，只用模型的第一層；完整 28 層的一題 `make agent-whole` 1/1。
 3. 還沒有任何人看過時間數據：成立，平台沒有時間模型。看過的只有次數（[`2026-12-31_llm-counts.md`](analysis/2026-12-31_llm-counts.md)、[`2026-12-27_agent-counts.md`](analysis/2026-12-27_agent-counts.md)）。

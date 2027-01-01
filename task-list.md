@@ -105,7 +105,7 @@ P2-T 與試驗 A、B（P2-6、P2-7）可以在 Gate A 之前先跑，作法見 D
 | E2-4a | 沒改過的資料不重清 cache（D51、D55） | driver 與 runtime 的改動 | 回答階段對 weight 的 `cbo.clean` 是 0，全程等於 weight 的大小除以 64 byte；KV cache 只清新的 token；`make platform-coherence` 仍 PASS；程式註明「沒寫過」卻寫過，必須 FAIL；新配置的記憶體沒有先清，必須 FAIL | E2-4 | DONE（2026-12-31；`make platform-coherence` 12/12，`make platform-traffic` 13/13，`make traffic-llm` 2/2，反向測試 55/55 與 58/58；數字在 `docs/analysis/2026-12-31_llm-counts.md`） |
 | E2-4b | 送一個命令的成本拆開（D56） | `docs/analysis/` 的一節 | 每個命令約 520 道核心指令，分成檢查與複製命令、寫 register、中斷、喚醒、清 cache 各多少；做法是每次只改 driver 的一處，看指令數的差；各部分加起來與總數差多少要寫明；結果交使用者決定要不要改 NPU 或 driver | E2-4a | DONE（2026-12-31；`docs/analysis/2026-12-31_llm-counts.md` 第 4 節。做法改成用 plugin 按函式分開數，和計數程式差約 0.2%；幾種改法另外實際改了量。使用者裁決見 D57） |
 | E2-4c | 程式固定在收 NPU 中斷的那顆 hart（D57） | runtime 的改動 | `make platform-traffic` 查韌體的指令數，每次中斷不超過 100 道；固定在別顆 hart 必須 FAIL；28 層的計數重跑 | E2-4b | DONE（2026-12-31；`make platform-traffic` 13/13、`make neg-platform-traffic` 59/59；回答階段每個 token，核心與韌體的指令從 210 M 降到 164 M（INT8）、從 219 M 降到 158 M（INT4）） |
-| E2-5 | 一輪 agent 走通 | 重播紀錄 | LLM 產生工具呼叫、CPU 執行工具、結果送回；工具那一半沿用 P1 的 4 題，步驟與錄音帶相同 | E2-2 | DONE（2027-01-01；`make platform-agent` 5/5，`make neg-platform-agent` 21/21；模型只用第一層。完整 28 層的一題 `make agent-whole` 執行中，還沒有結果） |
+| E2-5 | 一輪 agent 走通 | 重播紀錄 | LLM 產生工具呼叫、CPU 執行工具、結果送回；工具那一半沿用 P1 的 4 題，步驟與錄音帶相同 | E2-2 | DONE（2027-01-01；`make platform-agent` 5/5，`make neg-platform-agent` 21/21；模型只用第一層。完整 28 層的一題 `make agent-whole` 1/1） |
 | E2-6 | 終端負載文件凍結 | `docs/workloads-edge.md` | 使用者核定；早於任何時間數據 | E2-5 | DONE（2027-01-01；第一段已凍結，D58 到 D61；第二段在 E3 凍結，O29） |
 | E2-7 | E2 出關，含 O24 的結論 | 出關紀錄 | 出關條件逐條對照 | 全部 | NOT_STARTED |
 

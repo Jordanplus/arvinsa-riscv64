@@ -122,7 +122,7 @@ Qwen3-0.6B 在 Linux 下執行（[`sw/llm/`](../sw/llm/README.md)），矩陣乘
 
 - **`short`**（`make agent-short`）：兩個請求、一次工具呼叫，由錄音帶剪出來，只留模型的第一層。反向測試都用它。
 - **4 題**（`make platform-agent`，連同 `short`）：整條軌跡，也只留第一層。
-- **`whole-bn-fit-modify`**（`make agent-whole`）：完整的 28 層。四題裡估計最快的一題：時間大多花在回答，因為回答的 token 是一個一個算的。
+- **`whole-bn-fit-modify`**（`make agent-whole`）：完整的 28 層，2027-01-01 實測約 5.5 小時（模擬花的時間）。四題裡估計最快的一題：時間大多花在回答，因為回答的 token 是一個一個算的。
 
 判定的內容：
 

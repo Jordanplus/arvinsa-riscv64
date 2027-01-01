@@ -41,7 +41,7 @@
 | `make platform-map` | PASS，4/4（2026-12-31）；`docs/arch/platform.md` 的表和平台程式、device tree 一致 |
 | `make neg-platform-map` | 34/34 PASS |
 | `make platform-agent` | PASS，5/5（2027-01-01，3 小時 25 分）；Pi 在平台的 Ubuntu 裡解 P1 的 4 題，LLM 是同一台平台上的 Qwen3-0.6B，只用第一層。步驟和錄音帶相同，每個 token 都由 NPU 陣列算過，數字和 Mac 上的參考逐 bit 相同。回答的內容照錄音帶（D46）。看不到的事在 `platform/README.md` |
-| `make agent-whole` | 還沒有結果：2027-01-01 05:31 開始執行，`bn-fit-modify`，完整的 28 層 |
+| `make agent-whole` | PASS，1/1（2027-01-01）；`bn-fit-modify`，完整的 28 層：6 次回答，prompt 共算 4,900 個 token、回答 1,739 個，陣列寫出 51.6 GB。每個 token 每一層的輸出、logit、模型自己會選的 token，都和 Mac 上的參考逐 bit 相同。連同比對跑了 19,783 秒，這是模擬花的時間，不是平台的效能 |
 | `make neg-platform-agent` | 21/21 PASS，其中 1 項是修好案例後單獨重跑的；3 項是獨立審查找出漏洞後補的 |
 | `make doc-check` | PASS，5/5：文件引用的檔案、finding、編號、make target 都存在，複製檔有出處 |
 | `make neg-doc` | 297/297 PASS；刪了也看不出來的檔案逐一印出 |
