@@ -1,0 +1,3 @@
+== open-npu: fetch-open-npu (10:06:48)
+== open-npu: submodules-open-npu (10:06:51)
+PASS: open-npu installed in .tools/open-npu

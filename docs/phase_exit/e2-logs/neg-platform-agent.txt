@@ -1,0 +1,22 @@
+  PASS  the answer goes out without the model: the model was asked 0 times, not 2; the order is came sent came sent
+  PASS  the model computes on the CPU: request 1, bytes from the array: 0, not 203899392; request 2, bytes from the array: 0, not 23075840
+  PASS  the model has lost its layer: request 1, bytes from the array: 26132992, not 203899392; request 2, bytes from the array: 6077440, not 23075840; request 1, STATE
+  PASS  the last token but one of an answer is not computed: request 1, bytes from the array: 203127808, not 203899392; request 2, bytes from the array: 22300160, not 23075840; request 1, STA
+  PASS  the last part of the prompt is not computed: request 1, bytes from the array: 198978560, not 203899392; request 1, STATES: -8700738267029476629, not 5360523809961678388; reque
+  PASS  the model goes on at the wrong place: request 2, STATES: -6565151509616979062, not 5660339083355072789; request 2, HASH: 6148072953605426576, not 3174858608949089388; r
+  PASS  the answer is read at the wrong place: request 2, STATES: -4049962465582593669, not 4533286453881691987; request 2, HASH: 9070094308055702470, not 4378769116168177385; r
+  PASS  the model reads other tokens than the guest has made: request 1, TEXT: 2994783173087589387, not -2401603748742045331; request 2, TEXT: -5430852796586259379, not 2482383136288645837; re
+  PASS  the attention sees only the last 40 tokens: request 1, STATES: 8700592572855044935, not 5360523809961678388; request 1, HASH: -2065205999150103192, not -628789924707016495; r
+  PASS  the answer goes out before the model has computed it: STEPS: ['differ: the model: RuntimeError: the runtime has ended: {}; the model: BrokenPipeError: [Errno 32] Broken pipe'], not sam
+  PASS  the array's work for all tokens of a batch but the last is lost: request 1, STATES: -1248545865815164896, not 5360523809961678388; request 2, STATES: -3492514478017525348, not 4533286453881691987
+  PASS  the model takes always the same token: request 1, CHOSEN: -9115329112035092457, not 7036219382741045746; request 2, CHOSEN: 7625447167376158605, not 8149600798000757811
+  PASS  the last answer has another word: request 2: another answer than on the tape has gone out
+  PASS  the model gets a request of the tape: request 2: the model got another request than has come; request 2: the text before is not the beginning of this one; request 2, ke
+  PASS  the model starts from the beginning each time: request 2, kept: 0, not 1605; request 2, prompt: 1698, not 93; request 2, bytes from the array: 200731648, not 23075840
+  PASS  the model leaves out the first new token: STEPS: ["differ: the model: RuntimeError: the runtime has ended: {'a request that does not fit': 1606, 'BROKEN': 1606}; the model:
+  PASS  only the first block of an answer is computed: request 1, answer: 1, not 43; request 1, ANSWERED: 1, not 43; request 1, TEXT: -1536263112102685833, not -2401603748742045331; req
+  PASS  the end of a line is not part of the token before: request 1, prompt: 1593, not 1563; request 1, answer: 44, not 43; request 1, ANSWERED: 44, not 43; request 1, TEXT: 10944141883596
+  PASS  pairs that were learned at about the same time are joined from left to right: request 1, prompt: 1650, not 1563; request 1, answer: 45, not 43; request 1, ANSWERED: 45, not 43; request 1, TEXT: -1563525855231
+  PASS  another step than on the tape: STEPS: ["differ: request 2, step 1: [['call', 'toolu_1', 'bash', {'command': 'which python3; python3 --version; ls -la /app; cat /
+  PASS  the agent ends with an error: HARNESS: ['1'], not 0; the model was asked 1 times, not 2; the order is came kept sent came
+neg-platform-agent: 21/21 PASS

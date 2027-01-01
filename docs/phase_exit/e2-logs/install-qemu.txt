@@ -1,0 +1,10 @@
+== qemu: unpack (10:11:21)
+== qemu: patch (10:11:31)
+== qemu: fetch-libslirp (10:11:31)
+== qemu: submodules-libslirp (10:11:36)
+== qemu: slirp-setup (10:11:36)
+== qemu: slirp-build (10:11:39)
+== qemu: configure (10:11:40)
+== qemu: build (10:12:00)
+== qemu: install (10:12:50)
+PASS: qemu installed in .tools/qemu

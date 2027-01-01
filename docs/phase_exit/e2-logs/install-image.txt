@@ -1,0 +1,4 @@
+== image: unpack (10:06:34)
+== image: kvm (10:06:35)
+== image: unpack-kvm (10:06:35)
+PASS: image installed in .tools/image

@@ -1,0 +1,115 @@
+  PASS  qemu: another trap than meant                                      trace-candidate, trace-rva23, trace-server
+  PASS  qemu: another trap than meant, behind the total                    exceptions, trace-candidate, trace-rva23, trace-server
+  PASS  qemu: one instruction more in a segment                            qemu-candidate, qemu-rva23, qemu-server, same-candidate, same-rva23, same-server
+  PASS  qemu: one more in the segment without a known answer               same-candidate, same-rva23, same-server
+  PASS  qemu: one more outside the segments                                total-candidate, total-rva23, total-server
+  PASS  qemu: one more per round in the run with a log                     trace-candidate, trace-rva23, trace-server
+  PASS  qemu: the same number in another order                             trace-candidate, trace-rva23, trace-server
+  PASS  qemu: segment missing in the output                                qemu-candidate, qemu-rva23, qemu-server, trace-candidate, trace-rva23, trace-server
+  PASS  qemu: a trap that was not counted                                  qemu-candidate, qemu-rva23, qemu-server, same-candidate, same-rva23, same-server, trace-candidate, trace-rva23, trace-server
+  PASS  qemu: stops before the end                                         qemu-candidate, qemu-rva23, qemu-server, trace-candidate, trace-rva23, trace-server
+  PASS  qemu: exit code                                                    harts, plugin, qemu-candidate, qemu-rva23, qemu-server, trace-candidate, trace-rva23, trace-server
+  PASS  qemu: a warning                                                    harts, plugin, qemu-candidate, qemu-rva23, qemu-server, trace-candidate, trace-rva23, trace-server
+  PASS  qemu: hangs                                                        harts, plugin, qemu-candidate, qemu-rva23, qemu-server, trace-candidate, trace-rva23, trace-server
+  PASS  qemu: not installed                                                tools
+  PASS  spike: another trap than meant                                     trace-candidate, trace-rva23, trace-server
+  PASS  spike: another trap than meant, behind the total                   trace-candidate, trace-rva23, trace-server
+  PASS  spike: one instruction more in a segment                           same-candidate, same-rva23, same-server, spike-candidate, spike-rva23, spike-server
+  PASS  spike: one more in the segment without a known answer              same-candidate, same-rva23, same-server
+  PASS  spike: one more outside the segments                               total-candidate, total-rva23, total-server
+  PASS  spike: one more per round in the run with a log                    trace-candidate, trace-rva23, trace-server
+  PASS  spike: the same number in another order                            trace-candidate, trace-rva23, trace-server
+  PASS  spike: segment missing in the output                               spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  spike: a trap that was not counted                                 same-candidate, same-rva23, same-server, spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  spike: stops before the end                                        spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  spike: exit code                                                   spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  spike: a warning                                                   spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  spike: hangs                                                       spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  spike: not installed                                               tools
+  PASS  gcc: not installed                                                 tools
+  PASS  qemu: one instruction less in the log                              trace-candidate, trace-rva23, trace-server
+  PASS  qemu: without -icount                                              exceptions, qemu-candidate, qemu-rva23, qemu-server, same-candidate, same-rva23, same-server, total-candidate, total-rva23, total-server
+  PASS  spike: wrong at level server only                                  same-server, spike-server, total-server, trace-server
+  PASS  program: one instruction more on both                              qemu-candidate, qemu-rva23, qemu-server, spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  program: another trap than meant                                   trace-candidate, trace-rva23, trace-server
+  PASS  a segment less in the program and in known()                       segments
+  PASS  program: a segment less                                            qemu-candidate, qemu-rva23, qemu-server, spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  program: a segment more                                            qemu-candidate, qemu-rva23, qemu-server, spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  program: an unexpected trap                                        qemu-candidate, qemu-rva23, qemu-server, spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  program: never ends                                                qemu-candidate, qemu-rva23, qemu-server, spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  program: does not compile                                          build
+  PASS  known answer: one too low                                          qemu-candidate, qemu-rva23, qemu-server, spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  known answer: one event too many                                   qemu-candidate, qemu-rva23, qemu-server, spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  harts: one instruction more per round                              harts
+  PASS  harts: one round more                                              harts, plugin
+  PASS  harts: all have the number of hart 0                               harts, plugin
+  PASS  harts: only the filtered counter is wrong                          harts
+  PASS  harts: one after another                                           harts
+  PASS  harts: a hart less in the output                                   harts
+  PASS  harts: hang                                                        harts, plugin
+  PASS  harts: a warning                                                   harts, plugin
+  PASS  plugin: every callback says hart 0                                 plugin
+  PASS  plugin: counts two for one                                         plugin
+  PASS  plugin: does not compile                                           plugin
+  PASS  plugin: refuses to start                                           plugin
+  PASS  a level less                                                       harts, plugin, segments
+  PASS  both: 20 million less in the whole run                             total-candidate, total-rva23, total-server
+  PASS  both: the log ends behind the total                                trace-candidate, trace-rva23, trace-server
+  PASS  qemu: events in a segment with an exception                        exceptions
+  PASS  spike: more failed SC than the exception explains                  exceptions
+  PASS  qemu: without 0041, shadow_stack                                   qemu-candidate, same-candidate
+  PASS  qemu: without 0041, landing_pad                                    qemu-candidate, same-candidate
+  PASS  spike: repaired, trap_lr_misaligned                                exceptions
+  PASS  exception spike minstret lrsc_retry: removed                       same-candidate, same-rva23, same-server, spike-candidate, spike-rva23, spike-server, trace-candidate, trace-rva23, trace-server
+  PASS  exception spike minstret lrsc_retry: one more                      exceptions
+  PASS  exception spike minstret lrsc_retry: no why                        exceptions
+  PASS  exception spike minstret lrsc_retry: no src                        exceptions
+  PASS  exception qemu minstret mcycle_trap: removed                       qemu-candidate, qemu-rva23, qemu-server, same-candidate, same-rva23, same-server
+  PASS  exception qemu minstret mcycle_trap: one more                      exceptions
+  PASS  exception qemu minstret mcycle_trap: no why                        exceptions
+  PASS  exception qemu minstret mcycle_trap: no src                        exceptions
+  PASS  exception spike cause trap_lr_misaligned: removed                  trace-candidate, trace-rva23, trace-server
+  PASS  exception spike cause trap_lr_misaligned: one more                 exceptions
+  PASS  exception spike cause trap_lr_misaligned: no why                   exceptions
+  PASS  exception spike cause trap_lr_misaligned: no src                   exceptions
+  PASS  exception qemu log trap_ecall: removed                             trace-candidate, trace-rva23, trace-server
+  PASS  exception qemu log trap_ecall: one more                            exceptions
+  PASS  exception qemu log trap_ecall: no why                              exceptions
+  PASS  exception qemu log trap_ecall: no src                              exceptions
+  PASS  exception qemu log vector_restart: removed                         trace-candidate, trace-rva23, trace-server
+  PASS  exception qemu log vector_restart: one more                        exceptions
+  PASS  exception qemu log vector_restart: no why                          exceptions
+  PASS  exception qemu log vector_restart: no src                          exceptions
+  PASS  exception qemu log shadow_stack: removed                           trace-candidate, trace-rva23, trace-server
+  PASS  exception qemu log shadow_stack: one more                          exceptions
+  PASS  exception qemu log shadow_stack: no why                            exceptions
+  PASS  exception qemu log shadow_stack: no src                            exceptions
+  PASS  exception qemu log syscall: removed                                trace-candidate, trace-rva23, trace-server
+  PASS  exception qemu log syscall: one more                               exceptions
+  PASS  exception qemu log syscall: no why                                 exceptions
+  PASS  exception qemu log syscall: no src                                 exceptions
+  PASS  exception qemu log smode: removed                                  trace-candidate, trace-rva23, trace-server
+  PASS  exception qemu log smode: one more                                 exceptions
+  PASS  exception qemu log smode: no why                                   exceptions
+  PASS  exception qemu log smode: no src                                   exceptions
+  PASS  exception spike log vector_restart: removed                        trace-candidate, trace-rva23, trace-server
+  PASS  exception spike log vector_restart: one more                       exceptions
+  PASS  exception spike log vector_restart: no why                         exceptions
+  PASS  exception spike log vector_restart: no src                         exceptions
+  PASS  exception that is not true                                         exceptions
+  PASS  exception that is not true, for the log                            exceptions
+  PASS  exception for no difference                                        exceptions
+  PASS  exception for an unknown segment                                   exceptions
+  PASS  exception for the segment without a known answer                   exceptions
+  PASS  exception for the log of a segment behind the total                exceptions
+  PASS  exception with an unknown counter                                  exceptions
+  PASS  exception that uses events without a limit                         exceptions
+  PASS  exception with a limit that is too low                             exceptions
+  PASS  exception for an unknown tool                                      exceptions
+  PASS  exception with an unknown key                                      exceptions
+  PASS  exception listed twice                                             exceptions
+  PASS  exception list with a misspelt table                               exceptions
+  PASS  qemu: repaired, so that an exception is not true any more          exceptions
+  PASS  qemu: without 0040                                                 qemu-candidate, qemu-rva23, qemu-server, same-candidate, same-rva23, same-server
+  PASS  qemu: 0040 at the write, not at the read                           qemu-candidate, qemu-rva23, qemu-server, same-candidate, same-rva23, same-server
+neg-instret: 114/114 PASS

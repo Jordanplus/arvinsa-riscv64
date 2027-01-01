@@ -1,6 +1,6 @@
 # platform/
 
-**階段：E1（功能平台，2026-12-30 [出關](../docs/phase_exit/e1.md)）。全部是新寫的；`rv_hart.cc` 繼承 qbox 的 `QemuCpuRiscv64`，`machine.lua` 的元件用法參考 qbox 的 RISC-V 範例。**
+**階段：E1 與 E2（功能平台 2026-12-30 [出關](../docs/phase_exit/e1.md)，軟體堆疊 2027-01-02 [出關](../docs/phase_exit/e2.md)）。全部是新寫的；`rv_hart.cc` 繼承 qbox 的 `QemuCpuRiscv64`，`machine.lua` 的元件用法參考 qbox 的 RISC-V 範例。**
 
 終端平台的功能層：qbox（SystemC 與 TLM-2.0）上的 RISC-V 機器。目前有 hart、RAM、PLIC、計時器、UART、virtio 磁碟與網路卡，NPU 陣列（個數與大小可選），能跑裸機程式與 Ubuntu 26.04；Linux 透過 `sw/npu/` 的 driver 用 NPU；還沒有 IMSIC。**這一層的數字不能回答與時間有關的問題。** 位址、中斷與各模型哪裡不準，見 [`docs/arch/platform.md`](../docs/arch/platform.md)。
 

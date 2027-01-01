@@ -1,0 +1,35 @@
+  PASS  an address in the document: map: 一律: plic_0 0xc100000 0x600000 None in the document, plic_0 0xc000000 0x600000 None in the machine
+  PASS  a size in the document: map: 一律: exiter_0 0x100000 0x2000 None in the document, exiter_0 0x100000 0x1000 None in the machine
+  PASS  a PLIC source in the document: map: 有磁碟: disk_0 0x10001000 0x1000 3 in the document, disk_0 0x10001000 0x1000 1 in the machine
+  PASS  the step between the arrays: map: 有 NPU: npu_1 0x11020000 0x2000 17 in the document, npu_1 0x11010000 0x2000 17 in the machine; 有 NPU: npu_10 0x
+  PASS  a device is not in the document: map, linux: 一律: uart_0 missing in the document, uart_0 0x10000000 0x100 10 in the machine
+  PASS  a device that the machine does not have: map: 一律: rtc_0 0x101000 0x1000 11 in the document, missing in the machine
+  PASS  the disk is always there: map: 一律: disk_0 0x10001000 0x1000 1 in the document, missing in the machine; 有磁碟: disk_0 missing in the document, d
+  PASS  the second disk is always there: map: 一律: disk_1 0x10003000 0x1000 3 in the document, missing in the machine; 有第二個磁碟: disk_1 missing in the document
+  PASS  the second disk comes with the first: map: 有磁碟: disk_1 0x10003000 0x1000 3 in the document, missing in the machine; 有第二個磁碟: disk_1 missing in the documen
+  PASS  the machine has the second disk in another slot: map, linux: 有第二個磁碟: disk_1 0x10003000 0x1000 3 in the document, disk_1 0x10004000 0x1000 4 in the machine
+  PASS  the device tree does not have the second disk: linux: disk_1: Linux sees it by the table, but it is not in the device tree
+  PASS  Linux sees the ROM: linux: rom_0: Linux sees it by the table, but it is not in the device tree
+  PASS  Linux does not see the UART: linux: serial@10000000 0x10000000 0x100 10: the machine has nothing that Linux sees there
+  PASS  more arrays than the PLIC has sources: overlap: PLIC source 96 does not exist, the last one is 95
+  PASS  fewer arrays than there is room for: overlap: 40 arrays are not the most: one more would fit
+  PASS  all arrays have the same PLIC source in the document: map, overlap, linux: npu: only one of address and PLIC source depends on i
+  PASS  a row that cannot be read: map, overlap, linux: 17 rows with an address in the document, but 11 of devices and 5 of what is loaded can be read
+  PASS  what is loaded is twice in the table: load: a name is twice in the table
+  PASS  the address of the kernel: load: KERNEL: 0x80400000, linux.py has 0x80200000
+  PASS  a row of the load table is gone: load: DTB: 0x0, linux.py has 0x8fe00000
+  PASS  the machine moves the UART: map, linux: 一律: uart_0 0x10000000 0x100 10 in the document, uart_0 0x10000100 0x100 10 in the machine
+  PASS  the machine and the document move the UART: linux: serial@10000000 0x10000000 0x100 10: the machine has nothing that Linux sees there; uart_0: Linux sees it by t
+  PASS  the machine and the document change its source: linux: serial@10000000 0x10000000 0x100 10: the machine has uart_0 0x10000000 0x100 11 there
+  PASS  the machine has one more device: map: 一律: keep_alive_0 missing in the document, keep_alive_0 0x101000 0x1000 None in the machine
+  PASS  only the fifth array is somewhere else: map, linux: 有 NPU: npu_4 0x11040000 0x2000 20 in the document, npu_4 0x12040000 0x2000 20 in the machine
+  PASS  a device inside another one: map: 一律: keep_alive_0 missing in the document, keep_alive_0 0x101000 0x1000 None in the machine
+  PASS  the arrays overlap: map, overlap, linux: 有 NPU: npu_1 0x11010000 0x2000 17 in the document, npu_1 0x11001000 0x2000 17 in the machine; 有 NPU: npu_10 0x
+  PASS  the arrays share a PLIC source: map, overlap, linux: 有 NPU: npu_1 0x11010000 0x2000 17 in the document, npu_1 0x11010000 0x2000 16 in the machine; 有 NPU: npu_10 0x
+  PASS  the PLIC has fewer sources: overlap, linux: PLIC source 88 does not exist, the last one is 63; PLIC source 90 does not exist, the last one is 63; PLIC sou
+  PASS  Linux does not see the arrays: linux: npu@11000000 0x11000000 0x2000 16: the machine has nothing that Linux sees there; npu@11010000 0x11010000 0x20
+  PASS  the device tree has the arrays somewhere else: linux: npu@11020000 0x11020000 0x2000 17: the machine has npu_2 0x11020000 0x2000 18 there; npu@11040000 0x11040000 0
+  PASS  the device tree has other PLIC sources for them: linux: npu@11000000 0x11000000 0x2000 17: the machine has npu_0 0x11000000 0x2000 16 there; npu@11010000 0x11010000 0
+  PASS  the device tree calls the arrays coherent: linux: npu@11000000, npu@11010000, npu@11020000, npu@11030000, npu@11040000, npu@11050000, npu@11060000, npu@11070000
+  PASS  the PLIC has only contexts of M-mode: linux: PLIC: contexts MS,MS,MS,MS,MS,MS,MS,MS in the device tree, M,M,M,M,M,M,M,M in the machine
+neg-platform-map: 34/34 PASS

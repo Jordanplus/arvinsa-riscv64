@@ -1,0 +1,74 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-npu",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T02:35:28+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "one-4",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/one-4.log",
+   "evidence_sha256": "f90941ad210600bbe60378ed5bb1f335311d7400510e4a7330bcf61bf8d8e9ee"
+  },
+  {
+   "id": "one-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/one-16.log",
+   "evidence_sha256": "c1c839d650d74ebd593525f2ed8f41012ab7a850b9a7b48f1e613e8b1aca66df"
+  },
+  {
+   "id": "one-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/one-64.log",
+   "evidence_sha256": "09909cd17f7265911a431acfeffc157260e3b48fd9dfc3ea8bfd7905b09c3e40"
+  },
+  {
+   "id": "two-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/two-64.log",
+   "evidence_sha256": "e920076ec59cfbaa3732254d88629db5471217206af13d32c9ffb72dbeb20ea1"
+  },
+  {
+   "id": "four-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/four-16.log",
+   "evidence_sha256": "32cb29e91a95f27dcdc83db7ab6db8f7743806d71670726ed214df5a166802e1"
+  },
+  {
+   "id": "mixed",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-npu/mixed.log",
+   "evidence_sha256": "392f03177179cd9db85cf33274e0fdfd0653def23906f700ee495ccf8376b907"
+  }
+ ]
+}

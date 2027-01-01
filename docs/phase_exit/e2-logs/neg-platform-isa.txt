@@ -1,0 +1,17 @@
+  PASS  hart without Zba
+  PASS  hart without Svinval
+  PASS  hart without H
+  PASS  hart with an extension that is in no level (not seen, known gap)
+  PASS  hart with Zabha in every level
+  PASS  option that QEMU does not know
+  PASS  Zicbom no longer an exception
+  PASS  exception for something that works
+  PASS  Zicbom an exception, but not from the requirement
+  PASS  requirement waived for an optional probe
+  PASS  Sdtrig:action1 not marked repaired
+  PASS  an exception fails earlier than it may
+  PASS  exception of a requirement without its step
+  PASS  exception without a reason
+  PASS  spec without Zba
+  PASS  program that prints nothing
+neg-platform-isa: 16/16 PASS

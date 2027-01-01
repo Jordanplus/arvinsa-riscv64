@@ -1,0 +1,50 @@
+  PASS      answer cut short
+  PASS      does not wait
+  PASS      status is always 200, also at the cap
+  PASS      key in the tape
+  PASS      all headers are kept
+  PASS      the key of the harness goes to the API
+  PASS      no cap
+  PASS      output is free
+  PASS      the first count of the tokens
+  PASS      too busy is the end
+  PASS      an error in the stream is the end
+  PASS      replay is never too busy
+  PASS      retry-after is lost
+  PASS      damaged answers are fine
+  PASS      stopped answers are fine
+  PASS      a refusal is not on the tape
+  PASS      the key as it is
+  PASS      the input of a cut answer is free
+  PASS      without an exit code not looked at
+  PASS      headers at once
+  PASS      goes on after a broken answer
+  PASS      a cut answer is fine
+  PASS      a cut answer costs what it says
+  PASS      any model
+  PASS      replays a broken tape
+  PASS      error flag not looked at
+  PASS      timeouts not looked at
+  PASS      aborted not looked at
+  PASS      the first status line
+  PASS      status lines anywhere
+  PASS      the time counts
+  PASS      status lines without an error
+  PASS      name of the tool not looked at
+  PASS      missing last steps are fine
+  PASS      more last steps are fine
+  PASS      ends of calls not looked at
+  PASS      calls not looked at
+  PASS      arguments not looked at
+  PASS      exit code not looked at
+  PASS      whole output looked at
+  PASS      order not looked at
+  PASS      steps not compared
+  PASS      fewer requests are fine
+  PASS      more requests are fine
+  PASS      path not looked at
+  PASS      cipher not looked at
+  PASS      always the same
+  PASS      no verdict
+  PASS      does not start
+neg-llm: 49/49 PASS

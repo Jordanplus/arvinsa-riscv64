@@ -4,7 +4,7 @@
 
 這是 2026-12-30 改判後的定位（D1'、D41–D44），2026-12-31 再把目標定為模型層級的架構探討（D3'）；在那之前的定位是伺服器上跑大量 AI agent 的編排工作、LLM 推論在遠端，下面 P0、P1 的成果是在那個定位下做的，CPU 側仍然沿用。
 
-**目前有規劃文件、環境檢查、ISA 單一來源、裸機 ISA 探測，能在 QEMU 上開機的 RISC-V Linux、指令計數 plugin 與可重播的 4 題 agent 負載（`make help`），還沒有時間模型；終端平台做完起手（E0），平台上的 RISC-V hart 通過 ISA 檢查，並能用 8 個 hart 開 Ubuntu 26.04、用同一支 plugin 計數，裸機程式能用上面的 NPU 陣列（E1 完成，[出關紀錄](docs/phase_exit/e1.md)）；Linux 能透過 driver 用 NPU，並執行一個小型語言模型（E2 進行中），還沒有 LPDDR5、coherence 與時間模型。** P1 的結果：kernel 佔 agent 容器指令的 9.87%，低於 20% 的門檻（H4 是 FAIL）。 現況見 [`status.md`](status.md)。
+**目前有規劃文件、環境檢查、ISA 單一來源、裸機 ISA 探測，能在 QEMU 上開機的 RISC-V Linux、指令計數 plugin 與可重播的 4 題 agent 負載（`make help`），還沒有時間模型；終端平台做完起手（E0），平台上的 RISC-V hart 通過 ISA 檢查，並能用 8 個 hart 開 Ubuntu 26.04、用同一支 plugin 計數，裸機程式能用上面的 NPU 陣列（E1 完成，[出關紀錄](docs/phase_exit/e1.md)）；Linux 能透過 driver 用 NPU，並執行一個小型語言模型，在同一台平台上走完 agent 的一輪（E2 完成，[出關紀錄](docs/phase_exit/e2.md)），還沒有 LPDDR5、coherence 與時間模型。** P1 的結果：kernel 佔 agent 容器指令的 9.87%，低於 20% 的門檻（H4 是 FAIL）。 現況見 [`status.md`](status.md)。
 
 ## 做法
 
@@ -17,7 +17,7 @@
 | [`docs/analysis/2026-12-25_p1-decisions.html`](docs/analysis/2026-12-25_p1-decisions.html) | P1 開始前的 12 題，結果是 D11–D17。選項與取捨留作紀錄（用瀏覽器開） |
 | [`docs/analysis/2026-12-25_analysis-and-plan.html`](docs/analysis/2026-12-25_analysis-and-plan.html) | 最初的分析結論與路線比較（用瀏覽器開）。內容停在 D9 之前，待裁決事項以 project-plan.md 為準 |
 | [`docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html`](docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html) | 2026-12-30 的改判依據：和 `open-npu` 統合成終端平台的分析、選項、coherence 與 CPU、NPU 組態、階段草案（用瀏覽器開） |
-| [`project-plan.md`](project-plan.md) | 單一計畫來源：決策、目標、階段（P0、P1、E0、E1 已完成，接著是 E2 到 E4）、風險、目錄 |
+| [`project-plan.md`](project-plan.md) | 單一計畫來源：決策、目標、階段（P0、P1、E0 到 E2 已完成，接著是 E3、E4）、風險、目錄 |
 | [`status.md`](status.md) | 現況、缺口、下一步 |
 | [`task-list.md`](task-list.md) | P0–P2 與 E0–E2 的工作項與驗收 |
 | [`toolchain.md`](toolchain.md) | 工具、版本、來源、狀態 |

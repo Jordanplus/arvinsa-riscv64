@@ -1,0 +1,134 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-coherence",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T02:43:05+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "rules",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/rules.log",
+   "evidence_sha256": "3c8bb0e644828fd8d47e65b3115482a06e8ea7454d8e74a38978ae0e9960b0e0"
+  },
+  {
+   "id": "one-4",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/one-4.log",
+   "evidence_sha256": "6386ba311648224c1c031a4ae92b90035ee01db8874924f646dd1cdc5f615e53"
+  },
+  {
+   "id": "one-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/one-16.log",
+   "evidence_sha256": "ec271101f86cb94518ab6bfeb0f736bfa935e66946ed37b36e8361883addf851"
+  },
+  {
+   "id": "one-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/one-64.log",
+   "evidence_sha256": "cdac59f2d0a6abcdda786a7bd9459f38eac8bd15276b7e46e453edc04e9b352e"
+  },
+  {
+   "id": "two-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/two-64.log",
+   "evidence_sha256": "beb7a675d262cfece1a981c087c441d8056923952c32c2b6de8bb8dabf559169"
+  },
+  {
+   "id": "four-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/four-16.log",
+   "evidence_sha256": "cfcd83c53f13f26ec7606f8daf32c401b709623c03f3d7fb86065241ff85033b"
+  },
+  {
+   "id": "mixed",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/mixed.log",
+   "evidence_sha256": "61cd4cdcc7e1658289f211a05387a45ca7f2441ad3895478011b650616e0bd77"
+  },
+  {
+   "id": "killed",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/killed.log",
+   "evidence_sha256": "fe4af121db71ecf5c230e940ec33f249b08be803d18e01f72c7eed87244d23a1"
+  },
+  {
+   "id": "dma-error",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/dma-error.log",
+   "evidence_sha256": "c1de8f8e27c1d624c92e3663cc063245409d24330ffb55997a7614a9dc537e79"
+  },
+  {
+   "id": "timeout",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/timeout.log",
+   "evidence_sha256": "777608c7bced37a3a1b874c8c05120c24ac2e1223e926c96bf89ae4fecdb0300"
+  },
+  {
+   "id": "llm-int8-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/llm-int8-16.log",
+   "evidence_sha256": "dd4e7a5ddd4976a522b970e87d939ed7c96aa5de4f737ee7f72e093ea291a2de"
+  },
+  {
+   "id": "llm-int4-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-coherence/llm-int4-64.log",
+   "evidence_sha256": "915b2ebd244b58f1aa6bac29cf723c9fe135ac138f82266d7ab5ca33cdcd6489"
+  }
+ ]
+}

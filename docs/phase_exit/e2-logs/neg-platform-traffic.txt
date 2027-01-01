@@ -1,0 +1,240 @@
+  PASS  the plugin counts a command twice: 'commands 0 0 2 32 4 17 4 3 0' is not expected; 'commands 1 1 2 33 4 17 4 4 0' is not expected; 'commands 2 0 
+  PASS  the plugin counts accesses of the DMA, not bytes: 'memory 0 0 8 2 2 3 4 5' is not expected; 'memory 0 3 0 1 0 1 0 0' is not expected; 'memory 1 1 9 2 3 4 5 6' i
+  PASS  the plugin misses cbo.clean: 'memory 0 0 512 128 2 0 4 5' is not expected; 'memory 0 3 0 16 0 0 0 0' is not expected; 'memory 1 1 528 128 3
+  PASS  the plugin misses the registers that are read: 'register 0 0 0x1008 0 3' is not expected; 'register 1 1 0x1008 0 3' is not expected; 'register 2 0 0x1008 0 5
+  PASS  reads and writes change places: 'memory 0 0 128 512 2 3 4 5' is not expected; 'memory 0 3 16 0 0 1 0 0' is not expected; 'memory 1 1 128 528 3
+  PASS  rows are not counted: 'commands 0 0 1 16 2 8 2 1 0' is not expected; 'commands 1 1 1 16 2 8 2 2 0' is not expected; 'commands 2 0 3 
+  PASS  a refused command counts as taken: 'commands 2 1 21 2667 1 17 1 257 1' is not expected; 'commands 2 1 13 612 0 0 0 0 11' is missing
+  PASS  the second array counts for the first: 'register 0 0 0x1004 0 2' is not expected; 'register 0 0 0x100c 0 2' is not expected; 'commands 1 0 1 33 2 17 
+  PASS  a transfer belongs to the region of its first byte: 'memory 2 0 0 0 0 1 0 0' is not expected; 'memory 2 1 304 0 0 3 0 0' is not expected; 'memory 2 6 0 0 0 2 0 0'
+  PASS  what is outside the RAM is not seen: 'memory 2 -1 64 0 0 0 0 0' is missing
+  PASS  a mark ends with the first page: 'memory 2 0 128 0 0 1 0 0' is not expected; 'memory 2 1 3888 0 0 3 0 0' is not expected; 'memory 2 2 4640 128 
+  PASS  a mark takes the page behind for the next one: 'memory 3 0 0 0 0 5 1 0' is not expected; 'memory 3 3 560 128 6 7 7 8' is not expected; 'memory 3 0 0 0 0 3 1 
+  PASS  a mark is one line too long: 'memory 2 0 96 0 0 2 0 0' is not expected; 'memory 2 1 16 0 0 2 0 0' is not expected; 'memory 3 0 0 0 0 2 0 0'
+  PASS  the last mark does not replace the one before: 'memory 2 1 4400 0 0 6 0 0' is not expected; 'memory 2 2 4640 128 4 5 6 7' is not expected; 'memory 2 3 896 0 
+  PASS  the plugin misses the marks of phases: 'commands 0 0 10 335 16 184 16 80 0' is not expected; 'register 0 0 0 0 42' is not expected; 'register 0 0 0x4
+  PASS  the plugin misses the marks of regions: 'memory 0 0 512 144 2 4 4 5' is not expected; 'memory 1 0 528 160 3 400006 5 6' is not expected; 'memory 2 0 1
+  PASS  the plugin watches hart 0 only: 'memory 0 3 0 16 0 0 0 0' is not expected; 'memory 1 4 0 32 0 200000 0 0' is not expected; 'memory 2 5 9600 48
+  PASS  cbo.inval and cbo.flush change places: 'memory 0 0 512 128 4 3 2 5' is not expected; 'memory 1 1 528 128 5 4 3 6' is not expected; 'memory 2 2 544 12
+  PASS  two harts lose some of what they count at the same time: 'memory 1 4 0 32 0 351172 0 0' is not expected; 'memory 1 4 0 32 0 400002 0 0' is missing
+  PASS  the plugin misses pause: 'relax 1 0 0 2' is not expected; 'relax 2 0 0 4' is not expected; 'relax 3 0 0 6' is not expected; 'relax 5 0 
+  PASS  the plugin misses wrs.sto: 'relax 1 0 1 1' is not expected; 'relax 2 0 2 2' is not expected; 'relax 3 0 3 3' is not expected; 'relax 5 0 
+  PASS  a mark is on a page that is not mapped: the plugin did not get to its end, or is not sure: ' 0x1014 0 1\nregister 15 1 0x1018 0 1\nregister 15 1 0x102
+  PASS  a cbo.clean is on a page that is not mapped: the plugin did not get to its end, or is not sure: ' 0x1014 0 1\nregister 15 1 0x1018 0 1\nregister 15 1 0x102
+  PASS  the plugin did not understand something: the plugin did not get to its end, or is not sure: ' 0x1014 0 1\nregister 15 1 0x1018 0 1\nregister 15 1 0x102
+In file included from <clone>/build/neg/platform-traffic/27/rv_npu.cc:24:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:197:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:28:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:654:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view:221:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string_view.h:22:41: warning: 'char_traits<fmt::detail::char8_type>' is deprecated: char_traits<T> for T not equal to char, wchar_t, char8_t, char16_t or char32_t is non-standard and is provided for a temporary period. It will be removed in a future release, so please migrate off of it. [-Wdeprecated-declarations]
+   22 | template <class _CharT, class _Traits = char_traits<_CharT> >
+      |                                         ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:377:26: note: in instantiation of default argument for 'basic_string_view<fmt::detail::char8_type>' required here
+  377 | template <typename Char> using std_string_view = std::basic_string_view<Char>;
+      |                          ^~~~~
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:467:50: note: in instantiation of template type alias 'std_string_view' requested here
+  467 |                                       S, detail::std_string_view<Char>>::value)>
+      |                                                  ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:335:43: note: expanded from macro 'FMT_ENABLE_IF'
+  335 | #  define FMT_ENABLE_IF(...) enable_if_t<(__VA_ARGS__), int> = 0
+      |                                           ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:713:57: note: in instantiation of template class 'fmt::basic_string_view<fmt::detail::char8_type>' requested here
+  713 | inline auto compute_width(basic_string_view<char8_type> s) -> size_t {
+      |                                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string.h:24:8: note: 'char_traits<fmt::detail::char8_type>' has been explicitly marked deprecated here
+   24 | struct _LIBCPP_DEPRECATED_(
+      |        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:555:53: note: expanded from macro '_LIBCPP_DEPRECATED_'
+  555 | #      define _LIBCPP_DEPRECATED_(m) __attribute__((__deprecated__(m)))
+      |                                                     ^
+In file included from <clone>/build/neg/platform-traffic/25/rv_npu.cc:24:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:197:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:28:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:654:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view:221:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string_view.h:22:41: warning: 'char_traits<fmt::detail::char8_type>' is deprecated: char_traits<T> for T not equal to char, wchar_t, char8_t, char16_t or char32_t is non-standard and is provided for a temporary period. It will be removed in a future release, so please migrate off of it. [-Wdeprecated-declarations]
+   22 | template <class _CharT, class _Traits = char_traits<_CharT> >
+      |                                         ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:377:26: note: in instantiation of default argument for 'basic_string_view<fmt::detail::char8_type>' required here
+  377 | template <typename Char> using std_string_view = std::basic_string_view<Char>;
+      |                          ^~~~~
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:467:50: note: in instantiation of template type alias 'std_string_view' requested here
+  467 |                                       S, detail::std_string_view<Char>>::value)>
+      |                                                  ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:335:43: note: expanded from macro 'FMT_ENABLE_IF'
+  335 | #  define FMT_ENABLE_IF(...) enable_if_t<(__VA_ARGS__), int> = 0
+      |                                           ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:713:57: note: in instantiation of template class 'fmt::basic_string_view<fmt::detail::char8_type>' requested here
+  713 | inline auto compute_width(basic_string_view<char8_type> s) -> size_t {
+      |                                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string.h:24:8: note: 'char_traits<fmt::detail::char8_type>' has been explicitly marked deprecated here
+   24 | struct _LIBCPP_DEPRECATED_(
+      |        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:555:53: note: expanded from macro '_LIBCPP_DEPRECATED_'
+  555 | #      define _LIBCPP_DEPRECATED_(m) __attribute__((__deprecated__(m)))
+      |                                                     ^
+In file included from <clone>/build/neg/platform-traffic/27/rv_npu.cc:32:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/module_factory_registery.h:12:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/cciutils.h:11:
+In file included from <clone>/.tools/qbox/build/_deps/scp-src/report/include/scp/report.h:41:
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:4168:27: warning: identifier '_a' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 4168 | constexpr auto operator"" _a(const char* s, size_t) -> detail::udl_arg<char> {
+      |                ~~~~~~~~~~~^~
+      |                operator""_a
+In file included from <clone>/build/neg/platform-traffic/26/rv_npu.cc:24:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:197:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:28:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:654:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view:221:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string_view.h:22:41: warning: 'char_traits<fmt::detail::char8_type>' is deprecated: char_traits<T> for T not equal to char, wchar_t, char8_t, char16_t or char32_t is non-standard and is provided for a temporary period. It will be removed in a future release, so please migrate off of it. [-Wdeprecated-declarations]
+   22 | template <class _CharT, class _Traits = char_traits<_CharT> >
+      |                                         ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:377:26: note: in instantiation of default argument for 'basic_string_view<fmt::detail::char8_type>' required here
+  377 | template <typename Char> using std_string_view = std::basic_string_view<Char>;
+      |                          ^~~~~
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:467:50: note: in instantiation of template type alias 'std_string_view' requested here
+  467 |                                       S, detail::std_string_view<Char>>::value)>
+      |                                                  ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:335:43: note: expanded from macro 'FMT_ENABLE_IF'
+  335 | #  define FMT_ENABLE_IF(...) enable_if_t<(__VA_ARGS__), int> = 0
+      |                                           ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:713:57: note: in instantiation of template class 'fmt::basic_string_view<fmt::detail::char8_type>' requested here
+  713 | inline auto compute_width(basic_string_view<char8_type> s) -> size_t {
+      |                                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string.h:24:8: note: 'char_traits<fmt::detail::char8_type>' has been explicitly marked deprecated here
+   24 | struct _LIBCPP_DEPRECATED_(
+      |        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:555:53: note: expanded from macro '_LIBCPP_DEPRECATED_'
+  555 | #      define _LIBCPP_DEPRECATED_(m) __attribute__((__deprecated__(m)))
+      |                                                     ^
+In file included from <clone>/build/neg/platform-traffic/25/rv_npu.cc:32:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/module_factory_registery.h:12:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/cciutils.h:11:
+In file included from <clone>/.tools/qbox/build/_deps/scp-src/report/include/scp/report.h:41:
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:4168:27: warning: identifier '_a' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 4168 | constexpr auto operator"" _a(const char* s, size_t) -> detail::udl_arg<char> {
+      |                ~~~~~~~~~~~^~
+      |                operator""_a
+In file included from <clone>/build/neg/platform-traffic/26/rv_npu.cc:32:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/module_factory_registery.h:12:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/cciutils.h:11:
+In file included from <clone>/.tools/qbox/build/_deps/scp-src/report/include/scp/report.h:41:
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:4168:27: warning: identifier '_a' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 4168 | constexpr auto operator"" _a(const char* s, size_t) -> detail::udl_arg<char> {
+      |                ~~~~~~~~~~~^~
+      |                operator""_a
+In file included from <clone>/build/neg/platform-traffic/28/rv_npu.cc:24:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:197:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:28:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:654:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view:221:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string_view.h:22:41: warning: 'char_traits<fmt::detail::char8_type>' is deprecated: char_traits<T> for T not equal to char, wchar_t, char8_t, char16_t or char32_t is non-standard and is provided for a temporary period. It will be removed in a future release, so please migrate off of it. [-Wdeprecated-declarations]
+   22 | template <class _CharT, class _Traits = char_traits<_CharT> >
+      |                                         ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:377:26: note: in instantiation of default argument for 'basic_string_view<fmt::detail::char8_type>' required here
+  377 | template <typename Char> using std_string_view = std::basic_string_view<Char>;
+      |                          ^~~~~
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:467:50: note: in instantiation of template type alias 'std_string_view' requested here
+  467 |                                       S, detail::std_string_view<Char>>::value)>
+      |                                                  ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:335:43: note: expanded from macro 'FMT_ENABLE_IF'
+  335 | #  define FMT_ENABLE_IF(...) enable_if_t<(__VA_ARGS__), int> = 0
+      |                                           ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:713:57: note: in instantiation of template class 'fmt::basic_string_view<fmt::detail::char8_type>' requested here
+  713 | inline auto compute_width(basic_string_view<char8_type> s) -> size_t {
+      |                                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string.h:24:8: note: 'char_traits<fmt::detail::char8_type>' has been explicitly marked deprecated here
+   24 | struct _LIBCPP_DEPRECATED_(
+      |        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:555:53: note: expanded from macro '_LIBCPP_DEPRECATED_'
+  555 | #      define _LIBCPP_DEPRECATED_(m) __attribute__((__deprecated__(m)))
+      |                                                     ^
+In file included from <clone>/build/neg/platform-traffic/28/rv_npu.cc:32:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/module_factory_registery.h:12:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/cciutils.h:11:
+In file included from <clone>/.tools/qbox/build/_deps/scp-src/report/include/scp/report.h:41:
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:4168:27: warning: identifier '_a' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 4168 | constexpr auto operator"" _a(const char* s, size_t) -> detail::udl_arg<char> {
+      |                ~~~~~~~~~~~^~
+      |                operator""_a
+In file included from <clone>/build/neg/platform-traffic/29/rv_npu.cc:24:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:197:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:28:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:654:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view:221:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string_view.h:22:41: warning: 'char_traits<fmt::detail::char8_type>' is deprecated: char_traits<T> for T not equal to char, wchar_t, char8_t, char16_t or char32_t is non-standard and is provided for a temporary period. It will be removed in a future release, so please migrate off of it. [-Wdeprecated-declarations]
+   22 | template <class _CharT, class _Traits = char_traits<_CharT> >
+      |                                         ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:377:26: note: in instantiation of default argument for 'basic_string_view<fmt::detail::char8_type>' required here
+  377 | template <typename Char> using std_string_view = std::basic_string_view<Char>;
+      |                          ^~~~~
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:467:50: note: in instantiation of template type alias 'std_string_view' requested here
+  467 |                                       S, detail::std_string_view<Char>>::value)>
+      |                                                  ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:335:43: note: expanded from macro 'FMT_ENABLE_IF'
+  335 | #  define FMT_ENABLE_IF(...) enable_if_t<(__VA_ARGS__), int> = 0
+      |                                           ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:713:57: note: in instantiation of template class 'fmt::basic_string_view<fmt::detail::char8_type>' requested here
+  713 | inline auto compute_width(basic_string_view<char8_type> s) -> size_t {
+      |                                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string.h:24:8: note: 'char_traits<fmt::detail::char8_type>' has been explicitly marked deprecated here
+   24 | struct _LIBCPP_DEPRECATED_(
+      |        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:555:53: note: expanded from macro '_LIBCPP_DEPRECATED_'
+  555 | #      define _LIBCPP_DEPRECATED_(m) __attribute__((__deprecated__(m)))
+      |                                                     ^
+In file included from <clone>/build/neg/platform-traffic/29/rv_npu.cc:32:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/module_factory_registery.h:12:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/cciutils.h:11:
+In file included from <clone>/.tools/qbox/build/_deps/scp-src/report/include/scp/report.h:41:
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:4168:27: warning: identifier '_a' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 4168 | constexpr auto operator"" _a(const char* s, size_t) -> detail::udl_arg<char> {
+      |                ~~~~~~~~~~~^~
+      |                operator""_a
+2 warnings generated.
+2 warnings generated.
+2 warnings generated.
+  PASS  the plugin loses its last line: the plugin did not get to its end, or is not sure: '15 1 0x1014 0 1\nregister 15 1 0x1018 0 1\nregister 15 1 0
+2 warnings generated.
+2 warnings generated.
+  PASS  the array does not say what a hart writes: 'register 0 0 0x1008 3 0' is not expected; 'register 1 1 0x1008 3 0' is not expected; 'register 2 0 0x1008 5 0
+  PASS  the array says that it takes every command: 'commands 2 1 21 2667 1 17 1 257 1' is not expected; 'commands 2 1 13 612 0 0 0 0 11' is missing
+  PASS  the array tells of a part of each transfer: 'memory 0 0 16 16 2 3 4 5' is not expected; 'memory 1 1 16 16 3 4 5 6' is not expected; 'memory 1 4 0 16 0 400
+  PASS  the array does not tell of its transfers: 'memory 0 0 0 0 2 3 4 5' is not expected; 'memory 0 3 0 0 0 1 0 0' is not expected; 'memory 1 1 0 0 3 4 5 6' i
+  PASS  the array has no place for the plugin: the plugin did not get to its end, or is not sure: ''
+  PASS  the driver reads STATUS until there is room: polling: STATUS was read 21954722 times, more than 20373
+  PASS  the driver reads STATUS until there is room, politely: polling: the program slept 427 times, for 11940 interrupts; polling: the driver waits with 11495 pause or wrs.
+  PASS  the driver reads IRQ_STATUS until something has happened: polling: IRQ_STATUS was read 4504 times, more than 2281; polling: the driver waits with 2244 pause or wrs.*
+  PASS  the driver reads how much is left: polling: the driver waits with 763 pause or wrs.*; polling: registers were read that the driver has no use for
+  PASS  the driver waits in a loop without the registers: polling: 377159657 instructions of the kernel in prompt, more than 52721612; polling: 716746543 instructions o
+  PASS  the driver does the same politely: polling: the program slept 0 times, for 11941 interrupts; polling: the driver waits with 11924 pause or wrs.*
+  PASS  the driver does so only at the end of a job: polling: the program slept 11392 times, for 11956 interrupts; polling: the driver waits with 428 pause or wrs.
+  PASS  the driver does so with udelay(): polling: the program slept 11393 times, for 11953 interrupts
+  PASS  the driver does so politely, without a model: polling: the driver waits with 2260 pause or wrs.*
+  PASS  the driver looks for events itself: polling: IRQ_STATUS was written 12387643 times for 3810 events
+  PASS  the driver cleans the inputs twice: all cbo.clean: 166776, not 116702
+  PASS  the driver does not invalidate the outputs: all cbo.inval: 0, not 21902
+  PASS  the driver takes no notice of `kept`: all cbo.clean: 116740, not 116702
+  PASS  the driver does not clean new memory: loading, other cbo.clean: 0, not 2766848
+  PASS  the runtime never says that the weights are clean: prompt, weights cbo.clean: 3659776, not 2676736; answer, weights cbo.clean: 8030208, not 0; polling: 95175100 
+  PASS  the runtime says that the weights are clean before they are: prompt, weights cbo.clean: 0, not 2676736; prompt, keys and values cbo.clean: 0, not 9216; answer, keys and va
+  PASS  the runtime takes the cache for clean: prompt, keys and values cbo.clean: 4096, not 9216; answer, keys and values cbo.clean: 2208, not 5280
+  PASS  the runtime has all values cleaned: prompt, keys and values cbo.clean: 14336, not 9216; answer, keys and values cbo.clean: 12288, not 5280
+  PASS  the runtime has the outputs cleaned: prompt, outputs cbo.clean: 154968, not 0; answer, outputs cbo.clean: 31752, not 0
+  PASS  the runtime writes the weights again: prompt, weights cbo.clean: 2873344, not 2676736; answer, weights cbo.clean: 147456, not 0
+  PASS  the runtime loads the weights twice: prompt LOAD: (14716, 7388160), not (7416, 3709952); prompt, weights cbo.clean: 5353472, not 2676736; prompt, w
+  PASS  the runtime takes the cache for weights: prompt, weights cbo.clean: 2563072, not 2553856; prompt, weights read: 196083712, not 194904064; prompt, keys 
+  PASS  the runtime stays on another hart than the interrupts: wrong hart: 6526327 instructions of the firmware in prompt, for 3957 interrupts; wrong hart: 13537104 instruct
+  PASS  the runtime does not say when the prompt is over: answer LOAD: 0, not (15156, 7680768); answer MATMUL: 0, not (125760, 126048); answer STORE: 0, not (7818, 1312
+  PASS  the functions are not those that run: no function for [(PosixPath('<clone>/build/tmpo45v9ckf/llm')
+  PASS  count.c takes some groups for another: group 3: 450450, known answer 18045; group 4: 0, known answer 24045; group 5: 0, known answer 30045; group 6: 
+  PASS  the function of a group does more: group 12: 144090, known answer 72045
+  PASS  the program leaves something out: 245 lines are expected, not 246
+  PASS  the program expects something else: 'memory 2 6 192 0 0 2 0 0' is not expected; 'memory 2 6 256 0 0 2 0 0' is missing
+neg-platform-traffic: 59/59 PASS

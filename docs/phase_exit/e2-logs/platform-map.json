@@ -1,0 +1,54 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-map",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T02:34:57+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "map",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-map/map.log",
+   "evidence_sha256": "e57f774b07b10592ce56ae2f7a39fca7324722f0eb31c0e8f68ac849bd828f30"
+  },
+  {
+   "id": "overlap",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-map/overlap.log",
+   "evidence_sha256": "2f771d07f9f94ea735da81097006bb887a8fd2f3e2fed2b4f9a64949771410e2"
+  },
+  {
+   "id": "linux",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-map/linux.log",
+   "evidence_sha256": "0f73c4a936ab22ee4fae5983fe1631c9e705e77f3bed2bbc272f65248511da67"
+  },
+  {
+   "id": "load",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-map/load.log",
+   "evidence_sha256": "7ff810b75cc164b827987a8f27fd583c097882a537290d28e2aee6fab7cf85d1"
+  }
+ ]
+}

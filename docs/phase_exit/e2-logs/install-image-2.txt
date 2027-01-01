@@ -1,0 +1,6 @@
+curl: (22) The requested URL returned error: 502
+curl: (22) The requested URL returned error: 503
+== image: unpack (12:52:46)
+== image: kvm (12:52:46)
+== image: unpack-kvm (12:52:46)
+PASS: image installed in .tools/image

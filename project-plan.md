@@ -1,6 +1,6 @@
 # arvinsa-riscv64 專案計畫
 
-最後更新：2026-12-31　狀態：**P0、P1、E0、E1 完成，E2 進行中。目標是在虛擬平台上，以模型做 CPU 加 NPU 加 DDR 的架構探討；不做商用 IP，不做 RTL（D3'）**（進度見 [`status.md`](status.md)）
+最後更新：2027-01-02　狀態：**P0、P1、E0、E1、E2 完成，接著是 E3。目標是在虛擬平台上，以模型做 CPU 加 NPU 加 DDR 的架構探討；不做商用 IP，不做 RTL（D3'）**（進度見 [`status.md`](status.md)）
 
 本文件是單一計畫來源（工作區 `CLAUDE.md` 所說的 plan.md 角色）：決策、目標、ISA 基準、建模策略、Phase、風險、目錄與文件規劃。目前做到哪見 [`status.md`](status.md)，工作項見 [`task-list.md`](task-list.md)，工具見 [`toolchain.md`](toolchain.md)。
 
@@ -158,7 +158,7 @@
 | tool-call 延遲 p50／p99 | 從工具行程被建立到輸出回到 agent 的時間，不含 LLM | E3 |
 | 記憶體頻寬占比 | CPU 與 NPU 各用掉 LPDDR5 頻寬的多少，尖峰與平均 | E3 |
 | coherence 的代價 | 一輪 agent 花在清 cache、snoop、失效上的時間與頻寬 | 次數與 byte 數：E2；時間：E3 |
-| 每個 agent 的記憶體 | 基線與尖峰，用 cgroup 的匿名記憶體總量，不含檔案快取；另列模型 weight 與 KV cache | E2 |
+| 每個 agent 的記憶體 | 基線與尖峰，用 cgroup 的匿名記憶體總量，不含檔案快取；另列模型 weight 與 KV cache | E2（沒有量，待補；見[出關紀錄](docs/phase_exit/e2.md)第 4 節） |
 | perf/mm²、perf/W | 上列吞吐量除以面積／功耗 | 只能是模型估計，一律標「估計」；虛擬平台階段不作結論 |
 
 E1、E2 的功能平台只給得出指令數、NPU 指令數與搬運量，不能填上表的時間欄。原本的 agents/core 與沙箱冷啟動是伺服器定位的指標，改判後不再是主指標（D1'）。

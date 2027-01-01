@@ -1,0 +1,195 @@
+  PASS  rva23: I removed                                               rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, spike-exceptions, gcc-rva23, gcc-server, gcc-candidate, gcc-exceptions
+  PASS  rva23: M removed                                               rva23-profile, qemu-models, gcc-rva23, gcc-server, gcc-candidate, gcc-exceptions
+  PASS  rva23: A removed                                               rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, qemu-exceptions, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: F removed                                               rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: D removed                                               rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: C removed                                               rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: B removed                                               rva23-profile, qemu-models, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: V removed                                               rva23-profile, qemu-models
+  PASS  rva23: H removed                                               rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: S removed                                               rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-exceptions, spike-rva23, spike-server, spike-candidate, spike-exceptions
+  PASS  rva23: U removed                                               rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, qemu-exceptions, spike-rva23, spike-server, spike-candidate, spike-exceptions
+  PASS  rva23: Zmmul removed                                           rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zicsr removed                                           rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zicntr removed                                          rva23-profile, qemu-models
+  PASS  rva23: Zihpm removed                                           rva23-profile, qemu-models, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zifencei removed                                        rva23-profile, qemu-models
+  PASS  rva23: Zicond removed                                          rva23-profile, qemu-models
+  PASS  rva23: Zihintpause removed                                     rva23-profile, qemu-models
+  PASS  rva23: Zihintntl removed                                       rva23-profile, qemu-models
+  PASS  rva23: Zimop removed                                           rva23-profile, qemu-models, qemu-candidate, qemu-exceptions, gcc-candidate
+  PASS  rva23: Zba removed                                             rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zbb removed                                             rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zbs removed                                             rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zkt removed                                             rva23-profile, qemu-models
+  PASS  rva23: Zaamo removed                                           rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zalrsc removed                                          rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zawrs removed                                           rva23-profile, qemu-models
+  PASS  rva23: Za64rs removed                                          rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Za128rs removed                                         rva23-profile
+  PASS  rva23: Ziccif removed                                          rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Ziccrse removed                                         rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Ziccamoa removed                                        rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Zicclsm removed                                         rva23-profile, qemu-models
+  PASS  rva23: Zic64b removed                                          rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Zicbom removed                                          rva23-profile, qemu-models
+  PASS  rva23: Zicbop removed                                          rva23-profile, qemu-models
+  PASS  rva23: Zicboz removed                                          rva23-profile, qemu-models
+  PASS  rva23: Zca removed                                             rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zcb removed                                             rva23-profile, qemu-models
+  PASS  rva23: Zcd removed                                             rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zcmop removed                                           rva23-profile, qemu-models, qemu-candidate, qemu-exceptions
+  PASS  rva23: Zfa removed                                             rva23-profile, qemu-models
+  PASS  rva23: Zfhmin removed                                          rva23-profile, qemu-models
+  PASS  rva23: Zve64d removed                                          rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zve64f removed                                          rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zve64x removed                                          rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zve32f removed                                          rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zve32x removed                                          rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zvl128b removed                                         rva23-profile, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zvl64b removed                                          rva23-profile, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zvl32b removed                                          rva23-profile, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zvfhmin removed                                         rva23-profile, qemu-models
+  PASS  rva23: Zvbb removed                                            rva23-profile, qemu-models
+  PASS  rva23: Zvkb removed                                            rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Zvkt removed                                            rva23-profile, qemu-models, qemu-candidate, gcc-candidate
+  PASS  rva23: Supm removed                                            rva23-profile, qemu-models, qemu-exceptions
+  PASS  rva23: Ssnpm removed                                           rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Sscofpmf removed                                        rva23-profile, qemu-models
+  PASS  rva23: Sstc removed                                            rva23-profile, qemu-models
+  PASS  rva23: Ssccptr removed                                         rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Sscounterenw removed                                    rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Sstvala removed                                         rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Sstvecd removed                                         rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Ssu64xl removed                                         rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Svbare removed                                          rva23-profile
+  PASS  rva23: Sv39 removed                                            rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, qemu-exceptions, spike-rva23, spike-server, spike-candidate
+  PASS  rva23: Svade removed                                           rva23-profile, qemu-models
+  PASS  rva23: Svpbmt removed                                          rva23-profile, qemu-models
+  PASS  rva23: Svinval removed                                         rva23-profile, qemu-models
+  PASS  rva23: Svnapot removed                                         rva23-profile, qemu-models
+  PASS  rva23: Sha removed                                             rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  rva23: Shcounterenw removed                                    rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Shvstvala removed                                       rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Shtvala removed                                         rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Shvstvecd removed                                       rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Shvsatpa removed                                        rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Shgatpa removed                                         rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Ssstateen removed                                       rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, gcc-rva23, gcc-server, gcc-candidate
+  PASS  rva23: Smstateen removed                                       qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  server: Sv48 removed                                           qemu-models, spike-rva23, spike-server, spike-candidate
+  PASS  server: Zkr removed                                            qemu-models
+  PASS  server: Sdtrig removed                                         qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  server: Sdext removed                                          qemu-models
+  PASS  server: Ssstrict removed                                       qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  server: Ssaia removed                                          qemu-models
+  PASS  server: Sscsrind removed                                       qemu-models, qemu-server, qemu-candidate
+  PASS  server: Ssccfg removed                                         qemu-models
+  PASS  server: Smcdeleg removed                                       qemu-models, qemu-server, qemu-candidate
+  PASS  server: Smaia removed                                          spike-server, spike-candidate, spike-exceptions
+  PASS  server: Smcsrind removed                                       qemu-models, qemu-server, qemu-candidate
+  PASS  candidate: Zicfilp removed                                     document
+  PASS  candidate: Zicfiss removed                                     document
+  PASS  candidate: Zvkng removed                                       document, gcc-candidate
+  PASS  candidate: Zvkn removed                                        document, qemu-candidate, gcc-candidate
+  PASS  candidate: Zvkned removed                                      qemu-candidate, gcc-candidate
+  PASS  candidate: Zvknhb removed                                      document, qemu-candidate, gcc-candidate
+  PASS  candidate: Zvknha removed                                      qemu-candidate
+  PASS  candidate: Zvkg removed                                        qemu-candidate, gcc-candidate
+  PASS  candidate: Zvbc removed                                        document, gcc-exceptions
+  PASS  candidate: Zacas removed                                       document
+  PASS  candidate: Zabha removed                                       document
+  PASS  candidate: Ziccamoc removed                                    document
+  PASS  candidate: Zama16b removed                                     document
+  PASS  candidate: Sspm removed                                        document, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  candidate: Smnpm removed                                       qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  candidate: Svadu removed                                       document
+  PASS  candidate: Svvptc removed                                      document
+  PASS  candidate: Svrsw60t59b removed                                 document
+  PASS  candidate: Ssqosid removed                                     document
+  PASS  candidate: Ssctr removed                                       document
+  PASS  known gap: Smctr removed: QEMU does not announce it when only ssctr is given, Spike and GCC do not know it nothing turned FAIL
+  PASS  candidate: Ssdbltrp removed                                    document
+  PASS  exception qemu/missing ["Ssqosid", "Ziccamoc"]: removed        qemu-candidate, qemu-exceptions
+  PASS  exception qemu/missing ["Ssqosid", "Ziccamoc"]: no why         structure
+  PASS  exception qemu/missing ["Ssqosid", "Ziccamoc"]: no src         structure
+  PASS  exception qemu/no-switch ["Ziccamoa", "Ziccif", "Za64rs: removed qemu-models, qemu-rva23, qemu-server, qemu-candidate, qemu-exceptions
+  PASS  exception qemu/no-switch ["Ziccamoa", "Ziccif", "Za64rs: no why structure
+  PASS  exception qemu/no-switch ["Ziccamoa", "Ziccif", "Za64rs: no src structure
+  PASS  exception qemu/no-switch ["Zic64b", "Sha", "Ssstateen"]: removed qemu-models, qemu-rva23, qemu-server, qemu-candidate, qemu-exceptions
+  PASS  exception qemu/no-switch ["Zic64b", "Sha", "Ssstateen"]: no why structure
+  PASS  exception qemu/no-switch ["Zic64b", "Sha", "Ssstateen"]: no src structure
+  PASS  exception qemu/no-switch ["Za128rs", "Zvl128b", "Zvl64b: removed qemu-models, qemu-rva23, qemu-server, qemu-candidate, qemu-exceptions
+  PASS  exception qemu/no-switch ["Za128rs", "Zvl128b", "Zvl64b: no why structure
+  PASS  exception qemu/no-switch ["Za128rs", "Zvl128b", "Zvl64b: no src structure
+  PASS  exception qemu/not-announced ["S", "U", "Svbare", "Za128rs": removed qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  exception qemu/not-announced ["S", "U", "Svbare", "Za128rs": no why structure
+  PASS  exception qemu/not-announced ["S", "U", "Svbare", "Za128rs": no src structure
+  PASS  exception qemu/extra ["Ssstrict"]: removed                     qemu-models, qemu-rva23
+  PASS  exception qemu/extra ["Ssstrict"]: no why                      structure
+  PASS  exception qemu/extra ["Ssstrict"]: no src                      structure
+  PASS  exception qemu/forced-off ["Smnpm"]: removed                   qemu-models, qemu-rva23, qemu-server
+  PASS  exception qemu/forced-off ["Smnpm"]: no why                    structure
+  PASS  exception qemu/forced-off ["Smnpm"]: no src                    structure
+  PASS  exception qemu/forced-off ["Sdtrig"]: removed                  qemu-models, qemu-rva23
+  PASS  exception qemu/forced-off ["Sdtrig"]: no why                   structure
+  PASS  exception qemu/forced-off ["Sdtrig"]: no src                   structure
+  PASS  exception spike/missing ["Ssctr", "Smctr"]: removed            spike-candidate, spike-exceptions
+  PASS  exception spike/missing ["Ssctr", "Smctr"]: no why             structure
+  PASS  exception spike/missing ["Ssctr", "Smctr"]: no src             structure
+  PASS  exception spike/no-switch ["Sdext", "Sv39", "Sv48"]: removed   spike-rva23, spike-server, spike-candidate, spike-exceptions
+  PASS  exception spike/no-switch ["Sdext", "Sv39", "Sv48"]: no why    structure
+  PASS  exception spike/no-switch ["Sdext", "Sv39", "Sv48"]: no src    structure
+  PASS  exception spike/extra ["Sv48", "Sv57"]: removed                spike-rva23, spike-server, spike-candidate
+  PASS  exception spike/extra ["Sv48", "Sv57"]: no why                 structure
+  PASS  exception spike/extra ["Sv48", "Sv57"]: no src                 structure
+  PASS  exception gcc/no-switch ["S", "U", "Sv39", "Sv48", "Sd: removed gcc-rva23, gcc-server, gcc-candidate, gcc-exceptions
+  PASS  exception gcc/no-switch ["S", "U", "Sv39", "Sv48", "Sd: no why structure
+  PASS  exception gcc/no-switch ["S", "U", "Sv39", "Sv48", "Sd: no src structure
+  PASS  exception gcc/extra ["zvknc"]: removed                         gcc-candidate
+  PASS  exception gcc/extra ["zvknc"]: no why                          structure
+  PASS  exception gcc/extra ["zvknc"]: no src                          structure
+  PASS  exception: qemu lacks Zicond, but it does not                  qemu-exceptions
+  PASS  exception: qemu has no switch for Zba, but it does             qemu-exceptions
+  PASS  exception: spike lacks Zba, but it does not                    spike-exceptions
+  PASS  exception: gcc refuses V alone for another reason              gcc-exceptions
+  PASS  exception: Zba not announced, but it is                        qemu-rva23, qemu-server, qemu-candidate, qemu-exceptions
+  PASS  exception: an extra that is not there                          qemu-exceptions
+  PASS  exception: forced-off, but never on                            qemu-exceptions
+  PASS  exception: forced-off, but in every level                      structure
+  PASS  exception: a kind that is not checked for the tool             structure
+  PASS  exception: unknown tool                                        structure
+  PASS  exception: empty list                                          structure
+  PASS  exception: unknown key                                         structure, spike-exceptions
+  PASS  exception: not an extension of the spec                        structure
+  PASS  exception: missing and no-switch at once                       structure, spike-rva23, spike-server, spike-candidate, spike-exceptions
+  PASS  rva23: one too many                                            rva23-profile, qemu-models
+  PASS  server: one too many                                           qemu-models
+  PASS  server: one too many that QEMU does not know                   document, qemu-models
+  PASS  candidate: one too many                                        document
+  PASS  candidate: a name no tool knows                                document, qemu-candidate, qemu-exceptions, spike-candidate, spike-exceptions, gcc-candidate, gcc-exceptions
+  PASS  candidate moved to rva23                                       rva23-profile, document, qemu-models
+  PASS  rva23: Zawrs moved up                                          rva23-profile, qemu-models
+  PASS  rva23: QEMU's model has more                                   rva23-profile, qemu-models
+  PASS  listed twice                                                   structure, rva23-profile, document, qemu-models, qemu-rva23, qemu-server, gcc-rva23, gcc-server
+  PASS  mmode on a name that is not machine-level                      structure
+  PASS  mmode for something in a higher level                          structure
+  PASS  implies a higher level                                         structure
+  PASS  misspelt key                                                   structure
+  PASS  unknown hart parameter                                         structure
+  PASS  wrong privileged version                                       rva23-profile
+  PASS  vlen too small for V                                           rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate, qemu-exceptions
+  PASS  wrong cache block                                              rva23-profile, qemu-models, qemu-rva23, qemu-server, qemu-candidate
+  PASS  hart setting not as in rva23s64                                qemu-models
+  PASS  hart setting not as in riscv-server-ref                        qemu-models
+  PASS  candidate only in the document                                 document
+  PASS  section 6 of the document gone                                 checker-ran
+  PASS  tool: warns                                                    spike-rva23, spike-server, spike-candidate, spike-exceptions
+  PASS  tool: fails without a message                                  gcc-rva23, gcc-server, gcc-candidate, gcc-exceptions
+  PASS  tool: does not start                                           spike-rva23, spike-server, spike-candidate, spike-exceptions
+  PASS  tool: talks nonsense                                           qemu-models, qemu-exceptions
+  PASS  tool: not installed                                            gcc-rva23, gcc-server, gcc-candidate, gcc-exceptions
+  PASS  tool: not installed, exceptions                                gcc-rva23, gcc-server, gcc-candidate, gcc-exceptions
+  PASS  tool: QEMU lists no extensions                                 qemu-exceptions
+  PASS  tool: QEMU has no such property                                qemu-models
+neg-spec: 194/194 PASS

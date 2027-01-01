@@ -1,0 +1,144 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-traffic",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T02:43:53+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "known",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/known.log",
+   "evidence_sha256": "fd7f0449cb8c62c83d3ecf7fb31e16a96bed67bb9a1e3e83506a1fa7e9d4128a"
+  },
+  {
+   "id": "known-icount",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/known-icount.log",
+   "evidence_sha256": "fd7f0449cb8c62c83d3ecf7fb31e16a96bed67bb9a1e3e83506a1fa7e9d4128a"
+  },
+  {
+   "id": "functions",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/functions.log",
+   "evidence_sha256": "f821f401f42cb945dfc3d84f5f1b4d86df0a92dcacf1e901b606f4cf1085aa66"
+  },
+  {
+   "id": "one-4",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/one-4.log",
+   "evidence_sha256": "cc3642c179417f1717c2da551f9a09505359a0a9f4e507b92b9e028cb7d41464"
+  },
+  {
+   "id": "one-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/one-16.log",
+   "evidence_sha256": "e2e5b24c726753401e10d374a02fe3f3b1a906126c68473d920171895b17a77c"
+  },
+  {
+   "id": "one-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/one-64.log",
+   "evidence_sha256": "e2893e22ea25428802ebd0997a918e4fe268e220843f6cd63028cad17a8770b8"
+  },
+  {
+   "id": "two-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/two-64.log",
+   "evidence_sha256": "7a16f87a7ae83fd6ffb411272818b4c91ceee10965abe690ffa1c1971588d0cd"
+  },
+  {
+   "id": "four-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/four-16.log",
+   "evidence_sha256": "35c1cd38d1ab303e121d263ff17561605a259cf40194062567572bf74fe4d451"
+  },
+  {
+   "id": "mixed",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/mixed.log",
+   "evidence_sha256": "1bbaeda0693647e89fda7a8217ce59e346d3e14bc4afc42a3984a1ffccc01c12"
+  },
+  {
+   "id": "llm-int8-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/llm-int8-64.log",
+   "evidence_sha256": "51286df09d63609fa1959cc998da696adff47d3fc17f2fb090f9682d0ed25ed1"
+  },
+  {
+   "id": "llm-int4-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/llm-int4-64.log",
+   "evidence_sha256": "235dd9ca50a3983f727b1d092cd227be762f8ea8fc8dc11e8bd3226807db966f"
+  },
+  {
+   "id": "llm-int8-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/llm-int8-16.log",
+   "evidence_sha256": "d33564ba24a3f942c8e9da51e43f482e36bed4134aa9df097f51f9e672e8b489"
+  },
+  {
+   "id": "llm-int4-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-traffic/llm-int4-16.log",
+   "evidence_sha256": "eefaa9917f0e8920c868ea5b244910b5c147345abc20604c35e0679f66d9a9c4"
+  }
+ ]
+}

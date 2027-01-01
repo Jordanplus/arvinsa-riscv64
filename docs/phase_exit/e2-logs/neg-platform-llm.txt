@@ -1,0 +1,171 @@
+In file included from <clone>/platform/rv_hart.cc:3:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream:323:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__ostream/basic_ostream.h:19:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/num.h:19:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale_dir/check_grouping.h:14:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/ios:228:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:28:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:654:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view:221:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string_view.h:22:41: warning: 'char_traits<fmt::detail::char8_type>' is deprecated: char_traits<T> for T not equal to char, wchar_t, char8_t, char16_t or char32_t is non-standard and is provided for a temporary period. It will be removed in a future release, so please migrate off of it. [-Wdeprecated-declarations]
+   22 | template <class _CharT, class _Traits = char_traits<_CharT> >
+      |                                         ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:377:26: note: in instantiation of default argument for 'basic_string_view<fmt::detail::char8_type>' required here
+  377 | template <typename Char> using std_string_view = std::basic_string_view<Char>;
+      |                          ^~~~~
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:467:50: note: in instantiation of template type alias 'std_string_view' requested here
+  467 |                                       S, detail::std_string_view<Char>>::value)>
+      |                                                  ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:335:43: note: expanded from macro 'FMT_ENABLE_IF'
+  335 | #  define FMT_ENABLE_IF(...) enable_if_t<(__VA_ARGS__), int> = 0
+      |                                           ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:713:57: note: in instantiation of template class 'fmt::basic_string_view<fmt::detail::char8_type>' requested here
+  713 | inline auto compute_width(basic_string_view<char8_type> s) -> size_t {
+      |                                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string.h:24:8: note: 'char_traits<fmt::detail::char8_type>' has been explicitly marked deprecated here
+   24 | struct _LIBCPP_DEPRECATED_(
+      |        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:555:53: note: expanded from macro '_LIBCPP_DEPRECATED_'
+  555 | #      define _LIBCPP_DEPRECATED_(m) __attribute__((__deprecated__(m)))
+      |                                                     ^
+In file included from <clone>/platform/rv_hart.cc:5:
+In file included from <clone>/.tools/qbox/qemu-components/cpu_riscv/cpu_riscv64/include/riscv64.h:15:
+In file included from <clone>/.tools/qbox/qemu-components/common/include/libqemu-cxx/target/riscv.h:11:
+In file included from <clone>/.tools/qbox/qemu-components/common/include/libqemu-cxx/libqemu-cxx.h:33:
+In file included from <clone>/.tools/qbox/build/_deps/scp-src/report/include/scp/report.h:41:
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:4168:27: warning: identifier '_a' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 4168 | constexpr auto operator"" _a(const char* s, size_t) -> detail::udl_arg<char> {
+      |                ~~~~~~~~~~~^~
+      |                operator""_a
+In file included from <clone>/platform/rv_hart.cc:5:
+In file included from <clone>/.tools/qbox/qemu-components/cpu_riscv/cpu_riscv64/include/riscv64.h:20:
+In file included from <clone>/.tools/qbox/qemu-components/common/include/cpu.h:25:
+In file included from <clone>/.tools/qbox/qemu-components/common/include/device.h:14:
+In file included from <clone>/.tools/qbox/qemu-components/common/include/qemu-instance.h:33:
+<clone>/.tools/qbox/qemu-components/common/include/mcips-plugin.h:23:5: warning: 'sc_has_process_used' is deprecated: SC_HAS_PROCESS(user_module_name) is obsolete in IEEE 1666-2023, define SC_ALLOW_DEPRECATED_IEEE_API to suppress. [-Wdeprecated-declarations]
+   23 |     SC_HAS_PROCESS(McipsPlugin);
+      |     ^
+<clone>/.tools/qbox/build/_deps/systemclanguage-src/src/sysc/kernel/sc_module.h:418:28: note: expanded from macro 'SC_HAS_PROCESS'
+  418 |     static_assert(sc_core::sc_has_process_used, "no-op to avoid stray ';'")
+      |                            ^
+<clone>/.tools/qbox/build/_deps/systemclanguage-src/src/sysc/kernel/sc_module.h:413:7: note: 'sc_has_process_used' has been explicitly marked deprecated here
+  413 |     [[deprecated("SC_HAS_PROCESS(user_module_name) is obsolete in IEEE 1666-2023, define SC_ALLOW_DEPRECATED_IEEE_API to suppress.")]]
+      |       ^
+In file included from <clone>/platform/rv_hart.cc:5:
+<clone>/.tools/qbox/qemu-components/cpu_riscv/cpu_riscv64/include/riscv64.h:74:10: warning: 'before_end_of_elaboration' overrides a member function but is not marked 'override' [-Winconsistent-missing-override]
+   74 |     void before_end_of_elaboration()
+      |          ^
+<clone>/.tools/qbox/qemu-components/common/include/cpu.h:646:10: note: overridden virtual function is here
+  646 |     void before_end_of_elaboration() override
+      |          ^
+4 warnings generated.
+In file included from <clone>/platform/rv_npu.cc:24:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:197:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:28:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:654:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view:221:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string_view.h:22:41: warning: 'char_traits<fmt::detail::char8_type>' is deprecated: char_traits<T> for T not equal to char, wchar_t, char8_t, char16_t or char32_t is non-standard and is provided for a temporary period. It will be removed in a future release, so please migrate off of it. [-Wdeprecated-declarations]
+   22 | template <class _CharT, class _Traits = char_traits<_CharT> >
+      |                                         ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:377:26: note: in instantiation of default argument for 'basic_string_view<fmt::detail::char8_type>' required here
+  377 | template <typename Char> using std_string_view = std::basic_string_view<Char>;
+      |                          ^~~~~
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:467:50: note: in instantiation of template type alias 'std_string_view' requested here
+  467 |                                       S, detail::std_string_view<Char>>::value)>
+      |                                                  ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:335:43: note: expanded from macro 'FMT_ENABLE_IF'
+  335 | #  define FMT_ENABLE_IF(...) enable_if_t<(__VA_ARGS__), int> = 0
+      |                                           ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:713:57: note: in instantiation of template class 'fmt::basic_string_view<fmt::detail::char8_type>' requested here
+  713 | inline auto compute_width(basic_string_view<char8_type> s) -> size_t {
+      |                                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string.h:24:8: note: 'char_traits<fmt::detail::char8_type>' has been explicitly marked deprecated here
+   24 | struct _LIBCPP_DEPRECATED_(
+      |        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:555:53: note: expanded from macro '_LIBCPP_DEPRECATED_'
+  555 | #      define _LIBCPP_DEPRECATED_(m) __attribute__((__deprecated__(m)))
+      |                                                     ^
+In file included from <clone>/platform/rv_npu.cc:32:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/module_factory_registery.h:12:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/cciutils.h:11:
+In file included from <clone>/.tools/qbox/build/_deps/scp-src/report/include/scp/report.h:41:
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:4168:27: warning: identifier '_a' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 4168 | constexpr auto operator"" _a(const char* s, size_t) -> detail::udl_arg<char> {
+      |                ~~~~~~~~~~~^~
+      |                operator""_a
+2 warnings generated.
+  PASS  a tile of A is one row off: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 32768; DIFFERENT array 3049; DIFFERENT reference -8067; DIFFERENT refe
+  PASS  the scales of the groups are mixed up: the logits are not those of the simulation: half of the steps differ by more than 5.6999; the logits are far from the simulation: 
+  PASS  WHI is never set: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 0; DIFFERENT array 562; DIFFERENT reference 999; DIFFERENT reference 9
+  PASS  the first tile of a sum adds too: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 64; DIFFERENT array 22949; DIFFERENT reference 7058; DIFFERENT referen
+  PASS  no tile adds: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 0; DIFFERENT array 3722; DIFFERENT reference 15891; DIFFERENT referenc
+  PASS  a group adds to the one before: NPU_RUN -22; it did not run to the end
+  PASS  INT4 weights without the W4 mode: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 0; DIFFERENT array -10558; DIFFERENT reference 999; DIFFERENT referenc
+  PASS  every tile uses the weights of the first: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 0; DIFFERENT array 27077; DIFFERENT reference 15891; DIFFERENT referen
+  PASS  the two halves of a byte change places: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 0; DIFFERENT array -787; DIFFERENT reference 999; DIFFERENT reference 
+  PASS  the last inputs of a tile are not packed: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 0; DIFFERENT array 16055; DIFFERENT reference 15891; DIFFERENT referen
+  PASS  the weights start one tile late: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 0; DIFFERENT array -1055; DIFFERENT reference 999; DIFFERENT reference
+  PASS  the weights are loaded over the end of A: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 0; DIFFERENT array 23409; DIFFERENT reference 15891; DIFFERENT referen
+  PASS  the rows after the first part of A are read again: DIFFERENT inputs 2048; DIFFERENT outputs 1024; DIFFERENT at 14336; DIFFERENT array -65539; DIFFERENT reference -43206; DIFFERENT r
+  PASS  a job forgets where its outputs begin: DIFFERENT inputs 1024; DIFFERENT outputs 151936; DIFFERENT at 0; DIFFERENT array -22748; DIFFERENT reference -15437; DIFFERENT ref
+  PASS  the reference leaves out an input: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 0; DIFFERENT array 15891; DIFFERENT reference 16017; DIFFERENT referen
+  PASS  a new value does not reach the packed cache: DIFFERENT inputs 32; DIFFERENT outputs 128; DIFFERENT at 0; DIFFERENT array 0; DIFFERENT reference 13208; DIFFERENT reference 1320
+  PASS  a new key does not reach the packed cache: DIFFERENT inputs 128; DIFFERENT outputs 32; DIFFERENT at 0; DIFFERENT array 0; DIFFERENT reference 1105; DIFFERENT reference 1105;
+  PASS  the head has the scale of another token: the logits are not those of the simulation: half of the steps differ by more than 0.1859
+  PASS  the positions start at 1: the logits are not those of the simulation: half of the steps differ by more than 2.7445; the logits are far from the simulation: 
+  PASS  a token sees the next one: the two runs differ from token 0 on: 10733 and 10733
+  PASS  the scale of the values is left out: the logits are not those of the simulation: half of the steps differ by more than 2.1261; the logits are far from the simulation: 
+  PASS  softmax without the root of d: the logits are not those of the simulation: half of the steps differ by more than 0.4723
+  PASS  rounding down: the logits are not those of the simulation: half of the steps differ by more than 2.1803; the logits are far from the simulation: 
+  PASS  e^x is a little wrong: the logits are not those of the simulation: half of the steps differ by more than 0.3070
+  PASS  the converter forgets a scale: convert.py: model.layers.0.self_attn.q_proj.weight: a weight is not the nearest one; convert.py: model.layers.0.self_attn.q_proj.w
+  PASS  the converter changes two tensors: convert.py: model.layers.0.mlp.gate_proj.weight: a weight is not the nearest one; convert.py: model.layers.0.mlp.gate_proj.weight:
+  PASS  one layer of 28 has the norm of another: the logits are not those of the simulation: half of the steps differ by more than 1.7400; the logits are far from the simulation: 
+  PASS  one layer of 28 leaves out its MLP: the logits are not those of the simulation: half of the steps differ by more than 1.3683
+  PASS  only the last steps are wrong: the logits are far from the simulation: 1.18
+  PASS  some logits are too low: the logits are not those of the simulation: half of the steps differ by more than 0.3426; the logits are far from the simulation: 
+  PASS  the table of the positions starts again at 160: convert.py: cos: not that of the position; convert.py: sin: not that of the position
+In file included from <clone>/build/neg/platform-llm/36/rv_npu.cc:24:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:197:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:28:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:654:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view:221:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string_view.h:22:41: warning: 'char_traits<fmt::detail::char8_type>' is deprecated: char_traits<T> for T not equal to char, wchar_t, char8_t, char16_t or char32_t is non-standard and is provided for a temporary period. It will be removed in a future release, so please migrate off of it. [-Wdeprecated-declarations]
+   22 | template <class _CharT, class _Traits = char_traits<_CharT> >
+      |                                         ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:377:26: note: in instantiation of default argument for 'basic_string_view<fmt::detail::char8_type>' required here
+  377 | template <typename Char> using std_string_view = std::basic_string_view<Char>;
+      |                          ^~~~~
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:467:50: note: in instantiation of template type alias 'std_string_view' requested here
+  467 |                                       S, detail::std_string_view<Char>>::value)>
+      |                                                  ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:335:43: note: expanded from macro 'FMT_ENABLE_IF'
+  335 | #  define FMT_ENABLE_IF(...) enable_if_t<(__VA_ARGS__), int> = 0
+      |                                           ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:713:57: note: in instantiation of template class 'fmt::basic_string_view<fmt::detail::char8_type>' requested here
+  713 | inline auto compute_width(basic_string_view<char8_type> s) -> size_t {
+      |                                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string.h:24:8: note: 'char_traits<fmt::detail::char8_type>' has been explicitly marked deprecated here
+   24 | struct _LIBCPP_DEPRECATED_(
+      |        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:555:53: note: expanded from macro '_LIBCPP_DEPRECATED_'
+  555 | #      define _LIBCPP_DEPRECATED_(m) __attribute__((__deprecated__(m)))
+      |                                                     ^
+In file included from <clone>/build/neg/platform-llm/36/rv_npu.cc:32:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/module_factory_registery.h:12:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/cciutils.h:11:
+In file included from <clone>/.tools/qbox/build/_deps/scp-src/report/include/scp/report.h:41:
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:4168:27: warning: identifier '_a' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 4168 | constexpr auto operator"" _a(const char* s, size_t) -> detail::udl_arg<char> {
+      |                ~~~~~~~~~~~^~
+      |                operator""_a
+2 warnings generated.
+  PASS  the array and the reference see different inputs in the whole model: the two runs differ from token 0 on: 4730 and 4730
+  PASS  the run with the array does not use it: 0 bytes from the array, not 83697664
+  PASS  only the first product is by the array: 229376 bytes from the array, not 83697664
+  PASS  the program stops early: it did not run to the end
+  PASS  the driver swaps the pieces of a job: DIFFERENT inputs 1024; DIFFERENT outputs 2048; DIFFERENT at 0; DIFFERENT array 38869; DIFFERENT reference 15891; DIFFERENT referen
+  PASS  the array never says that there is room: NPU_RUN -110; kernel: npu 11000000.npu: no interrupt: 13 of 593 commands sent, 12 free, ERROR 0x0, 1024 and 2048 beats left; it di
+neg-platform-llm: 37/37 PASS

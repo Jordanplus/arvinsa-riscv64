@@ -1,0 +1,1 @@
+PASS: qwen3 installed in .tools/qwen3

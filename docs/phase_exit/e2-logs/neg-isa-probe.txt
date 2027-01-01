@@ -1,0 +1,337 @@
+not removed: I, Zicsr (the probe program needs them)
+always-on: in 66 of the 230 removals the main probe of the extension goes on working, as exceptions.toml says
+never seen to fail: I, Sm:gva, Sm:instret_write, Zicbop, Ziccif, Zicsr, Zihintntl, Zihintpause, Zkt
+removal: 230/230 PASS
+  PASS  planted: nothing to remove 
+  PASS  planted faults 
+neg-remove: 47/47 PASS
+  PASS  spec: I removed                                                spike-rva23, spike-server, spike-candidate, coverage
+  PASS  spec: M removed                                                coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: A removed                                                qemu-rva23, qemu-server, qemu-candidate, coverage
+  PASS  spec: F removed                                                coverage
+  PASS  spec: D removed                                                coverage
+  PASS  spec: C removed                                                coverage, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: B removed                                                coverage, qemu-rva23, qemu-server, qemu-candidate, rva23-required
+  PASS  spec: V removed                                                coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: H removed                                                coverage, qemu-rva23, qemu-server, qemu-candidate, rva23-required, exceptions
+  PASS  spec: S removed                                                qemu-rva23, qemu-server, spike-rva23, spike-server, spike-candidate, coverage
+  PASS  spec: U removed                                                qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate
+  PASS  spec: Zmmul removed                                            coverage
+  PASS  spec: Zicsr removed                                            coverage
+  PASS  spec: Zicntr removed                                           coverage, qemu-rva23, qemu-server, qemu-candidate, rva23-required
+  PASS  spec: Zihpm removed                                            coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Zifencei removed                                         coverage, qemu-rva23, qemu-server, qemu-candidate, rva23-required
+  PASS  spec: Zicond removed                                           coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Zihintpause removed                                      coverage
+  PASS  spec: Zihintntl removed                                        coverage
+  PASS  spec: Zimop removed                                            qemu-candidate, coverage, qemu-rva23, qemu-server, spike-rva23, spike-server
+  PASS  spec: Zba removed                                              coverage
+  PASS  spec: Zbb removed                                              coverage
+  PASS  spec: Zbs removed                                              coverage
+  PASS  spec: Zkt removed                                              coverage
+  PASS  spec: Zaamo removed                                            coverage
+  PASS  spec: Zalrsc removed                                           coverage
+  PASS  spec: Zawrs removed                                            coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Za64rs removed                                           coverage, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Za128rs removed                                          coverage
+  PASS  spec: Ziccif removed                                           coverage
+  PASS  spec: Ziccrse removed                                          coverage
+  PASS  spec: Ziccamoa removed                                         coverage
+  PASS  spec: Zicclsm removed                                          coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, rva23-required, exceptions
+  PASS  spec: Zic64b removed                                           coverage
+  PASS  spec: Zicbom removed                                           coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Zicbop removed                                           coverage
+  PASS  spec: Zicboz removed                                           coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Zca removed                                              coverage
+  PASS  spec: Zcb removed                                              coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Zcd removed                                              coverage
+  PASS  spec: Zcmop removed                                            qemu-candidate, coverage, qemu-rva23, qemu-server, spike-rva23, spike-server
+  PASS  spec: Zfa removed                                              coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Zfhmin removed                                           coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Zve64d removed                                           coverage
+  PASS  spec: Zve64f removed                                           coverage
+  PASS  spec: Zve64x removed                                           coverage
+  PASS  spec: Zve32f removed                                           coverage
+  PASS  spec: Zve32x removed                                           coverage
+  PASS  spec: Zvl128b removed                                          coverage
+  PASS  spec: Zvl64b removed                                           coverage
+  PASS  spec: Zvl32b removed                                           coverage
+  PASS  spec: Zvfhmin removed                                          coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Zvbb removed                                             coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Zvkb removed                                             coverage
+  PASS  spec: Zvkt removed                                             coverage
+  PASS  spec: Supm removed                                             coverage
+  PASS  spec: Ssnpm removed                                            coverage, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Sscofpmf removed                                         coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Sstc removed                                             coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Ssccptr removed                                          coverage
+  PASS  spec: Sscounterenw removed                                     coverage
+  PASS  spec: Sstvala removed                                          coverage
+  PASS  spec: Sstvecd removed                                          coverage
+  PASS  spec: Ssu64xl removed                                          coverage
+  PASS  spec: Svbare removed                                           coverage
+  PASS  spec: Sv39 removed                                             qemu-rva23, qemu-candidate, coverage, qemu-server
+  PASS  spec: Svade removed                                            coverage, qemu-rva23, qemu-server, rva23-required
+  PASS  spec: Svpbmt removed                                           coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Svinval removed                                          coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Svnapot removed                                          coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  spec: Sha removed                                              coverage
+  PASS  spec: Shcounterenw removed                                     coverage
+  PASS  spec: Shvstvala removed                                        coverage
+  PASS  spec: Shtvala removed                                          coverage
+  PASS  spec: Shvstvecd removed                                        coverage
+  PASS  spec: Shvsatpa removed                                         coverage
+  PASS  spec: Shgatpa removed                                          coverage
+  PASS  spec: Ssstateen removed                                        coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required, exceptions
+  PASS  spec: Smstateen removed                                        coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required, exceptions
+  PASS  spec: Sv48 removed                                             coverage
+  PASS  spec: Zkr removed                                              coverage
+  PASS  spec: Sdtrig removed                                           coverage, qemu-rva23, qemu-server, qemu-candidate, exceptions
+  PASS  spec: Sdext removed                                            coverage, exceptions
+  PASS  spec: Ssstrict removed                                         coverage
+  PASS  spec: Ssaia removed                                            coverage, qemu-server, qemu-candidate, spike-server, spike-candidate, exceptions
+  PASS  spec: Sscsrind removed                                         coverage, qemu-server, qemu-candidate, spike-server, spike-candidate, exceptions
+  PASS  spec: Ssccfg removed                                           coverage, exceptions
+  PASS  spec: Smcdeleg removed                                         coverage, qemu-server, qemu-candidate, spike-server, spike-candidate, exceptions
+  PASS  spec: Smaia removed                                            spike-server, spike-candidate, coverage, qemu-server, qemu-candidate
+  PASS  spec: Smcsrind removed                                         coverage, qemu-server, qemu-candidate, spike-server, spike-candidate, exceptions
+  PASS  spec: Zicfilp removed                                          coverage, exceptions
+  PASS  spec: Zicfiss removed                                          coverage, exceptions
+  PASS  spec: Zvkng removed                                            coverage, qemu-candidate, spike-candidate
+  PASS  spec: Zvkn removed                                             coverage, qemu-candidate, spike-candidate
+  PASS  spec: Zvkned removed                                           coverage, qemu-candidate, spike-candidate
+  PASS  spec: Zvknhb removed                                           coverage, qemu-candidate, spike-candidate
+  PASS  spec: Zvknha removed                                           coverage, qemu-candidate, spike-candidate
+  PASS  spec: Zvkg removed                                             coverage, qemu-candidate, spike-candidate
+  PASS  spec: Zvbc removed                                             coverage
+  PASS  spec: Zacas removed                                            coverage, qemu-candidate, spike-candidate, exceptions
+  PASS  spec: Zabha removed                                            coverage, exceptions
+  PASS  spec: Ziccamoc removed                                         coverage, qemu-candidate, spike-candidate
+  PASS  spec: Zama16b removed                                          coverage, exceptions
+  PASS  spec: Sspm removed                                             coverage, qemu-rva23, qemu-server, qemu-candidate
+  PASS  spec: Smnpm removed                                            coverage, qemu-rva23, qemu-server, qemu-candidate, spike-candidate
+  PASS  spec: Svadu removed                                            coverage
+  PASS  spec: Svvptc removed                                           coverage
+  PASS  spec: Svrsw60t59b removed                                      coverage
+  PASS  spec: Ssqosid removed                                          coverage, exceptions
+  PASS  spec: Ssctr removed                                            coverage, exceptions
+  PASS  spec: Smctr removed                                            coverage, exceptions
+  PASS  spec: Ssdbltrp removed                                         coverage
+  PASS  spec: one too many                                             coverage
+  PASS  exceptions: qemu always-on ["Zkt"]: no why                     coverage
+  PASS  exceptions: qemu always-on ["Zkt"]: no src                     coverage
+  PASS  exceptions: spike always-on ["Zkt"]: no why                    coverage
+  PASS  exceptions: spike always-on ["Zkt"]: no src                    coverage
+  PASS  exceptions: qemu lacks ["Zama16b:amocas", "Zama16b:zabha"]: removed qemu-candidate
+  PASS  exceptions: qemu lacks ["Zama16b:amocas", "Zama16b:zabha"]: no why coverage
+  PASS  exceptions: qemu lacks ["Zama16b:amocas", "Zama16b:zabha"]: no src coverage
+  PASS  exceptions: qemu lacks ["Zama16b:across"]: removed             qemu-candidate
+  PASS  exceptions: qemu lacks ["Zama16b:across"]: no why              coverage
+  PASS  exceptions: qemu lacks ["Zama16b:across"]: no src              coverage
+  PASS  exceptions: qemu always-on ["C"]: no why                       coverage
+  PASS  exceptions: qemu always-on ["C"]: no src                       coverage
+  PASS  exceptions: spike always-on ["A", "B"]: no why                 coverage
+  PASS  exceptions: spike always-on ["A", "B"]: no src                 coverage
+  PASS  exceptions: qemu always-on ["Zihintpause", "Zihintntl", "Zicbop"]: no why coverage
+  PASS  exceptions: qemu always-on ["Zihintpause", "Zihintntl", "Zicbop"]: no src coverage
+  PASS  exceptions: spike always-on ["Zihintpause", "Zihintntl", "Zicbop"]: no why coverage
+  PASS  exceptions: spike always-on ["Zihintpause", "Zihintntl", "Zicbop"]: no src coverage
+  PASS  exceptions: spike always-on ["Zifencei"]: no why               coverage
+  PASS  exceptions: spike always-on ["Zifencei"]: no src               coverage
+  PASS  exceptions: qemu always-on ["Ziccif", "Ziccrse", "Ziccamoa", "Zicca: no why coverage
+  PASS  exceptions: qemu always-on ["Ziccif", "Ziccrse", "Ziccamoa", "Zicca: no src coverage
+  PASS  exceptions: spike always-on ["Ziccif", "Ziccrse", "Ziccamoa", "Zicca: no why coverage
+  PASS  exceptions: spike always-on ["Ziccif", "Ziccrse", "Ziccamoa", "Zicca: no src coverage
+  PASS  exceptions: qemu always-on ["Za64rs", "Za128rs"]: no why       coverage
+  PASS  exceptions: qemu always-on ["Za64rs", "Za128rs"]: no src       coverage
+  PASS  exceptions: spike always-on ["Za128rs"]: no why                coverage
+  PASS  exceptions: spike always-on ["Za128rs"]: no src                coverage
+  PASS  exceptions: qemu lacks ["Zacas:x0"]: removed                   qemu-candidate
+  PASS  exceptions: qemu lacks ["Zacas:x0"]: no why                    coverage
+  PASS  exceptions: qemu lacks ["Zacas:x0"]: no src                    coverage
+  PASS  exceptions: qemu always-on ["Zvkt"]: no why                    coverage
+  PASS  exceptions: qemu always-on ["Zvkt"]: no src                    coverage
+  PASS  exceptions: spike always-on ["Zvkt"]: no why                   coverage
+  PASS  exceptions: spike always-on ["Zvkt"]: no src                   coverage
+  PASS  exceptions: qemu lacks ["Ssqosid"]: removed                    qemu-candidate
+  PASS  exceptions: qemu lacks ["Ssqosid"]: no why                     coverage
+  PASS  exceptions: qemu lacks ["Ssqosid"]: no src                     coverage
+  PASS  exceptions: qemu lacks ["Zicfiss:ordinary_page", "Zicfiss:bare": removed qemu-candidate
+  PASS  exceptions: qemu lacks ["Zicfiss:ordinary_page", "Zicfiss:bare": no why coverage
+  PASS  exceptions: qemu lacks ["Zicfiss:ordinary_page", "Zicfiss:bare": no src coverage
+  PASS  exceptions: qemu lacks ["Zicfiss:load_with_sse_off"]: removed  qemu-candidate
+  PASS  exceptions: qemu lacks ["Zicfiss:load_with_sse_off"]: no why   coverage
+  PASS  exceptions: qemu lacks ["Zicfiss:load_with_sse_off"]: no src   coverage
+  PASS  exceptions: qemu lacks ["Zicfiss:sse_rdonly0"]: removed        qemu-candidate
+  PASS  exceptions: qemu lacks ["Zicfiss:sse_rdonly0"]: no why         coverage
+  PASS  exceptions: qemu lacks ["Zicfiss:sse_rdonly0"]: no src         coverage
+  PASS  exceptions: qemu lacks ["Zicfiss:ssp_low_bits"]: removed       qemu-candidate
+  PASS  exceptions: qemu lacks ["Zicfiss:ssp_low_bits"]: no why        coverage
+  PASS  exceptions: qemu lacks ["Zicfiss:ssp_low_bits"]: no src        coverage
+  PASS  exceptions: spike extra ["Sv48"]: removed                      spike-rva23
+  PASS  exceptions: spike extra ["Sv48"]: no why                       coverage
+  PASS  exceptions: spike extra ["Sv48"]: no src                       coverage
+  PASS  exceptions: spike always-on ["Sv39", "Sv48"]: no why           coverage
+  PASS  exceptions: spike always-on ["Sv39", "Sv48"]: no src           coverage
+  PASS  exceptions: qemu extra ["Ssstrict"]: removed                   qemu-rva23
+  PASS  exceptions: qemu extra ["Ssstrict"]: no why                    coverage
+  PASS  exceptions: qemu extra ["Ssstrict"]: no src                    coverage
+  PASS  exceptions: spike extra ["Ssstrict"]: removed                  spike-rva23
+  PASS  exceptions: spike extra ["Ssstrict"]: no why                   coverage
+  PASS  exceptions: spike extra ["Ssstrict"]: no src                   coverage
+  PASS  exceptions: qemu always-on ["Ssccptr", "Sscounterenw", "Sstvala", ": no why coverage
+  PASS  exceptions: qemu always-on ["Ssccptr", "Sscounterenw", "Sstvala", ": no src coverage
+  PASS  exceptions: qemu always-on ["Ssu64xl", "Svbare"]: no why       coverage
+  PASS  exceptions: qemu always-on ["Ssu64xl", "Svbare"]: no src       coverage
+  PASS  exceptions: spike always-on ["Ssccptr", "Sscounterenw", "Sstvala", ": no why coverage
+  PASS  exceptions: spike always-on ["Ssccptr", "Sscounterenw", "Sstvala", ": no src coverage
+  PASS  exceptions: qemu always-on ["Svade"]: no why                   coverage
+  PASS  exceptions: qemu always-on ["Svade"]: no src                   coverage
+  PASS  exceptions: spike always-on ["Svade"]: no why                  coverage
+  PASS  exceptions: spike always-on ["Svade"]: no src                  coverage
+  PASS  exceptions: qemu extra ["Svvptc"]: removed                     qemu-rva23, qemu-server
+  PASS  exceptions: qemu extra ["Svvptc"]: no why                      coverage
+  PASS  exceptions: qemu extra ["Svvptc"]: no src                      coverage
+  PASS  exceptions: spike extra ["Svvptc"]: removed                    spike-rva23, spike-server
+  PASS  exceptions: spike extra ["Svvptc"]: no why                     coverage
+  PASS  exceptions: spike extra ["Svvptc"]: no src                     coverage
+  PASS  exceptions: qemu always-on ["Svvptc"]: no why                  coverage
+  PASS  exceptions: qemu always-on ["Svvptc"]: no src                  coverage
+  PASS  exceptions: spike always-on ["Svvptc"]: no why                 coverage
+  PASS  exceptions: spike always-on ["Svvptc"]: no src                 coverage
+  PASS  exceptions: qemu always-on ["Supm"]: no why                    coverage
+  PASS  exceptions: qemu always-on ["Supm"]: no src                    coverage
+  PASS  exceptions: spike always-on ["Supm"]: no why                   coverage
+  PASS  exceptions: spike always-on ["Supm"]: no src                   coverage
+  PASS  exceptions: qemu lacks ["Zicfilp:guest"]: removed              qemu-candidate
+  PASS  exceptions: qemu lacks ["Zicfilp:guest"]: no why               coverage
+  PASS  exceptions: qemu lacks ["Zicfilp:guest"]: no src               coverage
+  PASS  exceptions: any untestable ["Sdext"]: removed                  coverage
+  PASS  exceptions: any untestable ["Sdext"]: no why                   coverage
+  PASS  exceptions: any untestable ["Sdext"]: no src                   coverage
+  PASS  exceptions: qemu always-on ["Sha", "Shcounterenw", "Shvstvala", "Sh: no why coverage
+  PASS  exceptions: qemu always-on ["Sha", "Shcounterenw", "Shvstvala", "Sh: no src coverage
+  PASS  exceptions: spike always-on ["Sha", "Shcounterenw", "Shvstvala", "Sh: no why coverage
+  PASS  exceptions: spike always-on ["Sha", "Shcounterenw", "Shvstvala", "Sh: no src coverage
+  PASS  exceptions: qemu always-on ["Smcsrind"]: no why                coverage
+  PASS  exceptions: qemu always-on ["Smcsrind"]: no src                coverage
+  PASS  exceptions: spike always-on ["Sscsrind", "Smcsrind", "Smcsrind:vu"]: no why coverage
+  PASS  exceptions: spike always-on ["Sscsrind", "Smcsrind", "Smcsrind:vu"]: no src coverage
+  PASS  exceptions: qemu lacks ["Smstateen:zero_bits"]: removed        qemu-rva23, qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Smstateen:zero_bits"]: no why         coverage
+  PASS  exceptions: qemu lacks ["Smstateen:zero_bits"]: no src         coverage
+  PASS  exceptions: qemu lacks ["Smcsrind:vu"]: removed                qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Smcsrind:vu"]: no why                 coverage
+  PASS  exceptions: qemu lacks ["Smcsrind:vu"]: no src                 coverage
+  PASS  exceptions: qemu lacks ["Ssaia:hvictl", "Ssaia:hvictl_ssi"]: removed qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Ssaia:hvictl", "Ssaia:hvictl_ssi"]: no why coverage
+  PASS  exceptions: qemu lacks ["Ssaia:hvictl", "Ssaia:hvictl_ssi"]: no src coverage
+  PASS  exceptions: spike lacks ["Ssaia:hvictl_ssi"]: removed          spike-server, spike-candidate
+  PASS  exceptions: spike lacks ["Ssaia:hvictl_ssi"]: no why           coverage
+  PASS  exceptions: spike lacks ["Ssaia:hvictl_ssi"]: no src           coverage
+  PASS  exceptions: qemu lacks ["Ssccfg:guest"]: removed               qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Ssccfg:guest"]: no why                coverage
+  PASS  exceptions: qemu lacks ["Ssccfg:guest"]: no src                coverage
+  PASS  exceptions: qemu lacks ["Smcdeleg:masked"]: removed            qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Smcdeleg:masked"]: no why             coverage
+  PASS  exceptions: qemu lacks ["Smcdeleg:masked"]: no src             coverage
+  PASS  exceptions: qemu lacks ["Smctr:entry_access"]: removed         qemu-candidate
+  PASS  exceptions: qemu lacks ["Smctr:entry_access"]: no why          coverage
+  PASS  exceptions: qemu lacks ["Smctr:entry_access"]: no src          coverage
+  PASS  exceptions: spike lacks ["Ssccfg:lcofi"]: removed              spike-server, spike-candidate
+  PASS  exceptions: spike lacks ["Ssccfg:lcofi"]: no why               coverage
+  PASS  exceptions: spike lacks ["Ssccfg:lcofi"]: no src               coverage
+  PASS  exceptions: spike lacks ["Ssctr", "Smctr", "Smctr:entry_access"]: removed spike-candidate
+  PASS  exceptions: spike lacks ["Ssctr", "Smctr", "Smctr:entry_access"]: no why coverage
+  PASS  exceptions: spike lacks ["Ssctr", "Smctr", "Smctr:entry_access"]: no src coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:write0"]: removed              qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Sdtrig:write0"]: no why               coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:write0"]: no src               coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:action1"]: removed             qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Sdtrig:action1"]: no why              coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:action1"]: no src              coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:icount"]: removed              qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Sdtrig:icount"]: no why               coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:icount"]: no src               coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:icount_down"]: removed         qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Sdtrig:icount_down"]: no why          coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:icount_down"]: no src          coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:itrigger", "Sdtrig:etrigger"]: removed qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Sdtrig:itrigger", "Sdtrig:etrigger"]: no why coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:itrigger", "Sdtrig:etrigger"]: no src coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:sselect", "Sdtrig:mhselect"]: removed qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Sdtrig:sselect", "Sdtrig:mhselect"]: no why coverage
+  PASS  exceptions: qemu lacks ["Sdtrig:sselect", "Sdtrig:mhselect"]: no src coverage
+  PASS  exceptions: qemu lacks ["Smaia:iprio0"]: removed               qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Smaia:iprio0"]: no why                coverage
+  PASS  exceptions: qemu lacks ["Smaia:iprio0"]: no src                coverage
+  PASS  exceptions: qemu lacks ["Sm:tsr_tw"]: removed                  qemu-rva23, qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Sm:tsr_tw"]: no why                   coverage
+  PASS  exceptions: qemu lacks ["Sm:tsr_tw"]: no src                   coverage
+  PASS  exceptions: qemu lacks ["Sm:vs_pending"]: removed              qemu-rva23, qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Sm:vs_pending"]: no why               coverage
+  PASS  exceptions: qemu lacks ["Sm:vs_pending"]: no src               coverage
+  PASS  exceptions: qemu lacks ["Sm:event_switch"]: removed            qemu-rva23, qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Sm:event_switch"]: no why             coverage
+  PASS  exceptions: qemu lacks ["Sm:event_switch"]: no src             coverage
+  PASS  exceptions: qemu lacks ["Sm:pmp_inside"]: removed              qemu-rva23, qemu-server, qemu-candidate
+  PASS  exceptions: qemu lacks ["Sm:pmp_inside"]: no why               coverage
+  PASS  exceptions: qemu lacks ["Sm:pmp_inside"]: no src               coverage
+  PASS  exceptions: qemu lacks Zba, but it does not                    exceptions
+  PASS  exceptions: spike has an extra Zvkg, but it does not           exceptions
+  PASS  exceptions: Zba untestable, but it has a probe                 coverage
+  PASS  exceptions: a name that is no probe                            coverage
+  PASS  exceptions: unknown kind                                       coverage
+  PASS  exceptions: untestable on one tool only                        coverage
+  PASS  exceptions: empty list                                         coverage
+  PASS  exceptions: unknown key                                        coverage
+  PASS  exceptions: Zba twice                                          coverage
+  PASS  exceptions: Zkt is required, but called untestable             coverage
+  PASS  exceptions: tool any for lacks                                 coverage
+  PASS  exceptions: always-on for a name that is no probe              coverage
+  PASS  exceptions: a misspelt table                                   coverage
+  PASS  exceptions: blank why                                          coverage
+  PASS  exceptions: fails only where the level has it not              exceptions
+  PASS  exceptions: a part fails, only the extension is in the list    spike-candidate
+  PASS  spec: Zba moved from rva23 to server                           coverage
+  PASS  tool: qemu without Zba                                         qemu-rva23, qemu-server, qemu-candidate, rva23-required
+  PASS  tool: qemu without Zba, required                               qemu-rva23, qemu-server, qemu-candidate, rva23-required
+  PASS  tool: qemu hangs                                               qemu-rva23, qemu-server, qemu-candidate
+  PASS  tool: qemu stops early                                         qemu-rva23, qemu-server, qemu-candidate
+  PASS  tool: qemu exit code                                           qemu-rva23, qemu-server, qemu-candidate
+  PASS  tool: qemu not installed                                       tools
+  PASS  tool: spike without Zba                                        spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  tool: spike without Zba, required                              spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  tool: spike hangs                                              spike-rva23, spike-server, spike-candidate
+  PASS  tool: spike stops early                                        spike-rva23, spike-server, spike-candidate
+  PASS  tool: spike exit code                                          spike-rva23, spike-server, spike-candidate
+  PASS  tool: spike not installed                                      tools
+  PASS  tool: extension that should be off                             qemu-rva23
+  PASS  tool: qemu prints another line                                 qemu-rva23, qemu-server, qemu-candidate
+  PASS  tool: qemu prints after the end                                qemu-rva23, qemu-server, qemu-candidate
+  PASS  tool: qemu probe without a result                              qemu-rva23, qemu-server, qemu-candidate
+  PASS  tool: qemu warns                                               qemu-rva23, qemu-server, qemu-candidate
+  PASS  tool: spike prints another line                                spike-rva23, spike-server, spike-candidate
+  PASS  tool: spike prints after the end                               spike-rva23, spike-server, spike-candidate
+  PASS  tool: spike probe without a result                             spike-rva23, spike-server, spike-candidate
+  PASS  tool: spike warns                                              spike-rva23, spike-server, spike-candidate
+  PASS  tool: qemu, a probe for -icount fails there                    qemu-rva23, qemu-server, qemu-candidate, rva23-required
+  PASS  tool: qemu, another probe fails without -icount                qemu-rva23, qemu-server, qemu-candidate
+  PASS  tool: qemu, another probe fails with -icount                   qemu-rva23, qemu-server, qemu-candidate
+  PASS  tool: qemu breaks with -icount                                 qemu-rva23, qemu-server, qemu-candidate
+  PASS  tool: qemu, event_switch is right                              exceptions
+  PASS  tool: spike without Zba at level server only                   spike-server, rva23-required
+  PASS  tool: spike breaks at level server only                        spike-server
+  PASS  tool: spike loses a probe at level rva23 only                  same-probes
+  PASS  tool: spike has Svvptc at level rva23, but not at server       exceptions
+  PASS  tool: spike lacks Zkr at candidate only, and is excused        exceptions
+  PASS  program: does not compile                                      build
+  PASS  program: one probe less                                        coverage
+  PASS  program: a probe twice                                         qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate
+  PASS  program: a warning of the compiler                             build
+  PASS  program: a part of an unknown extension                        coverage
+  PASS  program: a part works where the extension is off               coverage, qemu-rva23, spike-rva23
+  PASS  program: a jump to address 0                                   coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+  PASS  program: a part is lost                                        coverage
+  PASS  program: a trap where none is expected                         coverage, qemu-rva23, qemu-server, qemu-candidate, spike-rva23, spike-server, spike-candidate, rva23-required
+neg-isa-probe: 329/329 PASS

@@ -1,0 +1,74 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "llm-check",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T02:35:26+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "tape",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/tape.log",
+   "evidence_sha256": "d776b3fbc11b653b5ab12cf4dcbc2dd4b5d7f1340769d43c253daf11774f3c30"
+  },
+  {
+   "id": "same",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/same.log",
+   "evidence_sha256": "1f0ba17a44accc23c914c74cbdd25f509eccb6efa12b1a2c154bbba17e1a3a31"
+  },
+  {
+   "id": "secrets",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/secrets.log",
+   "evidence_sha256": "b16e30c6ca778be42118e4515dc8852b3ed19dc45f824258e2226df4546c442e"
+  },
+  {
+   "id": "cap",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/cap.log",
+   "evidence_sha256": "9437d5f56424898d5642297b3351e547f7d5340c46726edfdf3ee95799e8d79f"
+  },
+  {
+   "id": "broken",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/broken.log",
+   "evidence_sha256": "bf51897f558608269be031e225a6e921167207714c83107d50fc89ea2ed75fdf"
+  },
+  {
+   "id": "differs",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/llm-check/differs.log",
+   "evidence_sha256": "58bffd1c298bbc97dd82352123c33def6333227c3edc0943a2082df0c3152d49"
+  }
+ ]
+}

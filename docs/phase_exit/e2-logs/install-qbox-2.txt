@@ -1,0 +1,7 @@
+== qbox: fetch-qbox (13:27:05)
+== qbox: submodules-qbox (13:27:07)
+== qbox: fetch-libqemu (13:27:07)
+== qbox: patch (13:27:13)
+== qbox: configure (13:27:14)
+== qbox: build (13:28:01)
+PASS: qbox installed in .tools/qbox

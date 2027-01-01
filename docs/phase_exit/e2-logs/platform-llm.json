@@ -1,0 +1,84 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-llm",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T02:48:54+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "int8",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-llm/int8.log",
+   "evidence_sha256": "e165231c9b8e13b39be01d219d8d4391ab8140e7e346a6e7b2cb9456fcfa4573"
+  },
+  {
+   "id": "int4",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-llm/int4.log",
+   "evidence_sha256": "af77cfe42a870783366cc9b803cdf54a856e4c5c43f363b0926c81e36c255b58"
+  },
+  {
+   "id": "batch",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-llm/batch.log",
+   "evidence_sha256": "b6d9df4c1b6f61e315525a969fe9818d42580bd842bfe06721c3a5e7f8f4d2b1"
+  },
+  {
+   "id": "layer-int8-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-llm/layer-int8-64.log",
+   "evidence_sha256": "949bd8c3eaa5ff3027522ccb77cb8d8410caf8f17802c32d649f9d63ba091b8a"
+  },
+  {
+   "id": "layer-int4-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-llm/layer-int4-64.log",
+   "evidence_sha256": "c542da63eb811b8925147b1d931470ac80bae9ffa798b95de1afff54a8aba726"
+  },
+  {
+   "id": "layer-int8-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-llm/layer-int8-16.log",
+   "evidence_sha256": "d4a02d58ba9718e5a5e2f71a6e0c00f1c94f171d012e68dc573d8c156645289c"
+  },
+  {
+   "id": "layer-int4-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-llm/layer-int4-16.log",
+   "evidence_sha256": "4f667744d443981fba8e1220aebb9a94408f8fb289d03de73130ae1798eff3e4"
+  }
+ ]
+}

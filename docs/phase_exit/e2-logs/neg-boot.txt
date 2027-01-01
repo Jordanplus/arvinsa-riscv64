@@ -1,0 +1,127 @@
+  PASS  hart without M
+  PASS  hart without A
+  PASS  hart without F
+  PASS  hart without D
+  PASS  hart without C
+  PASS  hart without V
+  PASS  hart without H
+  PASS  hart without S
+  PASS  hart without U
+  PASS  hart without Zmmul
+  PASS  hart without Zicsr
+  PASS  hart without Zicntr
+  PASS  hart without Zihpm
+  PASS  hart without Zifencei
+  PASS  hart without Zicond
+  PASS  hart without Zihintpause
+  PASS  hart without Zihintntl
+  PASS  hart without Zimop
+  PASS  hart without Zba
+  PASS  hart without Zbb
+  PASS  hart without Zbs
+  PASS  hart without Zkt
+  PASS  hart without Zaamo
+  PASS  hart without Zalrsc
+  PASS  hart without Zawrs
+  PASS  hart without Ziccrse
+  PASS  hart without Zicbom
+  PASS  hart without Zicbop
+  PASS  hart without Zicboz
+  PASS  hart without Zca
+  PASS  hart without Zcb
+  PASS  hart without Zcd
+  PASS  hart without Zcmop
+  PASS  hart without Zfa
+  PASS  hart without Zfhmin
+  PASS  hart without Zve64d
+  PASS  hart without Zve64f
+  PASS  hart without Zve64x
+  PASS  hart without Zve32f
+  PASS  hart without Zve32x
+  PASS  hart without Zvfhmin
+  PASS  hart without Zvbb
+  PASS  hart without Zvkb
+  PASS  hart without Zvkt
+  PASS  hart without Ssnpm
+  PASS  hart without Sscofpmf
+  PASS  hart without Sstc
+  PASS  hart without Sv39
+  PASS  hart without Svade
+  PASS  hart without Svpbmt
+  PASS  hart without Svinval
+  PASS  hart without Svnapot
+  PASS  hart without Ssstateen
+  PASS  hart without Smstateen
+  PASS  hart without Sv48
+  PASS  hart without Zkr
+  PASS  hart without Sdtrig
+  PASS  hart without Ssaia
+  PASS  hart without Sscsrind
+  PASS  hart without Ssccfg
+  PASS  hart without Smcdeleg
+  PASS  hart without Smaia
+  PASS  hart without Smcsrind
+  PASS  hart without Zicfilp
+  PASS  hart without Zicfiss
+  PASS  hart without Zvkned
+  PASS  hart without Zvknhb
+  PASS  hart without Zvknha
+  PASS  hart without Zvkg
+  PASS  hart without Zvbc
+  PASS  hart without Zacas
+  PASS  hart without Zabha
+  PASS  hart without Smnpm
+  PASS  hart without Svadu
+  PASS  hart without Svvptc
+  PASS  hart without Svrsw60t59b
+  PASS  hart without Ssctr
+  PASS  hart without Smctr
+  PASS  hart without Ssdbltrp
+  PASS  no change, small boot
+  PASS  no change, Ubuntu
+  PASS  one hart reports another isa
+  PASS  one hart lacks zba in both lines
+  PASS  one hart has zacas in both lines
+  PASS  one hart has another mmu
+  PASS  a kernel message inside an isa line
+  PASS  no isa line on one hart
+  PASS  one hart is missing
+  PASS  init did not get to its end
+  PASS  no kernel log
+  PASS  kernel says, isa-server: [    9.1] I/O error, dev vda, sector 2048 op 0x0:(READ)
+  PASS  kernel says, isa-server: <3>[    9.1] EXT4-fs error (device vda1): ext4_lookup:1817: inode #2
+  PASS  kernel says, isa-server: <4>[    9.1] CPU5: failed to come online
+  PASS  kernel says, isa-server: <6>[    9.1] python3[812]: unhandled signal 11 code 0x1 at 0x0
+  PASS  kernel says, ubuntu-server: [    9.1] I/O error, dev vda, sector 2048 op 0x0:(READ)
+  PASS  kernel says, ubuntu-server: <3>[    9.1] EXT4-fs error (device vda1): ext4_lookup:1817: inode #2
+  PASS  kernel says, ubuntu-server: <4>[    9.1] CPU5: failed to come online
+  PASS  kernel says, ubuntu-server: <6>[    9.1] python3[812]: unhandled signal 11 code 0x1 at 0x0
+  PASS  firmware reports svadu more
+  PASS  firmware reports no sdtrig
+  PASS  firmware reports no extensions
+  PASS  kernel warning, small boot
+  PASS  kernel oops, Ubuntu
+  PASS  kernel warning behind control characters, Ubuntu
+  PASS  no output
+  PASS  wrong answer to: nproc
+  PASS  wrong answer to: uname -m
+  PASS  wrong answer to: . /etc/os-release; echo $ID $VERSION_ID
+  PASS  wrong answer to: systemctl is-system-running --wait
+  PASS  wrong answer to: systemctl --failed --plain --no-legend | cut -d' ' -f1 | xargs
+  PASS  wrong answer to: python3 -c 'print(sum(range(10**6)))'
+  PASS  wrong answer to: echo hello | sha256sum | cut -c1-12
+  PASS  wrong answer to: dmesg -r | grep -c 'Linux version'
+  PASS  one answer is missing
+  PASS  no shell
+  PASS  QEMU ends with exit code 1
+  PASS  QEMU prints a warning
+  PASS  seven harts
+  PASS  QEMU gets zba=false behind our back
+  PASS  disk and initrd are missing
+  PASS  QEMU gets svadu=true behind our back, rva23
+  PASS  no kernel
+  PASS  no QEMU
+  PASS  QEMU never ends
+neg-boot: 124/124 PASS
+not taken out: I B Za64rs Za128rs Ziccif Ziccamoa Zicclsm Zic64b Zvl128b Zvl64b Zvl32b Supm Ssccptr Sscounterenw Sstvala Sstvecd Ssu64xl Svbare Sha Shcounterenw Shvstvala Shtvala Shvstvecd Shvsatpa Shgatpa Sdext Ssstrict Zvkng Zvkn Ziccamoc Zama16b Sspm Ssqosid
+taken out, but nothing starts without them: M S U Zmmul Zicsr Zifencei Zaamo Zca A Sv39 Zalrsc Zcd; the report stays the same: C Smaia Smcsrind Ziccrse

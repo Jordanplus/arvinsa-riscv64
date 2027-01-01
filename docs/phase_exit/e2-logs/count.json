@@ -1,0 +1,194 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "count",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T02:52:40+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "offsets",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/offsets.log",
+   "evidence_sha256": "918c88938cdb726d5a5f97ab5d896358ca299633a6793b0156a5a8f70bec79ed"
+  },
+  {
+   "id": "tree",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/tree.log",
+   "evidence_sha256": "b7512b5c1a7f4b7a4284eb77de49a9c57d0b6a736c6415fbe9880caa3e00b7a4"
+  },
+  {
+   "id": "user",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/user.log",
+   "evidence_sha256": "4124193268f7d99ec037a4fc4ae037c72ecfcdfba8af42603ffb778ba6a66157"
+  },
+  {
+   "id": "place",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/place.log",
+   "evidence_sha256": "6009f26ab0b13038e919b31670594b36407435339d5c593c49196b9b66c2d5c6"
+  },
+  {
+   "id": "counter",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/counter.log",
+   "evidence_sha256": "8d56bb88519b7bccf9732c3b0b82a0ec1cd751fa52e7aa2863e428b4228bb1aa"
+  },
+  {
+   "id": "kernel",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/kernel.log",
+   "evidence_sha256": "75f2bbd08f0176ac4e3eb37cc3e6d2e5a1d5a97a60186f0341d62de250eb3a2a"
+  },
+  {
+   "id": "wait",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/wait.log",
+   "evidence_sha256": "46f4f966ff07d47437aeac2be6b9bed5438cf1b45b4716af2d84eb6c8df22931"
+  },
+  {
+   "id": "switch",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/switch.log",
+   "evidence_sha256": "f083c5c75bf97bbf8efe6c7fe68bcb957a61e9a4867ad35597f8ac9a1e644ae3"
+  },
+  {
+   "id": "others",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/others.log",
+   "evidence_sha256": "f5f78c593a20a44d279d0df183df580d73c437ac82461bf12c4664f40e4ea8c7"
+  },
+  {
+   "id": "timer",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/timer.log",
+   "evidence_sha256": "51b96d567bc04f242b839b6e5ba35b378cedaf7e7c6769142e8078be55bdd84a"
+  },
+  {
+   "id": "syscalls",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/syscalls.log",
+   "evidence_sha256": "7bbc1f5a7dd8f8abe181fd3d5e40fa1670d2cd091feb8fb76627db39fed1d59d"
+  },
+  {
+   "id": "mix",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/mix.log",
+   "evidence_sha256": "5fc617b74bf4cec0dec99fec145d21ef0bab10a7acdda1dfbe964b95d01e36d5"
+  },
+  {
+   "id": "inside",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/inside.log",
+   "evidence_sha256": "315ccad0f27724e8a6ba4020e2ecf13fb4e547e3ee2901163be045d9100a284e"
+  },
+  {
+   "id": "faults",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/faults.log",
+   "evidence_sha256": "8e8b258fb9b5a040ee27020d43df56011ed7e20c19e914878d557d9e1dfe5c2e"
+  },
+  {
+   "id": "machine",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/machine.log",
+   "evidence_sha256": "b0f12462ace8b5344d1ed6ebf40b2284e6431bedc06fd96d0b1f78f9019eefb9"
+  },
+  {
+   "id": "total",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/total.log",
+   "evidence_sha256": "c7e0ab4ba6ad7a80abcfd9620954f5ceae229a679b2117a5f18707a53ff7d61d"
+  },
+  {
+   "id": "classes",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/classes.log",
+   "evidence_sha256": "1b350f7d170333decfc2c436e1f4fe854836ef0abfeb37ce2a4c430ac411fd09"
+  },
+  {
+   "id": "share",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/count/share.log",
+   "evidence_sha256": "701f48963e5f67acad804a76c7a01ff864fd71c326d712dc4929a886a3c8025e"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-driver",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T02:40:36+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "one-4",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-driver/one-4.log",
+   "evidence_sha256": "15e885c834ca5d0831dd30b2f7bf55d666e4530bbf4f5d65be46f1caaf9b7049"
+  },
+  {
+   "id": "one-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-driver/one-16.log",
+   "evidence_sha256": "acde6bd732392691f2926140a94e3389315ae77484f05a6f7e05f185b098f24c"
+  },
+  {
+   "id": "one-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-driver/one-64.log",
+   "evidence_sha256": "ba02a219ae6bb8d29995a01bf71eb429e730b891490959f95b3b9fffb09058b1"
+  },
+  {
+   "id": "two-64",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-driver/two-64.log",
+   "evidence_sha256": "8fc6abeab6617159c5f7251881fce63a7a8b67a5af677eb055d5da23fa6fd271"
+  },
+  {
+   "id": "four-16",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-driver/four-16.log",
+   "evidence_sha256": "15b8d0b8a4366e53d48c316961c4da0a88bd10e52580d6974bc5ba797708a2ef"
+  },
+  {
+   "id": "mixed",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-driver/mixed.log",
+   "evidence_sha256": "11cf8489ff9421a196586afbf79d6d57dc88510abe82a28032cd6629de7f097e"
+  },
+  {
+   "id": "killed",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-driver/killed.log",
+   "evidence_sha256": "541cd97d7efe3cd7760752ce3f007b478fa184edcca1860f30dbc0cf3d0963b7"
+  },
+  {
+   "id": "dma-error",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-driver/dma-error.log",
+   "evidence_sha256": "3da9bfa1f7c2fe5f094b1dc75f9e25232578283b0ea41727de7b63dd27539826"
+  },
+  {
+   "id": "timeout",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-driver/timeout.log",
+   "evidence_sha256": "777ad8a87c329a15eef8e8174d44a0a1c3da0a9bbfcec14fade243c7fc78190a"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-agent",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T03:00:51+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "whole-bn-fit-modify",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/agent-whole/evidence/platform-agent/whole-bn-fit-modify.log",
+   "evidence_sha256": "a4f0351f22eab923b5455ff1782f137fb4df161979b7e1a02eb8622ff2076ee0"
+  }
+ ]
+}

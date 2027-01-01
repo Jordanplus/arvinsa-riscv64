@@ -1,0 +1,64 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-agent",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T09:55:40+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "short",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-agent/short.log",
+   "evidence_sha256": "d581b69d70c95b61269c3558f44ecd6c19dcd9ae922760e468f6e2946abddd87"
+  },
+  {
+   "id": "bn-fit-modify",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-agent/bn-fit-modify.log",
+   "evidence_sha256": "114f07bcead176038defc6ab163b25cfea5aa90be79b17de90cbc12f4bd11fff"
+  },
+  {
+   "id": "cancel-async-tasks",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-agent/cancel-async-tasks.log",
+   "evidence_sha256": "d940f3135d614be8546b43d4b8ffc096eea05d58fc504a24f132674a7bf3973a"
+  },
+  {
+   "id": "git-multibranch",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-agent/git-multibranch.log",
+   "evidence_sha256": "29bbd4a077ee0bfb48dab02164c868128ab9225d6d0d3d23d319a23e0e983570"
+  },
+  {
+   "id": "fix-ocaml-gc",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/evidence/platform-agent/fix-ocaml-gc.log",
+   "evidence_sha256": "572f57822b8dbf4a6a2866301098d71ecfb14697cf78ef291817e9d4557620ce"
+  }
+ ]
+}

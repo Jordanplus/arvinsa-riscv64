@@ -1,0 +1,81 @@
+  PASS  a wrong byte in what is expected: array 0 gemmini_int8_q16_B: bad job 18 got 21 want 20, 1 in all, not ok 4192
+  PASS  a wrong byte in the input: array 0 hand: bad job 0 got 230 want 240, 2 in all, not ok 1600
+  PASS  a vector is missing: DIM 16: left out {'waits until idle': 2539, 'commands without their data': 84, 'refused commands': 827, 'looks
+  PASS  the driver pushes without looking for room: array 0 address: bad job 1 got -110 want 0, 1 in all, not ok 25072; array 0 apb: None, not ok 0; array 0 depen
+  PASS  the driver does not ask for room: array 0 address: bad job 1 got -110 want 0, 1 in all, not ok 25072; array 0 apb: None, not ok 0; array 0 depen
+  PASS  the driver does not wait for the DMA: Kernel panic - not syncing: Fatal exception in interrupt; exit code 1, 0 steps left; ; last lines: ['         
+  PASS  the driver starts a piece before the last is done: Kernel panic - not syncing: Fatal exception in interrupt; exit code 1, 0 steps left; ; last lines: ['[E] [    
+  PASS  the driver polls: interrupts: [('         0          0          0          0          0          0          0          0', '16',
+  PASS  the driver does not clear the interrupt: Kernel panic - not syncing: Fatal exception in interrupt; exit code 1, 0 steps left; ; last lines: ['[E] [    
+  PASS  the driver uses the offset for the address: array 0 depend: bad job 2 got 121 want 78, 23527 in all, not ok 104256; array 0 errors: bad job 1 got 159 want
+  PASS  mmap gives the start of another piece: broken: mmap -6; array 0 address: None, not ok 25072; array 0 apb: None, not ok 0; array 0 depend: None, not o
+  PASS  the driver complains: kernel: ------------[ cut here ]------------; kernel: WARNING: <clone, cut>
+  PASS  the driver uses a symbol that is not there: modpost: ERROR: modpost: "nowhere" [npu.ko] undefined!
+
+  PASS  no reset after a timeout: Kernel panic - not syncing: Fatal exception in interrupt; exit code 1, 0 steps left; ; last lines: ['[E] [    
+  PASS  no reset after a kill: array 0 driver: bad line 157 got 0 want -22, 2 in all, not ok 836
+  PASS  no reset after a DMA error: Kernel panic - not syncing: Fatal exception in interrupt; exit code 1, 0 steps left; ; last lines: ['[E] [    
+In file included from <clone>/build/neg/platform-driver/38/rv_npu.cc:24:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:363:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/locale:197:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__locale:28:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string:654:
+In file included from /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/string_view:221:
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string_view.h:22:41: warning: 'char_traits<fmt::detail::char8_type>' is deprecated: char_traits<T> for T not equal to char, wchar_t, char8_t, char16_t or char32_t is non-standard and is provided for a temporary period. It will be removed in a future release, so please migrate off of it. [-Wdeprecated-declarations]
+   22 | template <class _CharT, class _Traits = char_traits<_CharT> >
+      |                                         ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:377:26: note: in instantiation of default argument for 'basic_string_view<fmt::detail::char8_type>' required here
+  377 | template <typename Char> using std_string_view = std::basic_string_view<Char>;
+      |                          ^~~~~
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:467:50: note: in instantiation of template type alias 'std_string_view' requested here
+  467 |                                       S, detail::std_string_view<Char>>::value)>
+      |                                                  ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/core.h:335:43: note: expanded from macro 'FMT_ENABLE_IF'
+  335 | #  define FMT_ENABLE_IF(...) enable_if_t<(__VA_ARGS__), int> = 0
+      |                                           ^
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:713:57: note: in instantiation of template class 'fmt::basic_string_view<fmt::detail::char8_type>' requested here
+  713 | inline auto compute_width(basic_string_view<char8_type> s) -> size_t {
+      |                                                         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__fwd/string.h:24:8: note: 'char_traits<fmt::detail::char8_type>' has been explicitly marked deprecated here
+   24 | struct _LIBCPP_DEPRECATED_(
+      |        ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config:555:53: note: expanded from macro '_LIBCPP_DEPRECATED_'
+  555 | #      define _LIBCPP_DEPRECATED_(m) __attribute__((__deprecated__(m)))
+      |                                                     ^
+In file included from <clone>/build/neg/platform-driver/38/rv_npu.cc:32:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/module_factory_registery.h:12:
+In file included from <clone>/.tools/qbox/systemc-components/common/include/cciutils.h:11:
+In file included from <clone>/.tools/qbox/build/_deps/scp-src/report/include/scp/report.h:41:
+<clone>/.tools/qbox/build/_deps/fmt-src/include/fmt/format.h:4168:27: warning: identifier '_a' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 4168 | constexpr auto operator"" _a(const char* s, size_t) -> detail::udl_arg<char> {
+      |                ~~~~~~~~~~~^~
+      |                operator""_a
+2 warnings generated.
+  PASS  the reset does not reach the array: array 0 address: bad job 0 got -110 want 0, 1 in all, not ok 25072; array 0 driver: bad line 159 got -110 want
+  PASS  the driver ignores a DMA error: array 0 driver: bad line 157 got -110 want -5, 1 in all, not ok 836; the kernel does not say what went wrong; 
+  PASS  the driver leaves out the high half of an address: array 0 apb: bad job 0 got -5 want 0, 1 in all, not ok 0; array 1 random_08: bad job 0 got -5 want 0, 1 in all
+  PASS  two programs can open an array: array 0 driver: bad line 120 got 5 want -16, 2 in all, not ok 833
+  PASS  the memory stays after the close: array 0 driver: bad line 184 got 45056 want 0, 4 in all, not ok 833
+  PASS  the next one gets the weights of the last: array 0 driver: bad line 188 got 0 want -22, 2 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 3 o
+  PASS  a refused job counts as done: array 0 driver: bad line 154 got -110 want -22, 1 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 
+  PASS  a rule is missing: rows of a LOAD: array 0 driver: bad line 166 got -110 want -22, 4 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 
+  PASS  a rule is missing: rows of a MATMUL: array 0 driver: bad line 164 got -110 want -22, 4 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 
+  PASS  a rule is missing: scratchpad of a MATMUL: array 0 driver: bad line 147 got 0 want -22, 10 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 3 
+  PASS  a rule is missing: accumulator of a MATMUL: array 0 driver: bad line 165 got -110 want -22, 4 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 
+  PASS  a rule is missing: place of the weights: array 0 driver: bad line 147 got 0 want -22, 10 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 3 
+  PASS  a rule is missing: adding to rows that nobody has written: array 0 driver: bad line 148 got 0 want -22, 5 in all, not ok 833
+  PASS  a rule is missing: rows that nobody has written: array 0 driver: bad line 147 got 0 want -22, 9 in all, not ok 833
+  PASS  a rule is missing: no weights: array 0 driver: bad line 146 got -110 want -22, 3 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 
+  PASS  a rule is missing: rows of a STORE: array 0 driver: bad line 148 got 0 want -22, 9 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 3 o
+  PASS  a rule is missing: no rows: array 0 driver: bad line 163 got -110 want -22, 4 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 
+  PASS  a rule is missing: no such command: array 0 driver: bad line 163 got -110 want -22, 4 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 
+  PASS  a rule is missing: more kept than there is: array 0 driver: bad line 151 got 0 want -22, 6 in all, not ok 833
+  PASS  a rule is missing: more kept than there is, of an output: array 0 driver: bad line 151 got 0 want -22, 5 in all, not ok 833
+  PASS  a rule is missing: too few beats: array 0 driver: bad line 150 got -110 want -22, 6 in all, not ok 833; kernel: npu 11000000.npu: no interrupt: 
+  PASS  a rule is missing: beyond the memory: array 0 driver: bad line 130 got -6 want -22, 8 in all, not ok 833
+  PASS  the machine never says that there is room: array 0 address: bad job 1 got -110 want 0, 1 in all, not ok 25072; array 0 apb: None, not ok 0; array 0 depen
+  PASS  the arrays have each other's interrupt: array 2 random_int4_04: bad job 2 got -110 want 0, 1 in all, not ok 4160; array 3 random_int4_26: bad job 1 go
+  PASS  the program does not look at the margin: array 0 address: ok 25040, not ok 25072; array 0 depend: ok 103616, not ok 104256; array 0 errors: ok 4496, no
+  PASS  the program leaves out a test: array 0 w4_sign: None, not ok 34288
+  PASS  one array after the other: the arrays did not all run at the same time to the end
+neg-platform-driver: 43/43 PASS

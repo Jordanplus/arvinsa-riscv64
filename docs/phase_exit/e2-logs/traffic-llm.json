@@ -1,0 +1,34 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-traffic",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T02:50:41+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "whole-int8",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/traffic-llm/evidence/platform-traffic/whole-int8.log",
+   "evidence_sha256": "712800bbdc90ce112d499840683a71eee290234a91a9629b3fe7457ea207532e"
+  },
+  {
+   "id": "whole-int4",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/traffic-llm/evidence/platform-traffic/whole-int4.log",
+   "evidence_sha256": "46297f24d271649bc95dd90ca9623211a1d31c32d0a5865e2ff4595341c84638"
+  }
+ ]
+}

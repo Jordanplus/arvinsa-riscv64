@@ -1,0 +1,24 @@
+{
+ "schema": "riscv64.status",
+ "schema_version": 1,
+ "check": "platform-agent",
+ "verdict": "PASS",
+ "reasons": [],
+ "generated_at": "2027-01-01T03:07:11+00:00",
+ "platform": "mac",
+ "machine": "arm64",
+ "repo_commit": "f6c2f682ef465abcfbd7bcd809117fddf9c6e1e3",
+ "repo_dirty": false,
+ "items": [
+  {
+   "id": "short",
+   "status": "PASS",
+   "expected": null,
+   "detected": null,
+   "reason": null,
+   "waived_by": null,
+   "evidence": "flow/status/agent-short/evidence/platform-agent/short.log",
+   "evidence_sha256": "96cba86d3d65290bbbcaf352de6aadf6001992f3233bfdc12739dd08703ada21"
+  }
+ ]
+}

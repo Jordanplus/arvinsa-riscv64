@@ -1,0 +1,9 @@
+  PASS  4 harts instead of 8: 4 harts, not 8
+  PASS  harts without V, which the device tree promises: no end after 25 s; ; last lines: ['Boot HART Debug Triggers    : 0 triggers', 'Boot HART MIDELEG           : 0
+  PASS  harts without Zicboz, which the device tree promises: no end after 25 s; ; last lines: ['Boot HART Debug Triggers    : 0 triggers', 'Boot HART MIDELEG           : 0
+  PASS  harts without Sstc, the timer that Linux uses: no end after 25 s; ; last lines: ['Boot HART Debug Triggers    : 0 triggers', 'Boot HART MIDELEG           : 0
+  PASS  UART at another address: no end after 25 s; ; last lines: ['<SystemC banner>', '        ALL RIGHTS 
+  PASS  no software interrupts: no end after 25 s; ; last lines: ['sbi_trap_error: hart0: trap0: t2=0x0000000000001000 t3=0x0000000000000000',
+  PASS  no interrupt controller at its address: no end after 25 s; ; last lines: ['sbi_trap_error: hart1: trap0: t2=0x0000000000001000 t3=0x0000000080044bb0',
+  PASS  less RAM than the device tree says: no end after 25 s; ; last lines: ['Boot HART Debug Triggers    : 0 triggers', 'Boot HART MIDELEG           : 0
+neg-platform-boot: 8/8 PASS

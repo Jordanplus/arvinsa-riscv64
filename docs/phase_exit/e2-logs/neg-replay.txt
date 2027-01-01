@@ -1,0 +1,83 @@
+  PASS      user of the others 1.1 % apart
+  PASS      user of the others 1.1 % less
+  PASS      user of the others 1.005 % of the mean apart, 0.995 % of the most
+  PASS      kernel share 2.1 points apart
+  PASS      kernel share 2.1 points less
+  PASS      a user count that is not the one of the shares
+  PASS      a kernel share that is not the one of the count
+  PASS      kernel instructions missing in the count
+  PASS      errors in the plugin
+  PASS      a count that ends in the middle
+  PASS      a count of one word
+  PASS      the count of another seed
+  PASS      two processes of Node.js
+  PASS      no process of Node.js
+  PASS      a seed is missing
+  PASS      no run at all
+  PASS      a void run
+  PASS      a verdict that is not that of the log
+  PASS      a verdict of another log
+  PASS      a run without shares
+  PASS      one seed twice
+  PASS      a run of another task
+  PASS      a run of another level
+  PASS      a run of another tape
+  PASS      a run with another plugin
+  PASS      a run of another image
+  PASS      a run with another clock
+  PASS      a run without its plugin
+  PASS      a control
+  PASS      a run with a setting of its own
+  PASS      a run with another command in the guest
+  PASS      all five runs with the tape of another task
+  PASS      all five runs with another cpu
+  PASS      all five runs with another tape
+  PASS      user of the others 0.9 % apart
+  PASS      user of the others 0.999 % of the mean apart, 1.001 % of the least
+  PASS      user of the harness 10 % apart
+  PASS      user of a thread of the harness 10 % of it apart
+  PASS      kernel share 1.9 points apart
+  PASS      a void run beside them
+  PASS      judge: a normal run
+  PASS      judge: a warm run
+  PASS      judge: a pause run
+  PASS      judge: a memory run
+  PASS      judge: other steps
+  PASS      judge: the harness failed
+  PASS      judge: no steps
+  PASS      judge: no cgroup
+  PASS      judge: QEMU broke
+  PASS      judge: a normal run, twice
+  PASS      judge: warm, but only once
+  PASS      judge: warm, other steps the first time
+  PASS      judge: warm, the harness failed the second time
+  PASS      judge: pause, but the harts have it
+  PASS      judge: pause, not known
+  PASS      judge: pause, one hart has it
+  PASS      judge: pause, nothing said
+  PASS      judge: a normal run with a word of pause
+  PASS      judge: warm, other steps the second time
+  PASS      judge: warm, the harness failed the first time
+  PASS      judge: a kvm run
+  PASS      judge: kvm, but the inner Linux has zawrs
+  PASS      judge: kvm with two harts
+  PASS      judge: kvm, not known
+  PASS      judge: kvm, the harness has no exit code
+  PASS      judge: two ends of the harness
+  PASS      judge: two containers
+  PASS      judge: memory without a reading before the first request
+  PASS      judge: memory without a line
+  PASS      command: None
+  PASS      command: warm
+  PASS      command: pause
+  PASS      command: memory
+  PASS      command: kvm
+  PASS      kvm: nothing
+  PASS      kvm: another disk
+  PASS      kvm: no disk
+  PASS      kvm: another control
+  PASS      kvm: zawrs is there
+  PASS      kvm: nothing in VU-mode
+  PASS      kvm: nothing in VS-mode
+  PASS      the other runs say nothing of kvm
+neg-replay: 82/82 PASS
