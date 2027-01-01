@@ -6,7 +6,7 @@
 --   RV_RAM      size of the RAM in MiB, 128              RV_RESET    where the harts start, 0x80000000
 --   RV_LOAD     file@address,... to put into the memory; an ELF file has no address
 --   RV_DISK     raw or qcow2 image for the first virtio-mmio slot, opened as a snapshot; brings a
---               network card in the second one, without a way out
+--               network card in the second one, without a way out. After a comma, a second image for the third slot
 --   RV_NPU      DIM of every NPU array, for example 16,16; array i is at 0x11000000 + i * 0x10000, PLIC source 16 + i
 local function env(name, default)
     return os.getenv(name) or default or error("set the environment variable " .. name)
@@ -108,13 +108,18 @@ if env("RV_DISK", "") ~= "" then
         args = { "&qemu_inst", "&" .. hart(0) },
         global_initiator = { bind = "&router.target_socket" },
     }
-    platform.disk_0 = {
-        moduletype = "virtio_mmio_blk",
-        args = { "&qemu_inst" },
-        mem = at(0x10001000, 0x1000),
-        irq_out = { bind = "&plic_0.irq_in_1" },
-        blkdev_str = "file=" .. env("RV_DISK") .. ",if=none,snapshot=on",
-    }
+    local slots, disks = { 1, 3 }, 0
+    for file in env("RV_DISK"):gmatch("[^,]+") do
+        local slot = slots[disks + 1] or error("more disks than places")
+        platform["disk_" .. disks] = {
+            moduletype = "virtio_mmio_blk",
+            args = { "&qemu_inst" },
+            mem = at(0x10000000 + slot * 0x1000, 0x1000),
+            irq_out = { bind = "&plic_0.irq_in_" .. slot },
+            blkdev_str = "file=" .. file .. ",if=none,snapshot=on",
+        }
+        disks = disks + 1
+    end
     platform.net_0 = { -- Ubuntu waits for a network; this one leads nowhere
         moduletype = "virtio_mmio_net",
         args = { "&qemu_inst" },

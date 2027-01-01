@@ -26,7 +26,7 @@
 - 在 `.tools/build/` 建置，全部成功才換掉舊的；每一步的 log 也在那裡，失敗時會留著。
 - `make env-check` 比對版本，也重算 `.tools/cache/` 裡下載檔的 sha256；不重算已安裝檔案的雜湊。刪掉 `.tools/cache/` 的話，相關的項目會是 NOT_RUN。
 - `qbox` 與 `open-npu` 例外：別的程式會用到它們的源碼樹與絕對路徑，所以直接在 `.tools/qbox`、`.tools/open-npu` 建置，重裝時先刪掉舊的。不要在裡面改檔案，env-check 只看安裝時記下的 commit。
-- 建置需要 Xcode Command Line Tools，QEMU 另外需要 Homebrew 的 ninja、pkgconf、glib；qbox 再加 cmake、pixman、libzip、asio、SDL2、gnutls、jpeg-turbo。
+- 建置需要 Xcode Command Line Tools，QEMU 另外需要 Homebrew 的 ninja、pkgconf、glib；qbox 再加 cmake、pixman、libzip、asio、SDL2、gnutls、jpeg-turbo。`make platform-agent` 另外需要 Homebrew 的 gcc（`gcc-16`）。
 
 ## QEMU 修補
 

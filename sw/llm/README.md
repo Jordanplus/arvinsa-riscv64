@@ -1,14 +1,16 @@
 # sw/llm/
 
-**階段：E2-2。Qwen3-0.6B 在平台的 Linux 上執行，矩陣乘法由 NPU 陣列做。全部是新寫的，不用 C 函式庫。**
+**階段：E2-2、E2-5。Qwen3-0.6B 在平台的 Linux 上執行，矩陣乘法由 NPU 陣列做。全部是新寫的，不用 C 函式庫。**
 
 | 檔案 | 內容 |
 |---|---|
 | `convert.py` | 在 Mac 上把 Hugging Face 的權重轉成一個檔案：INT8，或 INT4 加每 128 個輸入一個 scale（D49） |
-| `main.c`、`linux.h`、`start.S` | 模型本身，是小型 Linux 裡唯一的程式：載入 driver、從磁碟映射模型檔、讀 prompt 的 token 編號、逐一產生 token |
+| `main.c`、`linux.h`、`start.S` | 模型本身。是小型 Linux 裡唯一的程式時：載入 driver、從磁碟映射模型檔、讀 prompt 的 token 編號、逐一產生 token。是一般行程時：從標準輸入一個接一個收請求，KV cache 留著，只算新的 token（E2-5） |
+| `chat.py` | 在平台上把 agent 的請求轉成 token：Messages API 的內容排成 ChatML，再用模型附的 tokenizer 檔切。只用 Python 標準函式庫 |
 | `matmul.h` | 矩陣乘法的介面，下面兩個檔案各寫一份 |
 | `matmul_npu.c` | 切成小塊、編成命令與工作，交給 `/dev/npu0` |
 | `matmul_cpu.c` | 純 CPU 的參考（D50）：直接照定義算，讀沒有打包過的權重 |
+| `host/host.c` | 讓 `main.c` 在 Mac 上執行，沒有陣列，給 `make platform-agent` 當參考 |
 | `reference.py` | 在 Mac 上用 transformers 算同一個模型，在同樣的地方捨入，用來檢查 `main.c` 的浮點部分 |
 | `quant.py` | `make llm-quant`：量化後和原模型差多少，沒有判定 |
 
@@ -37,5 +39,5 @@ driver 給一塊實體連續的記憶體，載入時把整個模型打包進去�
 
 - 沒有時間數據。這裡的毫秒是模擬器花的時間。
 - 只用一個陣列；多個陣列怎麼分工是 E3、E4 的題目。
-- 文字與 token 編號的轉換在 Mac 上做，還沒有放進平台（E2-5）。
+- `chat.py` 的 ChatML 格式是憑記憶寫的，沒有和官方的樣板比對過；回答照錄音帶，所以只影響 token 數，不影響步驟。錄音帶裡大部分的思考內容是空的（API 沒有給），回答的 token 數因此低估。
 - 量化用最簡單的方法，沒有校正資料；INT4 的選字和原模型差得比較多，數字見 `project-plan.md` D49。

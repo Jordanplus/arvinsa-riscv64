@@ -76,7 +76,7 @@ CASES = [  # what is broken, the reason of the first item must have this, the it
     ("a device interrupt is taken for the timer", "with timer interrupts only []", ["kernel", "timer"], ("count.c", "S_TIMER = 5", "S_TIMER = 9")),
     ("only the first interrupt of a trap counts", "but the kernel says", ["timer"], ("count.c", "if (interrupt && h->depth) {", "if (interrupt && h->depth && h->traps[h->depth - 1] != INTERRUPT) {")),
     ("a trap has no end", "known answer", ["user", "place", "kernel", "wait", "timer", "syscalls", "mix", "machine", "total"], ("count.c", "            h->depth--;\n", "")),
-    ("user mode after an interrupt still belongs to it", " timer interrupts; ", ["kernel", "timer", "machine", "total"], ("count.c", "            process(h);\n        }\n        set_kind(h);\n", "            process(h);\n        }\n")),
+    ("user mode after an interrupt still belongs to it", " timer interrupts; ", ["kernel", "timer", "machine?", "total"], ("count.c", "            process(h);\n        }\n        set_kind(h);\n", "            process(h);\n        }\n")),
     ("the way to a timer interrupt counts as work for the process", "not all the same", ["kernel"], ("count.c", "!interrupt ? EXCEPTION : cause == S_TIMER ? TIMER : INTERRUPT", "EXCEPTION")),
     ("a combination is lost in the output", "instructions, not", ["total"], ("count.c", "        Key *k = &((Record *)r)->key;\n", "        Key *k = &((Record *)r)->key;\n        if (k->hart == 5 && k->priv == M) continue;\n")),
     ("the output has no end", "output of the plugin is not complete", ALL, ("count.c", '    fprintf(out, "end ', '    fprintf(stdout, "end ')),

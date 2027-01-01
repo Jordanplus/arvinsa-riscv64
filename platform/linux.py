@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Boot the pinned Ubuntu kernel on the qbox platform; the console is stdin and stdout, with the few messages of qbox in between.
 
-Usage: linux.py [--level rva23|server|candidate] [--harts N] [--ram MIB] [--disk FILE] [--npu DIM,...] [--icount] [--qemu ARGUMENT]... [--more OPTIONS]
+Usage: linux.py [--level rva23|server|candidate] [--harts N] [--ram MIB] [--disk FILE [--disk FILE]] [--npu DIM,...] [--icount] [--qemu ARGUMENT]... [--more OPTIONS]
                 [--machine FILE] [--image DIR] --initrd FILE --append STRING
 """
 import argparse
@@ -24,14 +24,14 @@ ABSENT = r"pci@|fw-cfg@|flash@|rtc@|platform-bus@|virtio_mmio@"  # devices of "v
 NPU, NPU_STEP, NPU_SIZE, NPU_IRQ = 0x11000000, 0x10000, 0x2000, 16  # array i, as in machine.lua
 
 
-def tree(spec, level, harts, ram, append, initrd, disk, arrays=0):
-    """The device tree of QEMU's "virt" without what is not there. The names of the extensions are those of this level."""
+def tree(spec, level, harts, ram, append, initrd, disks, arrays=0):
+    """The device tree of QEMU's "virt" without what is not there. The names of the extensions are those of this level. disks: how many"""
     with tempfile.TemporaryDirectory() as d:
         f = pathlib.Path(d) / "virt.dtb"
         subprocess.run([TOOLS / "qemu/bin/qemu-system-riscv64", "-M", f"virt,dumpdtb={f}", "-smp", str(harts), "-m", f"{ram}M",
                         "-cpu", spec.qemu(level), "-display", "none"], check=True, capture_output=True)
         dts = subprocess.run(["dtc", "-q", "-I", "dtb", "-O", "dts", f], check=True, capture_output=True, text=True).stdout
-    keep = "virtio_mmio@1000[12]000" if disk else "$."
+    keep = ("$.", "virtio_mmio@1000[12]000", "virtio_mmio@1000[123]000")[disks]
     out, skip = [], None
     for line in dts.splitlines():
         indent = line[:len(line) - len(line.lstrip())]
@@ -68,7 +68,7 @@ def main():
     ap.add_argument("--level", choices=isa.LEVELS, default="rva23")
     ap.add_argument("--harts", type=int, default=8)
     ap.add_argument("--ram", type=int, default=1024)
-    ap.add_argument("--disk", type=pathlib.Path)
+    ap.add_argument("--disk", type=pathlib.Path, action="append", default=[])
     ap.add_argument("--npu", default="", help="NPU arrays by their DIM, for example 16,16")
     ap.add_argument("--modules", type=pathlib.Path, default=ROOT / "build/platform", help="directory of rv_npu.dylib and rv_hart.dylib")
     ap.add_argument("--icount", action="store_true")
@@ -83,11 +83,11 @@ def main():
     spec = isa.Spec()
     with tempfile.TemporaryDirectory() as d:
         d = pathlib.Path(d)
-        (d / "dtb").write_bytes(tree(spec, a.level, a.harts, a.ram, a.append, a.initrd, a.disk, len(a.npu.split(",")) if a.npu else 0))
+        (d / "dtb").write_bytes(tree(spec, a.level, a.harts, a.ram, a.append, a.initrd, len(a.disk), len(a.npu.split(",")) if a.npu else 0))
         (d / "rom").write_bytes(rom())
         load = {d / "rom": ROM, FIRMWARE: RAM, a.image / "Image": KERNEL, d / "dtb": DTB, a.initrd.resolve(): INITRD}
         env = {"RV_LOAD": ",".join(f"{f}@{at:#x}" for f, at in load.items()), "RV_RESET": hex(ROM), "RV_NPU": a.npu, "RV_RAM": str(a.ram),
-               "RV_HARTS": str(a.harts), "RV_ICOUNT": "1" * a.icount, "RV_QEMU": " ".join(a.qemu), "RV_DISK": str(a.disk.resolve()) if a.disk else "",
+               "RV_HARTS": str(a.harts), "RV_ICOUNT": "1" * a.icount, "RV_QEMU": " ".join(a.qemu), "RV_DISK": ",".join(str(f.resolve()) for f in a.disk),
                "RV_OPTIONS": ",".join(filter(None, [run.options(spec, a.level), a.more]))}
         p = run.start(env, a.machine, a.modules, stderr=subprocess.STDOUT)
         tail, code = b"", None

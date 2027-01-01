@@ -2,8 +2,8 @@
 // All else is the same code in float32: normalization, positions, softmax, scales. The inputs of a product are INT8 with one scale for
 // each row, found when they are there; the products come back as INT32. The keys and values of the attention are INT8 as well.
 //
-// The only program of a small Linux. /run: struct run, then the tokens of the prompt. The model file (convert.py) is the disk.
-// Tokens come and go as numbers; the text is made elsewhere.
+// Either the only program of a small Linux: /run has struct run, then the tokens of the prompt, and the model file (convert.py) is the disk.
+// Or a process of a whole Linux that answers one request after the other, see serve(). Tokens come and go as numbers; the text is made elsewhere.
 #include "matmul.h"
 
 struct run { u32 how, tokens, count, show, batch; };                 // NPU, CPU or BOTH; tokens to generate; tokens of the prompt; how many of the best to show; tokens of the prompt at once
@@ -36,7 +36,7 @@ void say(const char *s, long v) { char b[256]; long n = text(b, s); b[n++] = ' '
 static long slept(void) { long r[18]; sys(GETRUSAGE, 0, (long)r, 0, 0, 0, 0); return r[16]; }  // times that this program gave up the hart to wait
 void die(const char *what, long code) {
   say(what, code), say("BROKEN", code);
-  sys(REBOOT, 0xfee1dead, 672274793, 0x4321FEDC, 0, 0, 0);
+  if (sys(GETPID, 0, 0, 0, 0, 0, 0) == 1) sys(REBOOT, 0xfee1dead, 672274793, 0x4321FEDC, 0, 0, 0);
   for (;;) sys(EXIT, 1, 0, 0, 0, 0, 0);
 }
 void *map(u64 size, int flags, int fd, u64 offset) {
@@ -49,8 +49,13 @@ int open_(const char *name, int flags) { return sys(OPENAT, -100, (long)name, fl
 u64 now(void) { u64 t[2]; sys(CLOCK_GETTIME, 1, (long)t, 0, 0, 0, 0); return t[0] * 1000000000 + t[1]; }
 void *memcpy(void *to, const void *from, u64 n) { for (u64 i = 0; i < n; i++) ((u8 *)to)[i] = ((const u8 *)from)[i]; return to; }
 void *memset(void *to, int v, u64 n) { for (u64 i = 0; i < n; i++) ((u8 *)to)[i] = v; return to; }
+#ifdef __riscv
 static float root(float x) { __asm__("fsqrt.s %0, %1" : "=f"(x) : "f"(x)); return x; }
 static s32 nearest(float x) { s32 i; __asm__("fcvt.w.s %0, %1, rne" : "=r"(i) : "f"(x)); return i; }
+#else                                                                // host/host.c
+static float root(float x) { return __builtin_sqrtf(x); }
+static s32 nearest(float x) { return __builtin_rintf(x); }
+#endif
 static float size(float x) { return __builtin_fabsf(x); }
 static float expo(float x) {                                         // e^x = 2^i * e^r, |r| <= ln 2 / 2
   if (x < -87) return 0;
@@ -159,8 +164,9 @@ PART static void feed(struct layer *l, const float *x, u32 rows, float *y) {
   linear(u, rows, &l->down, y);
 }
 
+static float *x;                                                     // what the layers have made of the last batch: a row for each token
 PART static void forward(const u32 *token, u32 rows, u32 at, float *logits) {  // logits of the last one, or none
-  static float *x, *y, *z;
+  static float *y, *z;
   const u32 n = h->hidden;
   if (!x) x = memory(BATCH * n * 4), y = memory(BATCH * n * 4), z = memory(BATCH * n * 4);
   for (u32 i = 0; i < rows; i++) for (u32 k = 0; k < n; k++) x[i * n + k] = embed.m.w[(u64)token[i] * n + k] * embed.s[token[i]];
@@ -217,7 +223,94 @@ PART static void load(u32 longest) {
   say("bytes for the array", total);
 }
 
+static u32 choose(float *logits, u32 show) {                         // spoils the logits that it shows
+  u32 best = 0;
+  for (u32 b = 0; b < show || !b; b++) {
+    u32 top = 0;
+    for (u32 k = 1; k < h->vocab; k++) if (logits[k] > logits[top]) top = k;
+    if (!b) best = top;
+    if (b < show) say("top", top), say("  logit/10000", nearest(logits[top] * 10000));
+    logits[top] = -1e30f;
+  }
+  return best;
+}
+static const u64 EMPTY = 0xcbf29ce484222325;
+static u64 mix(u64 hash, const void *of, u32 n) {                    // every bit of n words
+  const u32 __attribute__((may_alias)) *word = of;
+  for (u32 k = 0; k < n; k++) hash = (hash ^ word[k]) * 0x100000001b3;
+  return hash;
+}
+
+static void stay(void) {                                             // on the hart that Linux gives the interrupts of the arrays: no other has to be woken (D57)
+  const u64 first = 1;
+  const long s = sys(SCHED_SETAFFINITY, 0, sizeof first, (long)&first, 0, 0, 0);
+  if (s) die("affinity", s);
+}
+
+// ---------- one request after the other ----------
+static int get(void *to, u64 n) {                                    // from the standard input; 0 at its end
+  for (u64 i = 0; i < n;) {
+    const long k = sys(READ, 0, (long)to + i, n - i, 0, 0, 0);
+    if (k < 0 || (!k && i)) die("read", k);
+    if (!k) return 0;
+    i += k;
+  }
+  return 1;
+}
+
+// The standard input has struct run, whose `tokens` is the longest text of all, and then for each request: how many tokens of the text before stay,
+// how many more the prompt has, how many the answer, and these tokens. The answer is known (D46): the model computes and chooses every token of it,
+// and goes on with the known one. Hashes: TEXT of all tokens from the first one on, STATES of what the layers have made of them (without the last one),
+// HASH of the logits of this answer, CHOSEN of the tokens that the model itself would have taken. Done when the lines are out that end with ANSWERED. Model file: "model" in the working directory.
+__attribute__((noreturn)) static void serve(void) {
+  struct run run;
+  struct { u32 at, prompt, answer; } ask;
+  if (!get(&run, sizeof run)) die("no struct run", 0);
+  how = run.how;
+  if (how & NPU) stay();
+  const int file = open_("model", 0);
+  h = map(PAGE * 4, PRIVATE, file, 0);
+  if (h->magic != 0x334E5751) die("not a model", h->magic);
+  h = map(sys(LSEEK, file, 0, 2, 0, 0, 0), PRIVATE, file, 0);
+  if (!run.batch || run.batch > BATCH) die("batch", run.batch);
+  if (!run.tokens || run.tokens > h->tokens || h->layers > LAYERS || h->d > 256) die("too long", run.tokens);
+  load(run.tokens);
+  float *logits = memory((u64)h->vocab * 4);
+  u32 *text = memory((u64)run.tokens * 4), have = 0;
+  u64 states = 0;
+  say("READY", run.tokens);
+  while (get(&ask, sizeof ask)) {
+    const u64 all = (u64)ask.at + ask.prompt + ask.answer;
+    if (!ask.prompt || !ask.answer || ask.at > have || all > run.tokens) die("a request that does not fit", all);
+    u32 *token = text + ask.at;
+    if (!get(token, ((u64)ask.prompt + ask.answer) * 4)) die("no tokens", 0);
+    const u64 t = now(), back = npu_out;
+    if (!ask.at) states = EMPTY;                                     // else it goes on, like the text
+    for (u32 i = 0; i < ask.prompt; i += run.batch) {
+      const u32 rows = ask.prompt - i < run.batch ? ask.prompt - i : run.batch;
+      forward(token + i, rows, ask.at + i, i + rows == ask.prompt ? logits : 0);
+      states = mix(states, x, rows * h->hidden);
+    }
+    const u64 prompt = now();
+    u64 hash = EMPTY, chosen = EMPTY;
+    u32 same = 0;
+    for (u32 i = 0; i < ask.answer; i++) {
+      const u32 *known = token + ask.prompt + i;
+      hash = mix(hash, logits, h->vocab);
+      const u32 best = choose(logits, 0);
+      chosen = mix(chosen, &best, 1), same += best == *known;
+      if (i + 1 < ask.answer) forward(known, 1, ask.at + ask.prompt + i, logits), states = mix(states, x, h->hidden);
+    }
+    have = all - 1;
+    say("TEXT", mix(EMPTY, text, all)), say("STATES", states), say("HASH", hash), say("CHOSEN", chosen), say("same", same), say("bytes from the array", npu_out - back);
+    say("ms for the prompt", (prompt - t) / 1000000), say("ms for the answer", (now() - prompt) / 1000000), say("ANSWERED", ask.answer);
+  }
+  sys(EXIT, 0, 0, 0, 0, 0, 0);
+  for (;;);
+}
+
 void main(void) {
+  if (sys(GETPID, 0, 0, 0, 0, 0, 0) != 1) serve();
   sys(MKDIRAT, -100, (long)"/dev", 0755, 0, 0, 0);
   const long e = sys(MOUNT, (long)"d", (long)"/dev", (long)"devtmpfs", 0, 0, 0);
   if (e && e != -16) die("devtmpfs", e);
@@ -225,11 +318,7 @@ void main(void) {
   const u32 *prompt = (u32 *)(run + 1);
   how = run->how;
   if (how & NPU) { const long m = sys(FINIT_MODULE, open_("/npu.ko", 0), (long)"", 0, 0, 0, 0); if (m) die("npu.ko", m); }
-  if (how & NPU) {                                                   // stay on the hart that Linux gives the interrupts of the arrays: no other has to be woken (D57)
-    const u64 first = 1;
-    const long s = sys(SCHED_SETAFFINITY, 0, sizeof first, (long)&first, 0, 0, 0);
-    if (s) die("affinity", s);
-  }
+  if (how & NPU) stay();
   const int disk = open_("/dev/vda", 0);
   h = map(PAGE * 4, PRIVATE, disk, 0);
   if (h->magic != 0x334E5751) die("not a model", h->magic);
@@ -251,16 +340,8 @@ void main(void) {
   say("ms for the prompt", (now() - t) / 1000000), t = now();
   for (u32 i = 0; i < run->tokens; i++) {
     PHASE(CHOOSING);
-    u64 hash = 0xcbf29ce484222325;                                   // of every bit of the logits
-    for (u32 k = 0; k < h->vocab; k++) hash = (hash ^ ((u32 *)logits)[k]) * 0x100000001b3;
-    u32 best = 0;
-    for (u32 b = 0; b < run->show || !b; b++) {
-      u32 top = 0;
-      for (u32 k = 1; k < h->vocab; k++) if (logits[k] > logits[top]) top = k;
-      if (!b) best = top;
-      if (b < run->show) say("top", top), say("  logit/10000", nearest(logits[top] * 10000));
-      logits[top] = -1e30f;
-    }
+    const u64 hash = mix(EMPTY, logits, h->vocab);
+    const u32 best = choose(logits, run->show);
     say("TOKEN", best), say("HASH", hash);
     PHASE(ANSWER);
     if (i + 1 < run->tokens) forward(&best, 1, run->count + i, logits);

@@ -51,18 +51,30 @@ PORT = 8477  # of `llm.py record` on this computer
 UNTRIGGERED = ",sdtrig=false,debug=false,num-triggers=0"  # vp/README.md: triggers hang under icount
 
 
+# of the kernel, for Ubuntu with a root shell on the console
+APPEND = ("console=ttyS0 loglevel=5 root=LABEL=cloudimg-rootfs rw cloud-init=disabled systemd.show_status=0 "
+          "systemd.mask=snapd.service systemd.mask=snapd.seeded.service systemd.mask=snapd.socket "
+          "systemd.set_credential=agetty.autologin:root systemd.set_credential=login.noauth:yes "
+          f"systemd.set_credential_binary=systemd.unit-dropin.serial-getty@ttyS0.service:{base64.b64encode(boot.LOGIN).decode()}")
+
+
+def typed(line):
+    """The steps of boot.talk() that type a line into that shell and wait for its end"""
+    return [(rb"root@ubuntu:~# ", f"dmesg -n 1; {line}; echo; echo DO''NE; poweroff -ff\n".encode()), (rb"\nDONE\r?\n", b"")]
+
+
+def plain(text):
+    """Without what is for the terminal"""
+    return re.sub(r"\x1b(\[[?\d;]*[a-zA-Z]|\][^\x07\x1b]*(\x07|\x1b\\))", "", text)
+
+
 def run(level, args, line, limit, console, harts=boot.HARTS, cpu=""):
     """Boot Ubuntu, type the line into the root shell of the console, and return what came out. The file `console` has it while it runs."""
-    append = ("console=ttyS0 loglevel=5 root=LABEL=cloudimg-rootfs rw cloud-init=disabled systemd.show_status=0 "
-              "systemd.mask=snapd.service systemd.mask=snapd.seeded.service systemd.mask=snapd.socket "
-              "systemd.set_credential=agetty.autologin:root systemd.set_credential=login.noauth:yes "
-              f"systemd.set_credential_binary=systemd.unit-dropin.serial-getty@ttyS0.service:{base64.b64encode(boot.LOGIN).decode()}")
-    cmd = boot.qemu(isa.Spec(), level, ["-m", MEMORY, "-initrd", boot.IMAGE / "initrd", *args, "-append", append], harts=harts)
+    cmd = boot.qemu(isa.Spec(), level, ["-m", MEMORY, "-initrd", boot.IMAGE / "initrd", *args, "-append", APPEND], harts=harts)
     cmd[cmd.index("-cpu") + 1] += cpu
     at = cmd.index("-serial")
     cmd[at:at + 2] = ["-chardev", f"stdio,id=console,signal=off,logfile={console}", "-serial", "chardev:console"]
-    steps = [(rb"root@ubuntu:~# ", f"dmesg -n 1; {line}; echo; echo DO''NE; poweroff -ff\n".encode()), (rb"\nDONE\r?\n", b"")]
-    return re.sub(r"\x1b(\[[?\d;]*[a-zA-Z]|\][^\x07\x1b]*(\x07|\x1b\\))", "", boot.talk(cmd, steps, limit))
+    return plain(boot.talk(cmd, typed(line), limit))
 
 
 def pack(out, entries):

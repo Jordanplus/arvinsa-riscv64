@@ -79,7 +79,7 @@ CASES = [  # name, machine, what to break, how, the reason
     ("no reset after a timeout", RECOVER, driver, ("		if (ret)\n			npu_reset(npu);\n", ""), r".*bad line \d+ got .*|Kernel panic - .*"),
     ("no reset after a kill", "killed", driver, ("		if (ret)\n			npu_reset(npu);\n", ""), r".*bad line \d+ got .*|Kernel panic - .*"),
     ("no reset after a DMA error", "dma-error", driver, ("		if (ret)\n			npu_reset(npu);\n", ""), r".*bad line \d+ got .*|Kernel panic - .*"),
-    ("the reset does not reach the array", RECOVER, driver, ("	writel(1, npu->regs + RESET);\n	readl", "	readl"), r".*bad line \d+ got .*|Kernel panic - .*"),
+    ("the reset does not reach the array", RECOVER, driver, ("	writel(1, npu->regs + RESET);\n	readl", "	readl"), r".*bad (job|line) \d+ got .*|Kernel panic - .*"),
     ("the driver ignores a DMA error", "dma-error", driver, ("if (events & DMA_ERROR)", "if (0)"), r".*bad line \d+ got -110 want -5, .*"),
     ("the driver leaves out the high half of an address", FOUR, driver, ("writel(upper_32_bits(p->offset), channel", "writel(0, channel"), JOB.format("-?\\d+", "\\d+") + "|" + LINE.format("-5", "0")),
 

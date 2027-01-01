@@ -1,10 +1,10 @@
 # 現況
 
-最後更新：2026-12-31
+最後更新：2027-01-01
 
 **2026-12-31：目標定為在虛擬平台上做 CPU 加 NPU 加 DDR 的模型層級架構探討，不做商用 IP，也不做 RTL（D3'）。** P4 到 P7、Gate A 與試驗 C 取消；E2 到 E4 照原計畫。下面提到 RTL、客戶與 Gate A 的地方是改判前的紀錄。
 
-**2026-12-30 改判：方向改為終端（edge）的 application processor 加 LPDDR5 加 NPU 的虛擬平台，用來探討終端 AI 應用（D1'、D41–D44）。** 以本專案為主體，`open-npu` 的 NPU 模型只讀取用；CPU 是多核，只做大核、不做小核，不做 SMT；寬度、後端結構與三層 cache 都對齊 Arm Cortex-A725（D44'）；CPU 與 NPU 共用 LPDDR5，要有 coherence 架構。核心型態與參考核心照 Arm Cortex-A725：前端循序、後端亂序（D16'）。階段是 E0 到 E4（D45）。**E0 完成（[出關紀錄](docs/phase_exit/e0.md)），E1 完成（[出關紀錄](docs/phase_exit/e1.md)）**：平台能用 8 個 hart 開 Ubuntu 26.04，裸機程式能用一個或多個 NPU 陣列做矩陣乘法。**E2 進行中**：Linux 程式能透過 driver 用 NPU（E2-1，[`sw/npu/README.md`](sw/npu/README.md)），結果和裸機相同；Qwen3-0.6B 能在平台的 Linux 上執行，矩陣乘法都由 NPU 做，每個 token 與 logit 都和純 CPU 的參考相同（E2-2，[`sw/llm/README.md`](sw/llm/README.md)）；driver 漏清 cache 抓得到（E2-3，[`docs/arch/coherence.md`](docs/arch/coherence.md)）；搬運量、`cbo.*` 與指令數量得到（E2-4，[`docs/analysis/2026-12-31_llm-counts.md`](docs/analysis/2026-12-31_llm-counts.md)）。還沒有 LPDDR5、coherence 與時間模型。分析與草案在 [`docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html`](docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html)。下面是改判之前的現況，仍然有效。
+**2026-12-30 改判：方向改為終端（edge）的 application processor 加 LPDDR5 加 NPU 的虛擬平台，用來探討終端 AI 應用（D1'、D41–D44）。** 以本專案為主體，`open-npu` 的 NPU 模型只讀取用；CPU 是多核，只做大核、不做小核，不做 SMT；寬度、後端結構與三層 cache 都對齊 Arm Cortex-A725（D44'）；CPU 與 NPU 共用 LPDDR5，要有 coherence 架構。核心型態與參考核心照 Arm Cortex-A725：前端循序、後端亂序（D16'）。階段是 E0 到 E4（D45）。**E0 完成（[出關紀錄](docs/phase_exit/e0.md)），E1 完成（[出關紀錄](docs/phase_exit/e1.md)）**：平台能用 8 個 hart 開 Ubuntu 26.04，裸機程式能用一個或多個 NPU 陣列做矩陣乘法。**E2 進行中**：Linux 程式能透過 driver 用 NPU（E2-1，[`sw/npu/README.md`](sw/npu/README.md)），結果和裸機相同；Qwen3-0.6B 能在平台的 Linux 上執行，矩陣乘法都由 NPU 做，每個 token 與 logit 都和純 CPU 的參考相同（E2-2，[`sw/llm/README.md`](sw/llm/README.md)）；driver 漏清 cache 抓得到（E2-3，[`docs/arch/coherence.md`](docs/arch/coherence.md)）；搬運量、`cbo.*` 與指令數量得到（E2-4，[`docs/analysis/2026-12-31_llm-counts.md`](docs/analysis/2026-12-31_llm-counts.md)）；Pi 與它的 LLM 在同一台平台上走完 P1 的 4 題，步驟和錄音帶相同，模型只用第一層（E2-5，[`platform/README.md`](platform/README.md)）。還沒有 LPDDR5、coherence 與時間模型。分析與草案在 [`docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html`](docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html)。下面是改判之前的現況，仍然有效。
 
 **P0 完成（2026-12-25，[出關紀錄](docs/phase_exit/p0.md)）：三個平台的環境、ISA 單一來源、isa-probe、出處紀錄與文件檢查都在乾淨 clone 重跑通過。QEMU 11.2.0 找到 37 項 RVA23S64 必要行為與手冊不符，已依 D10 用 35 個修補修好（另有 1 個修補處理多 hart 的 TLB 資料競爭）；Spike 找到 1 項，也比照修補（D11）。P1 完成（2026-12-27，[出關紀錄](docs/phase_exit/p1.md)；P1-2、P1-7b、P1-8 由 D12 取消）；P1-6 的 plugin（把指令歸屬到行程、cgroup、函式與 KVM guest，並分類計數，`make count`）在小型 Linux guest 裡通過已知答案測試，在完整的 Ubuntu 裡也與核心的 `perf` 相符，QEMU 能以 8 個 hart 開 Ubuntu 26.04 到 shell，54 段裸機程式在 QEMU 與 Spike 的退休指令數一致，只有手冊允許的 LR/SC 重試不同（D36）。** 4 題 agent 負載已在 QEMU 裡重播並計數：H4 是 FAIL（kernel 佔 9.87%，門檻 20%）。還沒有模型、沒有 RTL，也沒有任何時間數據。
 
@@ -39,15 +39,18 @@
 | `make neg-platform-traffic` | 59/59 PASS |
 | `make traffic-llm` | PASS，2/2（2026-12-31）；完整的 28 層，INT8 與 INT4，數字在 [`docs/analysis/2026-12-31_llm-counts.md`](docs/analysis/2026-12-31_llm-counts.md)。是事件的數目，不是時間 |
 | `make platform-map` | PASS，4/4（2026-12-31）；`docs/arch/platform.md` 的表和平台程式、device tree 一致 |
-| `make neg-platform-map` | 30/30 PASS |
+| `make neg-platform-map` | 34/34 PASS |
+| `make platform-agent` | PASS，5/5（2027-01-01，3 小時 25 分）；Pi 在平台的 Ubuntu 裡解 P1 的 4 題，LLM 是同一台平台上的 Qwen3-0.6B，只用第一層。步驟和錄音帶相同，每個 token 都由 NPU 陣列算過，數字和 Mac 上的參考逐 bit 相同。回答的內容照錄音帶（D46）。看不到的事在 `platform/README.md` |
+| `make agent-whole` | 還沒有結果：2027-01-01 05:31 開始執行，`bn-fit-modify`，完整的 28 層 |
+| `make neg-platform-agent` | 21/21 PASS，其中 1 項是修好案例後單獨重跑的；3 項是獨立審查找出漏洞後補的 |
 | `make doc-check` | PASS，5/5：文件引用的檔案、finding、編號、make target 都存在，複製檔有出處 |
-| `make neg-doc` | 288/288 PASS；刪了也看不出來的檔案逐一印出 |
+| `make neg-doc` | 297/297 PASS；刪了也看不出來的檔案逐一印出 |
 | `make boot-check` | PASS，6/6；三級各開一次 Ubuntu 26.04 與一次只有 `init.c` 的核心，8 個 hart。核心與韌體都不會回報的 extension 沒有比對，逐項列在 evidence |
 | `make neg-boot` | 124/124 PASS |
 | `make instret` | PASS，19/19；54 段程式，三級，`minstret` 只有手冊允許的 LR/SC 重試不同，其他已知差異列在 `vp/instret/exceptions.toml` |
 | `make neg-instret` | 114/114 PASS；少了的案例是已修好的例外（D36） |
 | `make count` | PASS，18/18；Ubuntu 的核心加一個自己寫的程式，8 個 hart，`server` 級。還沒證明的列在 `vp/README.md` |
-| `make neg-count` | 124/124 PASS（2026-12-30） |
+| `make neg-count` | 124/124 PASS（2027-01-01） |
 | `make llm-check` | PASS，6/6；錄製與重播伺服器，用假的 API，不花錢 |
 | `make neg-llm` | 49/49 PASS |
 | `make replay-check` | PASS，12/12，另有 4 項只報告；4 題各 5 個種子 |

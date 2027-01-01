@@ -26,6 +26,7 @@
 | `traffic_test/` | 裸機程式：在 16 個階段、8 種用途裡把上面每一種都做過，並自己數一遍 |
 | `check_traffic.py`、`neg_traffic.py` | `make platform-traffic`、`make neg-platform-traffic` |
 | `check_model.py`、`neg_model.py` | `make platform-llm`、`make neg-platform-llm` |
+| `check_agent.py`、`neg_agent.py` | `make platform-agent`、`make agent-short`、`make agent-whole`、`make neg-platform-agent` |
 | `check_count.py`、`neg_count.py` | `make platform-count`、`make neg-platform-count` |
 | `check_map.py`、`neg_map.py` | `make platform-map`、`make neg-platform-map`：memory map、中斷與載入位址和 [`docs/arch/platform.md`](../docs/arch/platform.md) 一致，也和 Linux 拿到的 device tree 一致。不跑模擬，1 秒內 |
 | `exceptions.toml` | 和 `vp/isa_probe/exceptions.toml` 不同的地方 |
@@ -114,6 +115,25 @@ Qwen3-0.6B 在 Linux 下執行（[`sw/llm/`](../sw/llm/README.md)），矩陣乘
   - Mac 上，用一個照規格寫的簡單陣列代替平台，一層、4,090 個 token：記憶體與整數溢位的檢查（ASan、UBSan）沒有發現問題，累加值最大約 110 萬，離 INT32 的上限很遠。
   - 這麼長時不能用 0.001 的門檻：transformers 的位置表用 float32 算角度，在位置 4,000 附近差到 2.6e-4，`sw/llm/convert.py` 的表比較準。模擬換成精確的表、用 float64 算之後，INT4 的 16 步全部在 0.001 以內，INT8 剩 2 步（最大 0.35）；換之前是 6 步與 11 步不同。這個比較的 runtime 是在 Mac 上編的。
 - 不檢查回答好不好，也沒有時間數據。
+
+## make platform-agent
+
+一輪 agent 全部在平台上走完：P1 的 Ubuntu 映像與容器裡的 Pi 照舊解題、執行工具，它的 LLM 換成同一台機器上的 [`sw/llm/`](../sw/llm/README.md)，矩陣乘法由邊長 64 的 NPU 陣列做，INT8。回答的內容照錄音帶（D46），但每個請求真的送來的文字都轉成 token，新的部分與回答的每一個 token 都真的算過，算完才回答。
+
+- **`short`**（`make agent-short`）：兩個請求、一次工具呼叫，由錄音帶剪出來，只留模型的第一層。反向測試都用它。
+- **4 題**（`make platform-agent`，連同 `short`）：整條軌跡，也只留第一層。
+- **`whole-bn-fit-modify`**（`make agent-whole`）：完整的 28 層。四題裡估計最快的一題：時間大多花在回答，因為回答的 token 是一個一個算的。
+
+判定的內容：
+
+- **步驟**：`workloads/llm.py` 的比對，工具呼叫的順序、參數、結束方式和錄音帶相同；Pi 正常結束。
+- **文字**：guest 裡的 tokenizer（`sw/llm/chat.py`，只用 Python 標準函式庫）和主機上 Hugging Face 的 `tokenizers`，對每個請求真的送來的文字得到相同的 token；runtime 收到的也是這些（比雜湊）。算的必須是 Pi 送來的那份請求，不是錄音帶上的。請求轉成 ChatML 的那一段兩邊共用 `sw/llm/chat.py`，寫錯看不到。
+- **工作量**：陣列送回的 byte 數，等於由 token 數與矩陣形狀算出的數字。
+- **數字**：三種雜湊和同一支程式在 Mac 上算的相同，也就是逐 bit 相同：`STATES` 是各層對每一個 token 算出的結果，`HASH` 是選字用的全部 logit，`CHOSEN` 是模型自己會選的 token。只看 logit 不夠：只有一層時，陣列把前面 token 的 MLP 算錯也不會反映在 logit 上（獨立審查發現的）。Mac 那邊的乘法直接照定義算，而且每個請求都從第一個 token 重算，不用 KV cache，所以平台上「接著算」接錯了也會不同。Mac 上要用 Homebrew 的 GCC 編，並關掉浮點的向量化：Clang 或向量化會把不同的乘加合併，捨入就不同。
+- **回答**：送出去的和錄音帶逐 byte 相同，而且最後一個 token 算完才送。
+- **看不到的事**：`sw/llm/main.c` 與 `sw/llm/convert.py` 本身的錯，兩邊會一起錯，那是 `make platform-llm` 的工作，attention 的遮罩寫錯也是；模型自己會不會這樣回答（多半不會，D46）。主控台的紀錄含題目的文字，放在 `build/agent/`，不進 git。
+
+需要 P1 的映像與錄音帶（`.tools/workloads/`）；以及 `gcc-16`（Homebrew，沒有釘版本）；少了就是 NOT_RUN。
 
 ## make platform-count
 

@@ -3,7 +3,7 @@
 PYTHON ?= python3
 RUN = $(PYTHON) flow/status.py run
 
-.PHONY: help env-check neg-env env-check-lima env-check-lima-x86 env-check-colab neg-status spec-check neg-spec isa-probe neg-isa-probe instret neg-instret boot-check neg-boot count neg-count llm-check neg-llm replay-check neg-replay h4 neg-h4 platform-isa neg-platform-isa platform-boot neg-platform-boot platform-npu neg-platform-npu platform-driver neg-platform-driver platform-coherence neg-platform-coherence platform-llm neg-platform-llm llm-quant platform-count neg-platform-count platform-traffic neg-platform-traffic traffic-llm platform-map neg-platform-map doc-check neg-doc
+.PHONY: help env-check neg-env env-check-lima env-check-lima-x86 env-check-colab neg-status spec-check neg-spec isa-probe neg-isa-probe instret neg-instret boot-check neg-boot count neg-count llm-check neg-llm replay-check neg-replay h4 neg-h4 platform-isa neg-platform-isa platform-boot neg-platform-boot platform-npu neg-platform-npu platform-driver neg-platform-driver platform-coherence neg-platform-coherence platform-llm neg-platform-llm llm-quant platform-count neg-platform-count platform-traffic neg-platform-traffic traffic-llm platform-agent agent-short agent-whole neg-platform-agent platform-map neg-platform-map doc-check neg-doc
 
 help:  ## list the targets
 	@grep -E '^[a-z0-9 -]+:.*##' Makefile | sed 's/:.*##/ -/'
@@ -139,6 +139,22 @@ traffic-llm:  ## the same numbers for all of Qwen3-0.6B, INT8 and INT4 -> build/
 	@$(PYTHON) platform/build.py > /dev/null
 	@mkdir -p build/llm
 	@STATUS_DIR=flow/status/traffic-llm $(RUN) platform-traffic -- $(PYTHON) platform/check_traffic.py --only whole-int8 whole-int4 --json build/llm/traffic.json
+
+platform-agent:  ## an agent in Ubuntu with its LLM on the NPU array, four tasks of P1 with one layer of the model, about 3 hours -> flow/status/platform-agent.json
+	@$(PYTHON) platform/build.py > /dev/null
+	@$(RUN) platform-agent -- $(PYTHON) platform/check_agent.py --json build/agent/tasks.json
+
+agent-short:  ## one round of tools of it, about 6 minutes -> flow/status/agent-short/
+	@$(PYTHON) platform/build.py > /dev/null
+	@STATUS_DIR=flow/status/agent-short $(RUN) platform-agent -- $(PYTHON) platform/check_agent.py --only short
+
+agent-whole:  ## the task that should take the least time, with all 28 layers, for hours -> flow/status/agent-whole/
+	@$(PYTHON) platform/build.py > /dev/null
+	@STATUS_DIR=flow/status/agent-whole $(RUN) platform-agent -- $(PYTHON) platform/check_agent.py --only whole-bn-fit-modify --json build/agent/whole.json
+
+neg-platform-agent:  ## break the runtime, guest, text or tape in one place; platform-agent must FAIL each time
+	@$(PYTHON) platform/build.py > /dev/null
+	@$(PYTHON) platform/neg_agent.py
 
 platform-map:  ## docs/arch/platform.md against machine.lua and linux.py, no simulation -> flow/status/platform-map.json
 	@$(RUN) platform-map -- $(PYTHON) platform/check_map.py

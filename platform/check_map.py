@@ -26,7 +26,8 @@ import status  # noqa: E402
 
 LUA = ROOT / ".tools/qbox/build/liblua.dylib"
 HARTS, RAM = 8, 1024  # what linux.py takes when nothing else is said
-WHEN = ("一律", "有磁碟", "有 NPU")
+WHEN = ("一律", "有磁碟", "有第二個磁碟", "有 NPU")
+DISK, DISKS = {"RV_DISK": "disk"}, {"RV_DISK": "disk,disk"}
 Device = collections.namedtuple("Device", "start size source")
 LIST = """
 local out = {"plic\\t" .. platform.plic_0.num_sources .. "\\t" .. platform.plic_0.hart_config}
@@ -105,10 +106,10 @@ def compare(what, got, want):
 
 def check_map(a, doc):
     got, _, most = table(doc)
-    base, bad, log = machine(a.machine)[0], [], []
-    for when, env in zip(WHEN, ({}, {"RV_DISK": "disk"}, arrays(most))):
-        want = machine(a.machine, **env)[0]
-        want = {n: v for n, v in want.items() if not env or base.get(n) != v}
+    bad, log = [], []
+    for when, less, env in zip(WHEN, ({}, {}, DISK, {}), ({}, DISK, DISKS, arrays(most))):
+        want, base = machine(a.machine, **env)[0], machine(a.machine, **less)[0] if env else {}
+        want = {n: v for n, v in want.items() if base.get(n) != v}
         bad += compare(when, got[when], want)
         log.append(f"{when}\n{show(want)}")
     return bad, "\n".join(log)
@@ -125,7 +126,7 @@ def clashes(got, sources):
 
 def check_overlap(a, doc):
     most = table(doc)[2]
-    (got, sources, _), (more, *_) = (machine(a.machine, RV_DISK="disk", **arrays(n)) for n in (most, most + 1))
+    (got, sources, _), (more, *_) = (machine(a.machine, **DISKS, **arrays(n)) for n in (most, most + 1))
     bad = clashes(got, sources)
     bad += [f"{most} arrays are not the most: one more would fit"] * (not clashes(more, sources))
     return bad, f"{most} arrays\n{show(got)}"
@@ -133,8 +134,8 @@ def check_overlap(a, doc):
 
 def check_linux(a, doc):
     got, seen, most = table(doc)
-    want, sources, contexts = machine(a.machine, RV_DISK="disk", **arrays(most))
-    blob = linux.tree(isa.Spec(), "server", HARTS, RAM, "", pathlib.Path(__file__), pathlib.Path("disk"), most)
+    want, sources, contexts = machine(a.machine, **DISKS, **arrays(most))
+    blob = linux.tree(isa.Spec(), "server", HARTS, RAM, "", pathlib.Path(__file__), 2, most)
     dts = subprocess.run(["dtc", "-q", "-I", "dtb", "-O", "dts"], input=blob, capture_output=True, check=True).stdout.decode()
     nodes = {}
     for name, body in re.findall(r"\n\t+([\w-]+@\w+) \{([^{}]*)\};", dts):

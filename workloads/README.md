@@ -23,6 +23,7 @@ P1 的負載已裁決（D14）：Pi（npm 版）、Terminal-Bench 2.1 選 4 題�
 | `image.sh`、`crypto_files.py` | 在虛擬機裡做映像；找出容器裡自帶 AES 或 SHA-2 的檔案（D23） |
 | `agent.sh`、`mark.S` | 在虛擬機裡跑一次 agent，並標出三個階段 |
 | `llm.py` | LLM 那一端：`record` 在主機上轉送到 API 並寫成錄音帶；`relay`、`replay` 在虛擬機裡，對 harness 走 TLS 1.3 |
+| `npu_llm.py` | E2-5：在虛擬機裡取代 `llm.py`，每個請求先由平台的 NPU 算完，再送出錄音帶上的回答。由 `make platform-agent` 使用 |
 | `solve.py`、`solve.mjs` | 不用付費 API 的錄製（D30）：`open`／`step`／`close` 讓子代理在題目的容器裡用 Pi 的工具解題；`tape` 把它的回答交給真正的 Pi 並錄下，再比對每一步的結束方式 |
 | `solve-prompt.md` | 給子代理的指示，四題用同一份 |
 | `tapes.json` | 四卷錄音帶的雜湊、步驟數、模型、答案怎麼檢查，以及作廢的嘗試與原因 |

@@ -63,8 +63,9 @@ def qemu(spec, level, args, tools=TOOLS, image=IMAGE, harts=HARTS):
             "-display", "none", "-serial", "stdio", "-no-reboot", "-kernel", image / "Image", *args]
 
 
-def talk(cmd, steps, timeout):
-    """Start it, and for every (regex, text) of steps wait for the regex, then type the text. Returns the output at its end."""
+def talk(cmd, steps, timeout, console=None):
+    """Start it, and for every (regex, text) of steps wait for the regex, then type the text. Returns the output at its end.
+    console: a file that gets the output as it comes."""
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     late = threading.Event()
     timer = threading.Timer(timeout, lambda: (late.set(), p.kill()))
@@ -73,6 +74,9 @@ def talk(cmd, steps, timeout):
     try:
         while chunk := p.stdout.read1(65536):
             out += chunk
+            if console:
+                with open(console, "ab") as f:
+                    f.write(chunk)
             while steps and (m := re.search(steps[0][0], out[done:])):
                 done += m.end()
                 p.stdin.write(steps.pop(0)[1])
