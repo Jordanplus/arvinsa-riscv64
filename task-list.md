@@ -107,7 +107,7 @@ P2-T 與試驗 A、B（P2-6、P2-7）可以在 Gate A 之前先跑，作法見 D
 | E2-4c | 程式固定在收 NPU 中斷的那顆 hart（D57） | runtime 的改動 | `make platform-traffic` 查韌體的指令數，每次中斷不超過 100 道；固定在別顆 hart 必須 FAIL；28 層的計數重跑 | E2-4b | DONE（2026-12-31；`make platform-traffic` 13/13、`make neg-platform-traffic` 59/59；回答階段每個 token，核心與韌體的指令從 210 M 降到 164 M（INT8）、從 219 M 降到 158 M（INT4）） |
 | E2-5 | 一輪 agent 走通 | 重播紀錄 | LLM 產生工具呼叫、CPU 執行工具、結果送回；工具那一半沿用 P1 的 4 題，步驟與錄音帶相同 | E2-2 | DONE（2027-01-01；`make platform-agent` 5/5，`make neg-platform-agent` 21/21；模型只用第一層。完整 28 層的一題 `make agent-whole` 1/1） |
 | E2-6 | 終端負載文件凍結 | `docs/workloads-edge.md` | 使用者核定；早於任何時間數據 | E2-5 | DONE（2027-01-01；第一段已凍結，D58 到 D61；第二段在 E3 凍結，O29） |
-| E2-7 | E2 出關，含 O24 的結論 | 出關紀錄 | 出關條件逐條對照 | 全部 | NOT_STARTED |
+| E2-7 | E2 出關，含 O24 的結論 | 出關紀錄 | 出關條件逐條對照 | 全部 | IN_PROGRESS（O24 已裁決，D62。2027-01-01 從 `f6c2f68` 的乾淨 clone 重跑，11:22 因電力不足中止：跑完的全部通過。還沒跑完、要重跑的是 `make neg-platform-llm`、`neg-count`、`neg-boot`、`platform-agent`、`neg-platform-agent`；之後寫 E2 的出關紀錄並交獨立審查。紀錄暫存在本機的 build 目錄，不進 git） |
 
 ## E3、E4（里程碑）
 
