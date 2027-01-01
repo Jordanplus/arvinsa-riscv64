@@ -4,7 +4,7 @@
 
 **2026-12-31：目標定為在虛擬平台上做 CPU 加 NPU 加 DDR 的模型層級架構探討，不做商用 IP，也不做 RTL（D3'）。** P4 到 P7、Gate A 與試驗 C 取消；E2 到 E4 照原計畫。下面提到 RTL、客戶與 Gate A 的地方是改判前的紀錄。
 
-**2026-12-30 改判：方向改為終端（edge）的 application processor 加 LPDDR5 加 NPU 的虛擬平台，用來探討終端 AI 應用（D1'、D41–D44）。** 以本專案為主體，`open-npu` 的 NPU 模型只讀取用；CPU 是多核，只做大核、不做小核，不做 SMT；寬度、後端結構與三層 cache 都對齊 Arm Cortex-A725（D44'）；CPU 與 NPU 共用 LPDDR5，要有 coherence 架構。核心型態與參考核心照 Arm Cortex-A725：前端循序、後端亂序（D16'）。階段是 E0 到 E4（D45）。**E0 完成（[出關紀錄](docs/phase_exit/e0.md)），E1 完成（[出關紀錄](docs/phase_exit/e1.md)）**：平台能用 8 個 hart 開 Ubuntu 26.04，裸機程式能用一個或多個 NPU 陣列做矩陣乘法。**E2 進行中**：Linux 程式能透過 driver 用 NPU（E2-1，[`sw/npu/README.md`](sw/npu/README.md)），結果和裸機相同；Qwen3-0.6B 能在平台的 Linux 上執行，矩陣乘法都由 NPU 做，每個 token 與 logit 都和純 CPU 的參考相同（E2-2，[`sw/llm/README.md`](sw/llm/README.md)）；driver 漏清 cache 抓得到（E2-3，[`docs/arch/coherence.md`](docs/arch/coherence.md)）；搬運量、`cbo.*` 與指令數量得到（E2-4，[`docs/analysis/2026-12-31_llm-counts.md`](docs/analysis/2026-12-31_llm-counts.md)）；Pi 與它的 LLM 在同一台平台上走完 P1 的 4 題，步驟和錄音帶相同，模型只用第一層（E2-5，[`platform/README.md`](platform/README.md)）。還沒有 LPDDR5、coherence 與時間模型。分析與草案在 [`docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html`](docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html)。下面是改判之前的現況，仍然有效。
+**2026-12-30 改判：方向改為終端（edge）的 application processor 加 LPDDR5 加 NPU 的虛擬平台，用來探討終端 AI 應用（D1'、D41–D44）。** 以本專案為主體，`open-npu` 的 NPU 模型只讀取用；CPU 是多核，只做大核、不做小核，不做 SMT；寬度、後端結構與三層 cache 都對齊 Arm Cortex-A725（D44'）；CPU 與 NPU 共用 LPDDR5，要有 coherence 架構。核心型態與參考核心照 Arm Cortex-A725：前端循序、後端亂序（D16'）。階段是 E0 到 E4（D45）。**E0 完成（[出關紀錄](docs/phase_exit/e0.md)），E1 完成（[出關紀錄](docs/phase_exit/e1.md)）**：平台能用 8 個 hart 開 Ubuntu 26.04，裸機程式能用一個或多個 NPU 陣列做矩陣乘法。**E2 進行中**：Linux 程式能透過 driver 用 NPU（E2-1，[`sw/npu/README.md`](sw/npu/README.md)），結果和裸機相同；Qwen3-0.6B 能在平台的 Linux 上執行，矩陣乘法都由 NPU 做，每個 token 與 logit 都和純 CPU 的參考相同（E2-2，[`sw/llm/README.md`](sw/llm/README.md)）；driver 漏清 cache 抓得到（E2-3，[`docs/arch/coherence.md`](docs/arch/coherence.md)）；搬運量、`cbo.*` 與指令數量得到（E2-4，[`docs/analysis/2026-12-31_llm-counts.md`](docs/analysis/2026-12-31_llm-counts.md)）；Pi 與它的 LLM 在同一台平台上走完 P1 的 4 題，步驟和錄音帶相同，模型只用第一層（E2-5，[`platform/README.md`](platform/README.md)）；終端負載的定義與門檻已凍結第一段（E2-6，[`docs/workloads-edge.md`](docs/workloads-edge.md)）。還沒有 LPDDR5、coherence 與時間模型。分析與草案在 [`docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html`](docs/analysis/2026-12-30_edge-ap-npu-vp-integration.html)。下面是改判之前的現況，仍然有效。
 
 **P0 完成（2026-12-25，[出關紀錄](docs/phase_exit/p0.md)）：三個平台的環境、ISA 單一來源、isa-probe、出處紀錄與文件檢查都在乾淨 clone 重跑通過。QEMU 11.2.0 找到 37 項 RVA23S64 必要行為與手冊不符，已依 D10 用 35 個修補修好（另有 1 個修補處理多 hart 的 TLB 資料競爭）；Spike 找到 1 項，也比照修補（D11）。P1 完成（2026-12-27，[出關紀錄](docs/phase_exit/p1.md)；P1-2、P1-7b、P1-8 由 D12 取消）；P1-6 的 plugin（把指令歸屬到行程、cgroup、函式與 KVM guest，並分類計數，`make count`）在小型 Linux guest 裡通過已知答案測試，在完整的 Ubuntu 裡也與核心的 `perf` 相符，QEMU 能以 8 個 hart 開 Ubuntu 26.04 到 shell，54 段裸機程式在 QEMU 與 Spike 的退休指令數一致，只有手冊允許的 LR/SC 重試不同（D36）。** 4 題 agent 負載已在 QEMU 裡重播並計數：H4 是 FAIL（kernel 佔 9.87%，門檻 20%）。還沒有模型、沒有 RTL，也沒有任何時間數據。
 
@@ -165,6 +165,10 @@
 | D55 | 程式說明每一段前面多少列沒有寫過，driver 只清後面的；KV cache 只清新的部分，輸出在工作前不清 |
 | D56 | 先細查送命令的成本（E2-4b），再決定要不要改 NPU 或 driver |
 | D57 | runtime 把程式固定在收 NPU 中斷的那顆 hart；NPU 自己從記憶體讀命令列為 E4 的題目 |
+| D58 | 終端負載文件分兩段凍結，第一段（負載、指標、門檻）已凍結 |
+| D59 | NPU 陣列掃 1 個 16、4 個 16、1 個 64、2 個 64；4 個 64 只當對照 |
+| D60 | 加「搶頻寬」的情境；工具延遲的上限是變慢倍數的中位數 1.2、最大 1.5 |
+| D61 | 4 題都差 10% 以上而且同向才算有差 |
 
 ## 目前缺口
 
@@ -180,11 +184,12 @@
 
 ## 需要使用者裁決
 
-全文與取捨見 project-plan.md §2，還有 9 題。P1 前的 12 題已於 2026-12-25 處理（D11–D17）；第 3、8、9、10 題因 D12 不再適用。題目與取捨留在 [`docs/analysis/2026-12-25_p1-decisions.html`](docs/analysis/2026-12-25_p1-decisions.html)。
+全文與取捨見 project-plan.md §2，還有 8 題。P1 前的 12 題已於 2026-12-25 處理（D11–D17）；第 3、8、9、10 題因 D12 不再適用。題目與取捨留在 [`docs/analysis/2026-12-25_p1-decisions.html`](docs/analysis/2026-12-25_p1-decisions.html)。
 
 | 時點 | 題目 |
 |---|---|
-| 時間層開工前 | O26 終端的負載細節與掃描範圍；O19 時間層的誤差門檻；O6、O7 時間層的基底 |
+| 時間層開工前 | O6、O7 時間層的基底 |
+| 時間層選定工具之後、第一筆時間數據之前 | O29 終端負載文件的第二段 |
 | E2 出關時 | O24（IOMMU） |
 | E4 | O1（ISA 基準）、O2、O10、O13（coherence） |
 

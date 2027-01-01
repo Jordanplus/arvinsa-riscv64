@@ -106,14 +106,14 @@ P2-T 與試驗 A、B（P2-6、P2-7）可以在 Gate A 之前先跑，作法見 D
 | E2-4b | 送一個命令的成本拆開（D56） | `docs/analysis/` 的一節 | 每個命令約 520 道核心指令，分成檢查與複製命令、寫 register、中斷、喚醒、清 cache 各多少；做法是每次只改 driver 的一處，看指令數的差；各部分加起來與總數差多少要寫明；結果交使用者決定要不要改 NPU 或 driver | E2-4a | DONE（2026-12-31；`docs/analysis/2026-12-31_llm-counts.md` 第 4 節。做法改成用 plugin 按函式分開數，和計數程式差約 0.2%；幾種改法另外實際改了量。使用者裁決見 D57） |
 | E2-4c | 程式固定在收 NPU 中斷的那顆 hart（D57） | runtime 的改動 | `make platform-traffic` 查韌體的指令數，每次中斷不超過 100 道；固定在別顆 hart 必須 FAIL；28 層的計數重跑 | E2-4b | DONE（2026-12-31；`make platform-traffic` 13/13、`make neg-platform-traffic` 59/59；回答階段每個 token，核心與韌體的指令從 210 M 降到 164 M（INT8）、從 219 M 降到 158 M（INT4）） |
 | E2-5 | 一輪 agent 走通 | 重播紀錄 | LLM 產生工具呼叫、CPU 執行工具、結果送回；工具那一半沿用 P1 的 4 題，步驟與錄音帶相同 | E2-2 | DONE（2027-01-01；`make platform-agent` 5/5，`make neg-platform-agent` 21/21；模型只用第一層。完整 28 層的一題 `make agent-whole` 執行中，還沒有結果） |
-| E2-6 | 終端負載文件凍結 | `docs/workloads-edge.md` | 使用者核定；早於任何時間數據 | E2-5 | NOT_STARTED |
+| E2-6 | 終端負載文件凍結 | `docs/workloads-edge.md` | 使用者核定；早於任何時間數據 | E2-5 | DONE（2027-01-01；第一段已凍結，D58 到 D61；第二段在 E3 凍結，O29） |
 | E2-7 | E2 出關，含 O24 的結論 | 出關紀錄 | 出關條件逐條對照 | 全部 | NOT_STARTED |
 
 ## E3、E4（里程碑）
 
 | 里程碑 | 內容 | 進入前提 | 期間要裁決 |
 |---|---|---|---|
-| E3 | 時間層 v0：基底試驗、LPDDR5、cache 與 coherence、CPU 與 NPU 的時間模型 | E2 出關；O19 的門檻核定 | O6、O7 |
-| E4 | 架構探討與平台架構規格的第一版 | E3 出關 | O13、O26、O1、O2、O10 |
+| E3 | 時間層 v0：基底試驗、LPDDR5、cache 與 coherence、CPU 與 NPU 的時間模型 | E2 出關 | O6、O7、O29 |
+| E4 | 架構探討與平台架構規格的第一版 | E3 出關 | O13、O1、O2、O10 |
 
 E4 是最後一個階段。P3 併入 E4（D45）；P4 到 P7（RTL 到 IP release）取消（D3'）。

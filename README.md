@@ -21,7 +21,7 @@
 | [`status.md`](status.md) | 現況、缺口、下一步 |
 | [`task-list.md`](task-list.md) | P0–P2 與 E0–E2 的工作項與驗收 |
 | [`toolchain.md`](toolchain.md) | 工具、版本、來源、狀態 |
-| [`docs/workloads-edge.md`](docs/workloads-edge.md) | 終端負載的大綱，還沒凍結 |
+| [`docs/workloads-edge.md`](docs/workloads-edge.md) | 終端的負載、指標與門檻（2027-01-01 凍結第一段；量測方法的其餘部分在 E3 凍結） |
 | [`docs/workloads.md`](docs/workloads.md) | P1 量什麼、怎麼量、門檻與選題規則（2026-12-26 凍結第一段） |
 | [`docs/analysis/2026-12-27_p1-characterization.html`](docs/analysis/2026-12-27_p1-characterization.html) | P1 特性報告：給人從頭讀的版本（用瀏覽器開） |
 | [`docs/analysis/2026-12-27_agent-counts.md`](docs/analysis/2026-12-27_agent-counts.md) | P1 的計數結果：H4 是 FAIL（kernel 佔 9.87%，門檻 20%）、只報告的項目、KVM guest 對照組與限制 |

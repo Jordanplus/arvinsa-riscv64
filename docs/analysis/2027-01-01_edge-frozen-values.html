@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凍結終端負載與門檻前的建議值 2027-01-01</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--panel:#f6f7f9;--line:#dcdfe4;--ink:#191919;--ink2:#5c6066;--link:#1b64be;--guide:#eef4fb;--ok-bg:#e7f5ec;--ok:#1f6b35;--warn-bg:#fdf1d8;--warn:#7a5200;--bad-bg:#fdeaea;--bad:#9d2424}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--panel:#222427;--line:#3a3d42;--ink:#efefef;--ink2:#a9adb3;--link:#84b9f3;--guide:#1d2a3a;--ok-bg:#17351f;--ok:#8fdca4;--warn-bg:#3b2d0c;--warn:#f2c76a;--bad-bg:#401c1c;--bad:#f5a3a3}}
+*{box-sizing:border-box}
+body{font:16px/1.7 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;max-width:1040px;margin:0 auto;padding:0 24px 80px;background:var(--bg);color:var(--ink)}
+h1{font-size:1.8rem;line-height:1.3;margin:32px 0 8px}h2{font-size:1.35rem;margin:52px 0 12px;padding-top:12px;border-top:1px solid var(--line)}h3{font-size:1.1rem;margin:4px 0 8px}h4{font-size:1rem;margin:18px 0 6px}
+a{color:var(--link)}.meta,.note{color:var(--ink2);font-size:.9rem}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--panel);padding:1px 5px;border-radius:4px}
+.toc{background:var(--panel);border-radius:8px;padding:12px 20px;margin:20px 0}.toc ol{columns:2;margin:6px 0;list-style:none;padding:0}
+.banner{border-left:5px solid var(--warn);background:var(--warn-bg);padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0}.banner strong{font-size:1.12rem}
+.guide{background:var(--guide);padding:12px 18px;border-radius:8px;margin:12px 0 18px}.guide div{margin:3px 0}
+.tw{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--panel);font-weight:600}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;padding:1px 10px;border-radius:11px;font-size:.82rem;font-weight:600;white-space:nowrap}
+.ok{background:var(--ok-bg);color:var(--ok)}.warn{background:var(--warn-bg);color:var(--warn)}.bad{background:var(--bad-bg);color:var(--bad)}
+.q{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:22px 0}
+.opt td:first-child{min-width:170px}.opt label{font-weight:600;cursor:pointer}.opt tr:has(input:checked){background:var(--guide)}
+textarea{width:100%;font:inherit;font-size:.93rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px}
+button{font:inherit;padding:6px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;margin:0 8px 8px 0}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+.fig{overflow-x:auto}.fig svg{min-width:760px;width:100%;height:auto}
+.fig rect{fill:var(--panel);stroke:var(--line)}.fig text{fill:var(--ink);font:14px -apple-system,"PingFang TC","Noto Sans TC",sans-serif}.fig .s{fill:var(--ink2);font-size:12px}.fig path{stroke:var(--ink2);fill:none;stroke-width:1.5}.fig marker path{fill:var(--ink2);stroke:none}
+.top{position:fixed;right:18px;bottom:18px;background:var(--panel);border:1px solid var(--line);padding:6px 12px;border-radius:8px;text-decoration:none;font-size:.88rem}
+@media(max-width:700px){.toc ol{columns:1}}
+@media print{.top,button{display:none}}
+</style>
+</head>
+<body>
+<header><h1>凍結終端負載與門檻前，請決定 4 題</h1><div class="meta">產生日期 2027-01-01｜來源 <code>docs/workloads-edge.md</code> 的草案</div></header>
+<nav class="toc" id="toc"><b>目錄</b><ol><li><a href="#s1">§1 結論</a></li><li><a href="#s2">§2 怎麼讀這份報告</a></li><li><a href="#s3">§3 要你決定的 4 題</a></li><li><a href="#s4">§4 一併核定的其他建議值</a></li><li><a href="#s5">§5 審查改掉了什麼</a></li><li><a href="#s6">§6 附錄</a></li></ol></nav>
+<section id="s1"><h2>§1 結論</h2><div class="banner"><strong>已核定（2027-01-01，<code>project-plan.md</code> D58 到 D61），這一頁只留作紀錄。</strong><br>4 題都選 A，其餘 12 項照本頁凍結。以 <code>docs/workloads-edge.md</code> 為準。以下是核定前的原文。</div><div class="banner"><strong>建議分兩段凍結：現在核定負載、指標與門檻；模擬的做法等時間層選定工具後再核定。</strong><br>凍結之後，看到時間數據就不能再放寬。現在還沒有任何時間數據，所以改動沒有成本。看完之後我會在對話裡用選項問你，不需要在這一頁回答。</div></section>
+<section id="s2"><h2>§2 怎麼讀這份報告</h2><div class="tw"><table><tr><th>你想知道</th><th>看哪裡</th></tr><tr><td>哪幾題真的有取捨</td><td><a href="#s3">§3</a></td></tr><tr><td>其他數字我替你定了什麼</td><td><a href="#s4">§4</a></td></tr><tr><td>為什麼草案改過一輪</td><td><a href="#s5">§5</a></td></tr><tr><td>完整的定義與出處</td><td><code>docs/workloads-edge.md</code></td></tr></table></div></section>
+<section id="s3"><h2>§3 要你決定的 4 題</h2><div class="guide"><div><b>為什麼看這段：</b>這四題的選擇會改變 E3、E4 要做多少工，以及最後能回答什麼問題。</div><div><b>關注什麼：</b>每題的「缺點與影響」欄。</div><div><b>結論：</b>四題都建議 A。</div></div>
+<article class="q" id="q1"><h3>1. 凍結的方式</h3><p><b>背景：</b>E2 的出關條件要求凍結負載、指標、量測方法與門檻，而且早於任何時間數據。</p><details open><summary>為什麼要你決定</summary><p>時間層用什麼工具還沒選（O6、O7）。取樣方法、runtime 版本、磁碟模型都要看工具，現在寫死很可能寫錯；草案第一版就有幾項做不到。</p></details><p><b>對照：</b>P1 也分兩段凍結（D21、D28），兩段都早於第一筆負載數據。</p><div class="tw"><table><tr><th>選項</th><th>優點</th><th>缺點與影響</th></tr><tr><td><b>A. 分兩段</b></td><td>現在定得下來的先定，防止看到數據後改門檻；做法留到有根據時再定</td><td>E2 出關時「量測方法」只完成一部分，出關紀錄要寫明</td></tr><tr><td>B. 現在全部凍結</td><td>一次做完</td><td>取樣與 runtime 只能猜，猜錯就要改判並重做</td></tr><tr><td>C. 全部延到 E3</td><td>不會寫錯</td><td>E2 的出關條件 5 不成立，門檻也晚定</td></tr></table></div><p><b>建議：</b>A。</p></article>
+<article class="q" id="q2"><h3>2. NPU 陣列掃哪些大小</h3><p><b>背景：</b>原本的建議值是 1、2、4 個，邊長 16、32、64。</p><details open><summary>為什麼要你決定</summary><p>運算單元的規格只允許 4、16、64，<b>32 做不出來</b>。另外 D41 說陣列大小在 open-npu 探討，計畫的 E4 卻又列為掃描項目，兩處不一致。</p></details><p><b>對照：</b>LPDDR5X 的尖峰是 68.3 GB/s。1 個 64 或 4 個 16 就幾乎用滿（推算，NPU 1 GHz）。</p><div class="tw"><table><tr><th>選項</th><th>優點</th><th>缺點與影響</th></tr><tr><td><b>A. 1 個 16、4 個 16、1 個 64、2 個 64；4 個 64 只跑一點</b></td><td>不必改 NPU；涵蓋「餵得飽」到「餵不飽」</td><td>看不到 2 個 32 這種中間點</td></tr><tr><td>B. 先請 open-npu 加上 32</td><td>中間點完整</td><td>要改它的規格、模型與測試，E3 延後</td></tr><tr><td>C. 固定 1 個 64，大小的探討全部留給 open-npu</td><td>工作最少，完全照 D41</td><td>平台回答不了「幾個陣列才合算」</td></tr></table></div><p><b>建議：</b>A。</p></article>
+<article class="q" id="q3"><h3>3. 要不要加「搶頻寬」的情境</h3><p><b>背景：</b>主負載是一個 agent。工具執行時 LLM 在等結果，NPU 沒有事做。</p><details open><summary>為什麼要你決定</summary><p>只有主負載的話，<b>看不到工具和 NPU 搶記憶體</b>，工具延遲的上限（D15）也就沒有意義。</p></details><p><b>對照：</b>P1 一次只跑一個 agent，當時 LLM 在遠端，沒有這個問題。</p><div class="tw"><table><tr><th>選項</th><th>優點</th><th>缺點與影響</th></tr><tr><td><b>A. 加，而且設上限</b>：28 次呼叫的比值，中位數 ≤ 1.2、最大 ≤ 1.5</td><td>看得到共用記憶體最可能出問題的地方；D15 也有了答案</td><td>runtime 要能同時處理兩個請求；1.2 與 1.5 沒有出處</td></tr><tr><td>B. 加，但只報告</td><td>不會因為沒有根據的數字判不合格</td><td>D15 要改判成不設上限</td></tr><tr><td>C. 不加</td><td>工作最少</td><td>共用頻寬的代價大半看不到</td></tr></table></div><p><b>建議：</b>A。用比值，是因為模型沒有校準，毫秒數沒有意義。</p></article>
+<article class="q" id="q4"><h3>4. 兩種設計差多少才算有差</h3><p><b>背景：</b>E4 要比較很多組態，模型沒有實物可以校準。</p><details open><summary>為什麼要你決定</summary><p>差 3% 可能只是模型的誤差。要先說好多少才算數，否則看到數字後很容易挑喜歡的講。</p></details><p><b>對照：</b>open-npu 對過 RTL 的運算誤差門檻是 10%，它也用「相差 10% 以內就選簡單的」。</p><div class="tw"><table><tr><th>選項</th><th>優點</th><th>缺點與影響</th></tr><tr><td><b>A. 4 題都差 10% 以上而且方向相同；否則寫「分不出來」，選比較簡單的</b></td><td>結論保守，不容易被推翻</td><td>小的改進會被判成分不出來</td></tr><tr><td>B. 門檻降到 5%</td><td>分得出較多差異</td><td>比 NPU 模型自己的誤差還小，可信度低</td></tr><tr><td>C. 不設門檻，只列數字</td><td>沒有武斷的界線</td><td>每次都要爭論算不算</td></tr></table></div><p><b>建議：</b>A。</p></article></section>
+<section id="s4"><h2>§4 一併核定的其他建議值</h2><div class="guide"><div><b>為什麼看這段：</b>凍結時一併生效，所以要讓你看過。</div><div><b>關注什麼：</b>標「沒有出處」的幾項。</div><div><b>結論：</b>沒有發現需要另外討論的；不同意的直接說編號。</div></div>
+<div class="tw"><table><tr><th>#</th><th>項目</th><th>建議值</th><th>依據</th></tr><tr><td>5</td><td>CPU 核數</td><td>基準 8，另掃 4</td><td>功能平台與 P1 都是 8</td></tr><tr><td>6</td><td>L1／L2／L3</td><td>64 KiB ＋ 64 KiB／1 MiB（另掃 512 KiB）／8 MiB（另掃 4、16 MiB）</td><td>參考核心的公開數字，次級來源；L3 的基準沒有出處</td></tr><tr><td>7</td><td>時脈</td><td>NPU 1 GHz（另掃 0.8）、CPU 3 GHz</td><td>NPU 沿用 open-npu 的假設；CPU 沒有出處</td></tr><tr><td>8</td><td>基準的模型</td><td>Qwen3-1.7B、INT8；另掃 4B、8B 與 INT4</td><td>D46、D47 已定範圍，這裡只選基準</td></tr><tr><td>9</td><td>基準的 coherence</td><td>混合：weight 不經 snoop，其餘走 I/O coherent</td><td>O13 的起始假設</td></tr><tr><td>10</td><td>工具延遲</td><td>報中位數、最大值與全部 28 次，<b>不報 p99</b></td><td>4 題只有 28 次呼叫</td></tr><tr><td>11</td><td>一輪時間的拆法</td><td>只有 CPU、只有 NPU、兩者都在、都沒有；等記憶體另外報</td><td>原本的三分法會重疊</td></tr><tr><td>12</td><td>NPU 模型的誤差</td><td>運算 ≤ 10%、加速比 ≤ 5%</td><td>open-npu 事先寫定的門檻；對的是 Gemmini 的 RTL，不是本平台的運算單元</td></tr><tr><td>13</td><td>LPDDR5X 的誤差</td><td>≤ 2%</td><td>沒有出處</td></tr><tr><td>14</td><td>CVA6 流程的誤差、取樣的誤差</td><td>≤ 10%、≤ 5%</td><td>原 P2 的建議值</td></tr><tr><td>15</td><td>換紀錄重跑的散布</td><td>基準組態，5 份紀錄，≤ 2%</td><td>沒有出處</td></tr><tr><td>16</td><td>作廢的規則</td><td>只有出錯、步驟不同、平台判定沒過三種；採用第一次有效的</td><td>和 P1 相同</td></tr></table></div></section>
+<section id="s5"><h2>§5 審查改掉了什麼</h2><div class="guide"><div><b>為什麼看這段：</b>草案第一版經過一次獨立審查，結論是還不能凍結。</div><div><b>關注什麼：</b>第二段才定的項目，大多由此而來。</div><div><b>結論：</b>指出的問題都已改寫，或移到第二段。</div></div>
+<div class="tw"><table><tr><th>原本的寫法</th><th>問題</th><th>現在</th></tr><tr><td>INT4 只要一半的頻寬</td><td>NPU 載入一次 weight 可以連算兩次，所以是快將近一倍，頻寬差不多</td><td>表格重算</td></tr><tr><td>時間層用 E2 的 runtime</td><td>它只會用一個陣列，也跑不了 4B 與 8B</td><td>第二段定新版</td></tr><tr><td>沒有寫工具怎麼取樣</td><td><code>fix-ocaml-gc</code> 有 2.6 兆道指令，逐道模擬跑不完</td><td>第二段要定，並各題驗誤差</td></tr><tr><td>同一份紀錄重跑 5 次看散布</td><td>同一份紀錄重跑一定一樣，門檻形同虛設</td><td>改成 5 份各自錄的紀錄</td></tr><tr><td>一次只改一項，加兩組全部組合</td><td>看不出是 CPU 還是 NPU 卡住對方</td><td>加上 NPU 陣列 × 送命令的方式 × CPU 寬度</td></tr><tr><td>decode 取頭、中、尾三點內插</td><td>KV cache 以 64 個 token 為一塊，成本會跳動</td><td>第二段定，並規定在相同位置取樣</td></tr></table></div></section>
+<section id="s6"><h2>§6 附錄</h2><details><summary>已知的偏差與限制</summary><ul><li>回答的 token 數偏低：錄音帶裡大部分的思考內容是空的。</li><li>結論只代表 Pi、這 4 題、Qwen3 系列與本專案的 runtime。</li><li>一輪 agent 走通（E2-5）只用模型的第一層；完整 28 層的一題還在跑。</li></ul></details><details><summary>第二段要定的項目</summary><p>runtime 版本、NPU 與工具的取樣、磁碟、CPU 寬度與 ROB 的基準、完整的掃描清單、哪些運算留在 CPU。見 <code>docs/workloads-edge.md</code> 第 7 節。</p></details></section>
+<a class="top" href="#toc">↑ 目錄</a>
+</body>
+</html>
